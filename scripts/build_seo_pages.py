@@ -76,7 +76,7 @@ def render_project(project, photos, api_key_available):
     description = project["description"]
     project_url = f"{SITE}/archive/{project['slug']}/"
     cover_id = project.get("coverFileId", "")
-    if photos:
+    if not cover_id and photos:
         cover_id = photos[0]["id"]
     cover = thumbnail(cover_id) if cover_id else ""
 
