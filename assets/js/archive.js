@@ -36,7 +36,19 @@
   }
 
   function getPublicProjects() {
-    return config.projects.filter(
+    const prioritySlugs = [
+      "utah-car-show",
+      "foam-party-vcd-provo",
+      "foam-party-vcd-orem",
+      "tony-hawk-skate-vert-alert",
+      "davis-vs-corner-canyon-red-out-football",
+      "bones-vcd-salt-lake-event",
+      "boston-massachusetts-portraits",
+      "provo-punkofest-concert",
+      "davis-vs-layton-neon-out-football",
+    ];
+
+    const publicProjects = config.projects.filter(
       (project) =>
         project &&
         project.access === "public" &&
@@ -44,6 +56,20 @@
         escapeText(project.title).trim() &&
         parseFolderId(project.folderUrl),
     );
+
+    return publicProjects
+      .map((project, index) => ({ project, index }))
+      .sort((a, b) => {
+        const aPriority = prioritySlugs.indexOf(a.project.slug);
+        const bPriority = prioritySlugs.indexOf(b.project.slug);
+        if (aPriority !== -1 || bPriority !== -1) {
+          if (aPriority === -1) return 1;
+          if (bPriority === -1) return -1;
+          if (aPriority !== bPriority) return aPriority - bPriority;
+        }
+        return a.index - b.index;
+      })
+      .map(({ project }) => project);
   }
 
   function makeProjectCard(project) {
