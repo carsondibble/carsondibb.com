@@ -101,24 +101,6 @@ body {
   inset: 0;
 }
 
-.private-project-link {
-  display: inline-block;
-  margin-top: 12px;
-  color: #fff;
-  font-style: italic;
-  text-decoration: underline;
-  transition: color 0.2s ease;
-}
-
-.private-project-link:hover {
-  color: #fff;
-}
-
-.private-project-link:focus-visible {
-  outline: 2px solid #c49a45;
-  outline-offset: 4px;
-}
-
 .archive-status {
   min-height: 1.5em;
   color: #aaa;
@@ -153,23 +135,6 @@ body {
 .archive-filters button:focus-visible {
   outline: 2px solid #c49a45;
   outline-offset: 3px;
-}
-
-.archive-filters .private-project-link {
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  color: #999;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12px;
-  font-style: italic;
-  text-decoration: none;
-}
-
-.archive-filters .private-project-link:hover {
-  color: #fff;
 }
 
 .project-grid {
