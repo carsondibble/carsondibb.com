@@ -269,6 +269,17 @@ body {
   line-height: 1.5;
 }
 
+.contact-box .h-captcha {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-box .captcha-error {
+  margin: -10px 0 0;
+  color: #ffb3b3;
+  font-size: 14px;
+}
+
 /* ========================================
    BUTTONS + LINKS
 ======================================== */

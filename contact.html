@@ -118,6 +118,8 @@
 					<input type="email" name="email" placeholder="Email*" required>
 				</div>
 				<textarea name="message" placeholder="Content" required></textarea>
+				<div class="h-captcha" data-captcha="true"></div>
+				<p class="captcha-error" role="alert" hidden>Please complete the human verification before submitting.</p>
 				<button type="submit">Submit</button>
 			</form>
 			<p class="contact-note">
@@ -146,9 +148,22 @@
 
 	<script>
 		const sidebar = document.getElementById("sidebar");
+		const contactForm = document.querySelector(".contact-box form");
+		const captchaError = document.querySelector(".captcha-error");
 
 		window.addEventListener("load", () => {
 			sidebar.classList.add("visible");
+		});
+
+		contactForm.addEventListener("submit", (event) => {
+			const captchaResponse = contactForm.querySelector('textarea[name="h-captcha-response"]');
+			if (!captchaResponse || !captchaResponse.value.trim()) {
+				event.preventDefault();
+				captchaError.hidden = false;
+				return;
+			}
+
+			captchaError.hidden = true;
 		});
 
 		const textarea = document.querySelector("textarea");
@@ -174,6 +189,7 @@
 			setInterval(changeSlide, 6000);
 		}
 	</script>
+	<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 
 </html>
