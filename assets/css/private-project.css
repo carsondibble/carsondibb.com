@@ -27,6 +27,15 @@
   width: 100%;
 }
 
+.private-project-category {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .private-project-card {
   width: min(100%, 520px);
   margin: 36px auto 0;
