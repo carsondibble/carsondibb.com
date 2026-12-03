@@ -228,11 +228,15 @@ def render_sitemap(urls):
     )
 
 
-def main():
-    projects = json.loads(PROJECTS_FILE.read_text(encoding="utf-8"))
+def load_projects():
+    projects = json.loads(PROJECTS_FILE.read_text(encoding="utf-8-sig"))
     if not isinstance(projects, list):
         raise ValueError("archive-projects.json must contain a list of projects.")
+    return projects
 
+
+def main():
+    projects = load_projects()
     api_key = os.environ.get("GOOGLE_DRIVE_API_KEY", "").strip()
     sitemap_urls = list(STATIC_PAGES)
     for project in projects:

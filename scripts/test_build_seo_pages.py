@@ -1,9 +1,21 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+import build_seo_pages
 from build_seo_pages import render_project
 
 
 class BuildSeoPagesTests(unittest.TestCase):
+    def test_load_projects_accepts_utf8_bom(self):
+        with TemporaryDirectory() as directory:
+            projects_file = Path(directory) / "projects.json"
+            projects_file.write_bytes(b"\xef\xbb\xbf[]")
+
+            with patch.object(build_seo_pages, "PROJECTS_FILE", projects_file):
+                self.assertEqual(build_seo_pages.load_projects(), [])
+
     def test_configured_cover_is_preserved_when_gallery_photos_exist(self):
         project = {
             "slug": "robotics-competition",
