@@ -125,10 +125,42 @@ body {
   line-height: 1.6;
 }
 
+.archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.archive-filters button {
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #999;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.archive-filters button:hover,
+.archive-filters button[aria-pressed="true"] {
+  border-color: #444;
+  color: #fff;
+}
+
+.archive-filters button:focus-visible {
+  outline: 2px solid #c49a45;
+  outline-offset: 3px;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+}
+
+.project-grid .project-card[hidden] {
+  display: none;
 }
 
 .drive-gallery {

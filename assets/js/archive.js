@@ -2,7 +2,10 @@
   const config = window.ARCHIVE_CONFIG;
   const status = document.querySelector("[data-archive-status]");
   const projectList = document.querySelector("[data-project-list]");
+  const projectFilters = document.querySelector("[data-archive-filters]");
   const gallery = document.querySelector("[data-drive-gallery]");
+  let projectCount = 0;
+  let activeCategory = "all";
 
   function setStatus(message) {
     if (status) status.textContent = message;
@@ -76,6 +79,7 @@
     const link = document.createElement("a");
     link.className = "project-card";
     link.href = `archive/${encodeURIComponent(project.slug)}/`;
+    link.dataset.category = project.category || "";
 
     if (project.coverFileId && /^[a-zA-Z0-9_-]+$/.test(project.coverFileId)) {
       const image = document.createElement("img");
@@ -108,11 +112,36 @@
   async function loadProjectList() {
     const projects = getPublicProjects();
     projectList.replaceChildren(...projects.map(makeProjectCard));
+    projectCount = projects.length;
+    updateProjectFilter();
+  }
+
+  function updateProjectFilter() {
+    const visibleCount = Array.from(projectList.children).filter((card) => {
+      const isVisible = activeCategory === "all" || card.dataset.category === activeCategory;
+      card.hidden = !isVisible;
+      return isVisible;
+    }).length;
+
+    projectFilters.querySelectorAll("[data-archive-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.archiveFilter === activeCategory));
+    });
+
     setStatus(
-      projects.length
-        ? `${projects.length} project${projects.length === 1 ? "" : "s"}`
+      projectCount
+        ? `${visibleCount} project${visibleCount === 1 ? "" : "s"}`
         : "",
     );
+  }
+
+  function setupProjectFilters() {
+    projectFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-archive-filter]");
+      if (!button) return;
+
+      activeCategory = button.dataset.archiveFilter;
+      updateProjectFilter();
+    });
   }
 
   async function listDriveImages(folderId) {
@@ -260,6 +289,7 @@
     .then((projects) => {
       config.projects = projects;
       if (projectList) {
+        setupProjectFilters();
         loadProjectList();
       } else if (gallery) {
         setupLightbox();

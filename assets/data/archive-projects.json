@@ -1,6 +1,7 @@
 ﻿[
     {
         "slug":  "utah-car-show",
+        "category":  "Event",
         "title":  "Utah Car Show",
         "description":  "A collection of photos from a Utah car show, by Carson Dibb. CarsAndCoffee, a Utah organizer, hosts monthly car shows generally held near Sandy, Utah.",
         "folderUrl":  "https://drive.google.com/drive/folders/1yARohHiKxQCogj2T9LYiWaZfcxcyK3mp?usp=sharing",
@@ -9,6 +10,7 @@
     },
     {
         "slug":  "foam-party-vcd-provo",
+        "category":  "Event",
         "title":  "Foam Party - VCD Provo",
         "description":  "Photos from the Foam Party - VCD Provo, photographed by Carson Dibb. Foam Party is held in Northern and Central Utah on variouscollege campuses.",
         "folderUrl":  "https://drive.google.com/drive/folders/1m5qHj3__p_pHHH5TF0isfDm52jcAfBeS?usp=sharing",
@@ -17,6 +19,7 @@
     },
     {
         "slug":  "foam-party-vcd-orem",
+        "category":  "Event",
         "title":  "Foam Party - VCD Orem",
         "description":  "Photos from the Foam Party - VCD Orem, photographed by Carson Dibb. Foam Party is a fun, bubbly celebration of back-to-school hosted by VCD Events.",
         "folderUrl":  "https://drive.google.com/drive/folders/1Qtl0oRIwLIyWxiPdgwtdRLNt8m7D_BU5?usp=sharing",
@@ -25,6 +28,7 @@
     },
     {
         "slug":  "tony-hawk-skate-vert-alert",
+        "category":  "Sport",
         "title":  "Tony Hawk Skate Vert Alert",
         "description":  "Photos from Tony Hawk Skate Vert Alert, photographed by Carson Dibb. Tony Hawk annually hosts an invitational skating competition at the University of Utah.",
         "folderUrl":  "https://drive.google.com/drive/folders/11qJrtq7s2fsG7LkG9YoXZPctLFUvkaXF?usp=sharing",
@@ -33,6 +37,7 @@
     },
     {
         "slug":  "davis-vs-corner-canyon-red-out-football",
+        "category":  "Sport",
         "title":  "Davis vs Corner Canyon Red Out Football",
         "description":  "Photos from Davis vs Corner Canyon Red-Out Football, photographed by Carson Dibb. Red-clad fans pack the Mob in a top-5 Utah football matchup.",
         "folderUrl":  "https://drive.google.com/drive/folders/1FP8I90VthKRpN_xDMeFiDjOao9TNpTE9?usp=sharing",
@@ -41,6 +46,7 @@
     },
     {
         "slug":  "bones-vcd-salt-lake-event",
+        "category":  "Event",
         "title":  "Bones - VCD Salt Lake Event",
         "description":  "Photos from the Bones - VCD Salt Lake Event, photographed by Carson Dibb. VCD is Utah\u0027s largest professional event company, and hosts various seasonal events throughout the year.",
         "folderUrl":  "https://drive.google.com/drive/folders/1zld8mC0m5hvkZWIPJ2h6fMlyMFL_154o?usp=sharing",
@@ -49,6 +55,7 @@
     },
     {
         "slug":  "boston-massachusetts-portraits",
+        "category":  "Photoshoot",
         "title":  "Boston Landscapes",
         "description":  "Photos from the streets of Boston, Massachusetts, captured by Carson Dibb. Featuring long exposure shots of the city\u0027s skyline and street-view architecture, taken on a 50mm prime lens.",
         "folderUrl":  "https://drive.google.com/drive/folders/1mXjNMb7wjxJwVaSRn-VHTq8mgbiLwgpK?usp=sharing",
@@ -57,6 +64,7 @@
     },
     {
         "slug":  "provo-punkofest-concert",
+        "category":  "Event",
         "title":  "Provo PunkoFest Concert",
         "description":  "Photos from Provo PunkoFest Concert, photographed by Carson Dibb. After being granted backstage access, I captured several local bands performing from aside the stage and the crowd\u0027s reactions.",
         "folderUrl":  "https://drive.google.com/drive/folders/1uLAdNNFKod3kvrvUM2s6mJZzZfJaPS8C?usp=sharing",
@@ -65,6 +73,7 @@
     },
     {
         "slug":  "davis-vs-layton-neon-out-football",
+        "category":  "Sport",
         "title":  "Davis vs Layton Neon Out Football",
         "description":  "Photos from Davis vs Layton Neon Out Football, photographed by Carson Dibb. The cover catches players mid-play beneath the stadium lights.",
         "folderUrl":  "https://drive.google.com/drive/folders/1MWv-pEEyfIpEF8_cXv6CiMegtPQgjsel?usp=sharing",
@@ -73,6 +82,7 @@
     },
     {
         "slug":  "robotics-competition",
+        "category":  "Event",
         "title":  "Robotics Competition",
         "description":  "Photos from the Robotics Competition, photographed by Carson Dibb.",
         "folderUrl":  "https://drive.google.com/drive/folders/14J8nPCo77w9J7MgY0koiknCFKfVnbnBe?usp=sharing",
@@ -81,6 +91,7 @@
     },
     {
         "slug":  "undefeated-utah-vs-west-virginia",
+        "category":  "Sport",
         "title":  "Undefeated Utah vs West Virginia",
         "description":  "Photos from Undefeated Utah vs West Virginia, photographed by Carson Dibb.",
         "folderUrl":  "https://drive.google.com/drive/folders/1RRSXZI0xig_czPZ3dxBwLDzArfNXX5nb?usp=sharing",
@@ -89,6 +100,7 @@
     },
     {
         "slug":  "usa-out",
+        "category":  "Sport",
         "title":  "USA Out",
         "description":  "Photos from the USA Out football game at Davis High School, themed in honor of the 9/11 anniversary. The game featured a flyover, veteran tribute, and heightened community support.",
         "folderUrl":  "https://drive.google.com/drive/folders/1XRrVJHMgJqXqGKE_w4xbjJuEMq33Lziy?usp=sharing",
@@ -97,6 +109,7 @@
     },
     {
         "slug":  "project-107-private-event",
+        "category":  "Event",
         "title":  "Project 107 Private Event",
         "description":  "Photos from Project 107, a private event photographed by Carson Dibb. The private dance is hosted inside an aircraft hangar, with bi-yearly Halloween and End-Of-Year celebrations.",
         "folderUrl":  "https://drive.google.com/drive/folders/1UCwRCNkRtz-j5OO6bAaASvKcLcb96sn3?usp=sharing",
@@ -105,6 +118,7 @@
     },
     {
         "slug":  "drum-and-bus-salt-lake-block-concert",
+        "category":  "Event",
         "title":  "Drum \u0026 Bus Salt Lake Block Concert",
         "description":  "Photos from the Drum \u0026 Bus Salt Lake Block Concert, photographed by Carson Dibb. The Drum and Bus is a pop-up bus that hosts varoius techno and electronic music events across Salt Lake.",
         "folderUrl":  "https://drive.google.com/drive/folders/1LpkbPVR3E3nP58MsxQOkF7AQCKvw1_FC?usp=sharing",
@@ -113,6 +127,7 @@
     },
     {
         "slug":  "dartman-photoshoot",
+        "category":  "Photoshoot",
         "title":  "Dartman Photoshoot",
         "description":  "Photos from the Dartman Photoshoot, photographed by Carson Dibb. Dartman reveals his new suit, also created by Carson Dibb.",
         "folderUrl":  "https://drive.google.com/drive/folders/1r9tYRTvdUSDAmec7ZSF2zAz0GvAnthY0?usp=sharing",
@@ -121,6 +136,7 @@
     },
     {
         "slug":  "385-concert",
+        "category":  "Event",
         "title":  "Band 385 Concert",
         "description":  "Photos from the Band 385 Concert, photographed by Carson Dibb. 385 is a local band that performed at an outdoor community event hosted by Davis High.",
         "folderUrl":  "https://drive.google.com/drive/folders/1T8cfLMOeqZFhPkIpwDT63AQY61fAIEz5?usp=sharing",
@@ -129,6 +145,7 @@
     },
     {
         "slug":  "davis-state-girls-soccer-6a-championship",
+        "category":  "Sport",
         "title":  "Davis State Girls Soccer 6A Championship",
         "description":  "Photos from the Davis State Girls Soccer 6A Championship, photographed by Carson Dibb. A large amount of students traveled nearly an hour to support their team.",
         "folderUrl":  "https://drive.google.com/drive/folders/1MLeUCPH1HqEt68rMRgTfu27rFGKDVEuS?usp=sharing",
@@ -137,6 +154,7 @@
     },
     {
         "slug":  "utah-state-tennis-championships-6a",
+        "category":  "Sport",
         "title":  "Utah State Tennis Championships 6A",
         "description":  "Photos from the Utah State Tennis Championships 6A, photographed by Carson Dibb. State Tennis is comprised of singles and doubles events.",
         "folderUrl":  "https://drive.google.com/drive/folders/1WjWm8q2zKo_iXGFECUcfRtZpz7l-73xL?usp=sharing",
@@ -145,6 +163,7 @@
     },
     {
         "slug":  "suu-silent-disco-event",
+        "category":  "Event",
         "title":  "SUU Silent Disco Event",
         "description":  "Photos from the SUU Silent Disco Event, photographed by Carson Dibb. Silent disco events are a modern twist on traditional dance parties..",
         "folderUrl":  "https://drive.google.com/drive/folders/15QlfmQGVNY_ZNNV0VROVGBo-__OKqNWr?usp=sharing",
@@ -153,6 +172,7 @@
     },
     {
         "slug":  "cheer-halloween-fundraiser-dance",
+        "category":  "Event",
         "title":  "Cheer Halloween Fundraiser Dance",
         "description":  "Photos from the Cheer Halloween Fundraiser Dance, a multi-school fundraiser. Students from surrounding schools celebrate the beginning of the Halloween season.",
         "folderUrl":  "https://drive.google.com/drive/folders/1Exyyms-VNuchccftOT8uuKPZ98dUiTJy?usp=sharing",
@@ -161,6 +181,7 @@
     },
     {
         "slug":  "davis-theater-presents-the-crucible",
+        "category":  "Event",
         "title":  "Davis Theater Presents the Crucible",
         "description":  "Photos from Davis Theater Presents the Crucible, photographed by Carson Dibb. The cover captures cast members performing a scene under stage lights.",
         "folderUrl":  "https://drive.google.com/drive/folders/1mIywtySOO_ImcQLDOfZT6CMz62VEQ9NP?usp=sharing",
@@ -169,6 +190,7 @@
     },
     {
         "slug":  "davis-vs-farmington-state-playoff-football",
+        "category":  "Sport",
         "title":  "Davis vs Farmington State Playoff Football",
         "description":  "Photos from Davis vs Farmington State Playoff Football, photographed by Carson Dibb. The crowd\u0027s raised arms and cheering faces capture the excitement of playoff night.",
         "folderUrl":  "https://drive.google.com/drive/folders/1eZVMGgk9cZseD9LaEJLQJRTZ7hAsFFN-?usp=sharing",
@@ -177,6 +199,7 @@
     },
     {
         "slug":  "davis-vs-american-fork-blackout-football",
+        "category":  "Sport",
         "title":  "Davis vs American Fork Blackout Football",
         "description":  "Photos from Davis vs American Fork Blackout Football, photographed by Carson Dibb. The cover shows a packed crowd holding up lights in the stands.",
         "folderUrl":  "https://drive.google.com/drive/folders/1QbBCy8X4qIuefRNoKAo-SGPDw9SGiD1f?usp=sharing",
@@ -185,6 +208,7 @@
     },
     {
         "slug":  "mountain-trampoline",
+        "category":  "Photoshoot",
         "title":  "Mountain Trampoline",
         "description":  "Pictures featuring a free trampoline set up on a mountaintop overlooking the city, photographed by Carson Dibb. We saved a trampoline from the trash and brought it to the top of a mountain to capture some unique photos.",
         "folderUrl":  "https://drive.google.com/drive/folders/1EiBkXcdeJtZpX7id7FaU13w7vn5j6ayi?usp=sharing",
@@ -193,6 +217,7 @@
     },
     {
         "slug":  "capitol-photoshoot",
+        "category":  "Photoshoot",
         "title":  "Capitol Photoshoot",
         "description":  "Photos from a Capitol photoshoot, photographed by Carson Dibb. Pictures of local models taken at the Utah State Capitol building in Salt Lake City, Utah.",
         "folderUrl":  "https://drive.google.com/drive/folders/1FbnpNp9zj6638_kfMXYzr515lLKmenPK?usp=sharing",
@@ -201,6 +226,7 @@
     },
     {
         "slug":  "kaysville-fireworks-show",
+        "category":  "Event",
         "title":  "Kaysville Fireworks Show",
         "description":  "Photos from the Kaysville Fireworks Show, photographed by Carson Dibb. The fireworks were captured in long exposure shots.",
         "folderUrl":  "https://drive.google.com/drive/folders/1ag8wrhyVp0v3gMDNRkeLrJ4pt2LUeOd2?usp=sharing",
@@ -209,6 +235,7 @@
     },
     {
         "slug":  "university-of-utah-jersey-photoshoot",
+        "category":  "Photoshoot",
         "title":  "University of Utah Jersey Photoshoot",
         "description":  "Photos from a University of Utah jersey photoshoot, photographed by Carson Dibb. The model is wearing a custom-designed University of Utah jersey created by Carson Dibb on the Utah campus.",
         "folderUrl":  "https://drive.google.com/drive/folders/1j2ZN2p7QZXn5bfO5ksxzBay_sWRulth2?usp=sharing",
@@ -217,6 +244,7 @@
     },
     {
         "slug":  "varsity-lacrosse-game",
+        "category":  "Sport",
         "title":  "Varsity Lacrosse Game",
         "description":  "Photos from a varsity lacrosse game, photographed by Carson Dibb. Lacrosse helmets are gold to match Davis High\u0027s school colors.",
         "folderUrl":  "https://drive.google.com/drive/folders/1TIgT3WTMQwjtfM3PRM6VcaqaMCHukokg?usp=sharing",
@@ -225,6 +253,7 @@
     },
     {
         "slug":  "comic-product-shoot",
+        "category":  "Photoshoot",
         "title":  "Comic Product Shoot",
         "description":  "Photos from a comic-inspired product shoot, photographed by Carson Dibb. The school-themed comic book was also created by Carson Dibb.",
         "folderUrl":  "https://drive.google.com/drive/folders/1j53n5zPPXD5IhZVZRTYRHp_hS6WqIjvt?usp=sharing",
@@ -233,6 +262,7 @@
     },
     {
         "slug":  "dartman-merch-photoshoot",
+        "category":  "Photoshoot",
         "title":  "Dartman Merch Photoshoot",
         "description":  "Photos from a Dartman merchandise photoshoot, photographed by Carson Dibb. The comic book and jersey were custom-designed by Carson Dibb",
         "folderUrl":  "https://drive.google.com/drive/folders/1JidHUQwFbHiROIJiG29PWMyVHBsTkIqB?usp=sharing",
@@ -241,6 +271,7 @@
     },
     {
         "slug":  "charity-santa-photoshoot",
+        "category":  "Photoshoot",
         "title":  "Charity Santa Photoshoot",
         "description":  "Photos from the Charity Santa Photoshoot, photographed by Carson Dibb. Taken at Davis High\u0027s annual Christmas Carnival charity event.",
         "folderUrl":  "https://drive.google.com/drive/folders/1-8uJTQGGdIFRc1-6jVm5LR5acolMKatW?usp=sharing",
@@ -249,6 +280,7 @@
     },
     {
         "slug":  "davis-high-luminary-night",
+        "category":  "Event",
         "title":  "Davis High Luminary Night",
         "description":  "Photos from the Davis High Luminary Night, photographed by Carson Dibb. Luminary Night is a yearly ritual where students set goals and reflect on their high school experience.",
         "folderUrl":  "https://drive.google.com/drive/folders/1XCWcCDybmOE5Jq8QyvHOgWYKrRgehQ1a?usp=sharing",
