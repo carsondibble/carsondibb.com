@@ -83,59 +83,39 @@
 
   let selectedProject = null;
 
-  const categoryOrder = ["Event", "Photoshoot"];
-  for (const category of categoryOrder) {
-    const categoryProjects = configuredProjects.filter(
-      (project) => (project.category || "Event") === category,
-    );
-    if (!categoryProjects.length) continue;
+  for (const project of configuredProjects) {
+    const card = document.createElement("a");
+    card.className = "project-card";
+    card.href = "#private-project-password-panel";
 
-    const categorySection = document.createElement("section");
-    categorySection.className = "private-project-category-section";
-    categorySection.id = `private-category-${category.toLowerCase()}`;
+    const image = document.createElement("img");
+    image.src = driveThumbnail(project.coverFileId, 900);
+    image.alt = `${project.title} project cover`;
+    image.loading = "lazy";
+    image.decoding = "async";
 
-    const categoryHeading = document.createElement("h3");
-    categoryHeading.textContent = category;
-    const categoryGrid = document.createElement("div");
-    categoryGrid.className = "project-grid";
-
-    for (const project of categoryProjects) {
-      const card = document.createElement("a");
-      card.className = "project-card";
-      card.href = "#private-project-password-panel";
-
-      const image = document.createElement("img");
-      image.src = driveThumbnail(project.coverFileId, 900);
-      image.alt = `${project.title} project cover`;
-      image.loading = "lazy";
-      image.decoding = "async";
-
-      const copy = document.createElement("div");
-      copy.className = "project-card-copy";
-      const title = document.createElement("h2");
-      title.textContent = project.title;
-      copy.append(title);
-      if (project.description) {
-        const description = document.createElement("p");
-        description.textContent = project.description;
-        copy.append(description);
-      }
-
-      card.append(image, copy);
-      card.addEventListener("click", (event) => {
-        event.preventDefault();
-        selectedProject = project;
-        selectedProjectTitle.textContent = project.title;
-        passwordPanel.hidden = false;
-        passwordInput.value = "";
-        status.textContent = "";
-        passwordInput.focus();
-      });
-      categoryGrid.append(card);
+    const copy = document.createElement("div");
+    copy.className = "project-card-copy";
+    const title = document.createElement("h2");
+    title.textContent = project.title;
+    copy.append(title);
+    if (project.description) {
+      const description = document.createElement("p");
+      description.textContent = project.description;
+      copy.append(description);
     }
 
-    categorySection.append(categoryHeading, categoryGrid);
-    projectList.append(categorySection);
+    card.append(image, copy);
+    card.addEventListener("click", (event) => {
+      event.preventDefault();
+      selectedProject = project;
+      selectedProjectTitle.textContent = project.title;
+      passwordPanel.hidden = false;
+      passwordInput.value = "";
+      status.textContent = "";
+      passwordInput.focus();
+    });
+    projectList.append(card);
   }
 
   chooseProjectButton.addEventListener("click", () => {

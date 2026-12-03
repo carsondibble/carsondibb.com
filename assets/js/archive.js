@@ -5,7 +5,9 @@
   const projectFilters = document.querySelector("[data-archive-filters]");
   const gallery = document.querySelector("[data-drive-gallery]");
   let projectCount = 0;
-  let activeCategory = "all";
+  const categories = ["Event", "Sport", "Photoshoot"];
+  const requestedCategory = new URLSearchParams(window.location.search).get("category");
+  let activeCategory = categories.includes(requestedCategory) ? requestedCategory : "all";
 
   function setStatus(message) {
     if (status) status.textContent = message;
