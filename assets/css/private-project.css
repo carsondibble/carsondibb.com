@@ -40,24 +40,26 @@
   width: 100%;
 }
 
-.private-project-category-nav a {
+.private-project-category-nav button {
   display: inline-flex;
   align-items: center;
   padding: 6px 10px;
   border: 1px solid transparent;
+  background: transparent;
   color: #999;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.private-project-category-nav a:hover,
-.private-project-category-nav a:focus-visible {
+.private-project-category-nav button:hover,
+.private-project-category-nav button[aria-pressed="true"],
+.private-project-category-nav button:focus-visible {
   border-color: #444;
   color: #fff;
 }
 
-.private-project-category-nav a:focus-visible {
+.private-project-category-nav button:focus-visible {
   outline: 2px solid #c49a45;
   outline-offset: 3px;
 }

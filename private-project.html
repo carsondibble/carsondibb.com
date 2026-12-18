@@ -58,11 +58,11 @@
           <p>Browse private project covers. Enter your password to open a gallery.</p>
         </header>
         <h2 class="private-project-category">Private Archives</h2>
-        <nav class="archive-filters private-project-category-nav" aria-label="Browse public archive categories">
-          <a href="archive.html">All</a>
-          <a href="archive.html?category=Event">Event</a>
-          <a href="archive.html?category=Sport">Sport</a>
-          <a href="archive.html?category=Photoshoot">Photoshoot</a>
+        <nav class="archive-filters private-project-category-nav" aria-label="Filter private archive categories">
+          <button type="button" data-private-project-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-private-project-filter="Event" aria-pressed="false">Event</button>
+          <button type="button" data-private-project-filter="Sport" aria-pressed="false">Sport</button>
+          <button type="button" data-private-project-filter="Photoshoot" aria-pressed="false">Photoshoot</button>
         </nav>
         <section data-private-project-list aria-label="Private photography archives"></section>
         <div

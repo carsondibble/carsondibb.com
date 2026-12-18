@@ -42,6 +42,7 @@
 
   function getPublicProjects() {
     const prioritySlugs = [
+      "davis-high-6a-basketball-vs-highland",
       "utah-car-show",
       "foam-party-vcd-provo",
       "foam-party-vcd-orem",

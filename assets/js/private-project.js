@@ -82,11 +82,13 @@
     : [];
 
   let selectedProject = null;
+  let activeCategory = "all";
 
   for (const project of configuredProjects) {
     const card = document.createElement("a");
     card.className = "project-card";
     card.href = "#private-project-password-panel";
+    card.dataset.category = project.category || "";
 
     const image = document.createElement("img");
     image.src = driveThumbnail(project.coverFileId, 900);
@@ -117,6 +119,22 @@
     });
     projectList.append(card);
   }
+
+  document.querySelectorAll("[data-private-project-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.privateProjectFilter;
+      projectList.querySelectorAll(".project-card").forEach((card) => {
+        card.hidden =
+          activeCategory !== "all" && card.dataset.category !== activeCategory;
+      });
+      document.querySelectorAll("[data-private-project-filter]").forEach((filterButton) => {
+        filterButton.setAttribute(
+          "aria-pressed",
+          String(filterButton.dataset.privateProjectFilter === activeCategory),
+        );
+      });
+    });
+  });
 
   chooseProjectButton.addEventListener("click", () => {
     selectedProject = null;
