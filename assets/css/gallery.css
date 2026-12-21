@@ -286,8 +286,48 @@ main {
   max-height: 85vh;
 
   object-fit: contain;
+  touch-action: pan-y;
 
   transition: opacity 0.15s ease;
+}
+
+#lightbox-prev,
+#lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 52px;
+  height: 68px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1;
+
+  cursor: pointer;
+  z-index: 1001;
+}
+
+#lightbox-prev {
+  left: 25px;
+}
+
+#lightbox-next {
+  right: 25px;
+}
+
+#lightbox-prev:hover:not(:disabled),
+#lightbox-next:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#lightbox-prev:disabled,
+#lightbox-next:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .lightbox-content {
@@ -498,6 +538,21 @@ footer p {
 
 /* Phone */
 @media (max-width: 900px) {
+  #lightbox-prev,
+  #lightbox-next {
+    width: 42px;
+    height: 56px;
+    font-size: 40px;
+  }
+
+  #lightbox-prev {
+    left: 8px;
+  }
+
+  #lightbox-next {
+    right: 8px;
+  }
+
   main {
     margin-left: 0;
     padding: 25px;
