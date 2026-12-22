@@ -177,7 +177,9 @@ summary:focus-visible,
   #sidebar .sidebar-signature {
     left: 0;
     top: 50%;
-    width: min(145px, 100%);
+    width: auto;
+    height: 40px;
+    max-width: 100%;
     transform: translateY(-50%);
   }
 
