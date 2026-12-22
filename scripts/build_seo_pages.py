@@ -88,7 +88,11 @@ def render_project(project, photos, api_key_available):
         alt = f"{title} project photo: {name}, by Carson Dibb."
         image_markup.append(
             '<figure class="drive-photo">'
+            '<button class="drive-photo-button" type="button" '
+            f'data-file-id="{escape(photo["id"])}" '
+            f'data-drive-url="https://drive.google.com/file/d/{escape(photo["id"])}/view">'
             f'<img src="{escape(image_url)}" alt="{escape(alt)}" loading="lazy" decoding="async" />'
+            "</button>"
             f"<figcaption>{escape(name)}</figcaption>"
             "</figure>"
         )
@@ -171,6 +175,7 @@ def render_project(project, photos, api_key_available):
     <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
     <link rel="stylesheet" href="/assets/css/archive.css" />
     <link rel="stylesheet" href="/assets/css/mobile.css" />
+    <script src="/assets/js/archive-lightbox.js" defer></script>
   </head>
   <body>
     <nav id="sidebar" aria-label="Main navigation">
@@ -213,6 +218,19 @@ def render_project(project, photos, api_key_available):
       <a class="archive-back-link" href="../../archive.html">← All projects</a>
       <a class="archive-back-link" href="../../contact.html">Contact Carson Dibb about a photography project</a>
     </main>
+    <dialog class="archive-lightbox" data-lightbox aria-label="Photo viewer">
+      <div class="lightbox-controls">
+        <button type="button" data-lightbox-previous aria-label="Previous photo">Previous</button>
+        <span data-lightbox-counter aria-live="polite"></span>
+        <button type="button" data-lightbox-next aria-label="Next photo">Next</button>
+        <button type="button" data-lightbox-fullscreen aria-pressed="false">Fullscreen</button>
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close photo">×</button>
+      </div>
+      <img data-lightbox-image alt="" />
+      <p data-lightbox-caption></p>
+      <p data-lightbox-status role="status" aria-live="polite"></p>
+      <a data-lightbox-drive target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
+    </dialog>
   </body>
 </html>
 """

@@ -42,8 +42,10 @@ jobs:
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
         run: python scripts/build_seo_pages.py
-      - name: Test extension-free page routes
-        run: python scripts/test_build_pretty_urls.py
+      - name: Test archive pages and routes
+        run: |
+          python scripts/test_build_pretty_urls.py
+          python scripts/test_build_seo_pages.py
       - name: Generate extension-free page routes
         run: python scripts/build_pretty_urls.py
       - name: Upload artifact

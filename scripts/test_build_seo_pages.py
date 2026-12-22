@@ -36,6 +36,28 @@ class BuildSeoPagesTests(unittest.TestCase):
             page,
         )
 
+    def test_project_photos_include_lightbox_and_navigation_controls(self):
+        project = {
+            "slug": "sample-project",
+            "title": "Sample Project",
+            "description": "A test gallery.",
+            "coverFileId": "cover-id",
+        }
+        photos = [
+            {"id": "photo-one", "name": "First photo.jpg"},
+            {"id": "photo-two", "name": "Second photo.jpg"},
+        ]
+
+        page = render_project(project, photos, api_key_available=True)
+
+        self.assertIn('src="/assets/js/archive-lightbox.js" defer', page)
+        self.assertIn('data-lightbox-previous aria-label="Previous photo"', page)
+        self.assertIn('data-lightbox-next aria-label="Next photo"', page)
+        self.assertIn('data-lightbox-fullscreen aria-pressed="false"', page)
+        self.assertEqual(2, page.count('class="drive-photo-button"'))
+        self.assertIn('data-file-id="photo-one"', page)
+        self.assertIn("First photo", page)
+
 
 if __name__ == "__main__":
     unittest.main()

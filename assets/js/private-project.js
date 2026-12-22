@@ -17,7 +17,6 @@
   const photoGrid = document.querySelector("[data-private-project-photos]");
   const galleryStatus = document.querySelector("[data-private-project-gallery-status]");
   const folderLink = document.querySelector("[data-private-project-drive]");
-  const dialog = document.querySelector("[data-lightbox]");
 
   if (
     !form ||
@@ -36,8 +35,7 @@
     !cover ||
     !photoGrid ||
     !galleryStatus ||
-    !folderLink ||
-    !dialog
+    !folderLink
   ) {
     return;
   }
@@ -204,32 +202,9 @@
     const caption = document.createElement("figcaption");
     caption.textContent = photoName;
 
-    button.append(image, caption);
-    figure.append(button);
+    button.append(image);
+    figure.append(button, caption);
     return figure;
-  }
-
-  function setupLightbox() {
-    const image = dialog.querySelector("[data-lightbox-image]");
-    const caption = dialog.querySelector("[data-lightbox-caption]");
-    const driveLink = dialog.querySelector("[data-lightbox-drive]");
-
-    photoGrid.addEventListener("click", (event) => {
-      const button = event.target.closest(".drive-photo-button");
-      if (!button) return;
-
-      image.src = driveThumbnail(button.dataset.fileId, 2000);
-      image.alt = button.querySelector("img").alt;
-      caption.textContent = image.alt;
-      driveLink.href = button.dataset.driveUrl;
-      dialog.showModal();
-    });
-
-    dialog.querySelector("[data-lightbox-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener("close", () => image.removeAttribute("src"));
   }
 
   async function openProject(project) {
@@ -261,8 +236,6 @@
       galleryStatus.textContent = error instanceof Error ? error.message : "Unable to load this Google Drive folder.";
     }
   }
-
-  setupLightbox();
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
