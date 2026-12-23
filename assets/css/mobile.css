@@ -328,3 +328,225 @@ summary:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Contact page: keep the complete experience within one viewport. */
+html:has(.contact-content),
+body:has(.contact-content) {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body:has(.contact-content) .hero-slideshow,
+body:has(.contact-content) .hero-slideshow + div {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+body:has(.contact-content) .hero-slideshow {
+  z-index: 0 !important;
+  overflow: hidden !important;
+}
+
+body:has(.contact-content) .hero-slideshow + div {
+  z-index: 1 !important;
+  pointer-events: none;
+}
+
+body:has(.contact-content) #sidebar {
+  z-index: 5;
+}
+
+body:has(.contact-content) .contact-content {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 0 280px;
+  width: auto;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 20px clamp(16px, 4vw, 60px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+body:has(.contact-content) .contact-box {
+  position: relative;
+  z-index: 11;
+  width: min(600px, 100%);
+  max-height: 100%;
+  padding: clamp(16px, 4vh, 36px) clamp(18px, 4vw, 42px);
+  overflow: hidden;
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 55%);
+  animation: none;
+}
+
+body:has(.contact-content) .contact-box h1 {
+  margin: 0 0 10px;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+body:has(.contact-content) .contact-box > p:not(.contact-note) {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+body:has(.contact-content) .contact-box form {
+  gap: 10px;
+}
+
+body:has(.contact-content) .contact-box .form-row {
+  gap: 10px;
+}
+
+body:has(.contact-content) .contact-box input,
+body:has(.contact-content) .contact-box textarea {
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+}
+
+body:has(.contact-content) .contact-box textarea {
+  height: 68px;
+  min-height: 68px;
+  max-height: 68px;
+  resize: none;
+}
+
+body:has(.contact-content) .contact-box .h-captcha {
+  min-height: 72px;
+  align-items: center;
+}
+
+body:has(.contact-content) .contact-box button {
+  min-height: 44px;
+  margin-top: 0;
+}
+
+body:has(.contact-content) .contact-box .contact-note {
+  margin: 8px 0 0 !important;
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+
+body:has(.contact-content) footer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body:has(.contact-content) #sidebar {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    height: calc(68px + env(safe-area-inset-top, 0px));
+    z-index: 5;
+  }
+
+  body:has(.contact-content) .contact-content {
+    inset: calc(68px + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 10px 16px;
+  }
+
+  body:has(.contact-content) .contact-box {
+    width: min(100%, 560px);
+    padding: clamp(12px, 3vh, 24px) clamp(14px, 4vw, 26px);
+  }
+
+  body:has(.contact-content) .contact-box h1 {
+    margin-bottom: 7px;
+    font-size: clamp(32px, 8vw, 44px);
+  }
+
+  body:has(.contact-content) .contact-box > p:not(.contact-note) {
+    margin-bottom: 9px;
+    font-size: 14px;
+  }
+
+  body:has(.contact-content) .contact-box form,
+  body:has(.contact-content) .contact-box .form-row {
+    gap: 8px;
+  }
+
+  body:has(.contact-content) .contact-box .form-row {
+    flex-direction: row;
+  }
+
+  body:has(.contact-content) .contact-box textarea {
+    height: 60px;
+    min-height: 60px;
+    max-height: 60px;
+  }
+
+  body:has(.contact-content) .contact-box .h-captcha {
+    min-height: 68px;
+    transform: scale(0.88);
+  }
+
+  body:has(.contact-content) .contact-box button {
+    width: min(100%, 220px);
+  }
+}
+
+@media (max-width: 360px) {
+  body:has(.contact-content) .contact-content {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  body:has(.contact-content) .contact-box {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  body:has(.contact-content) .contact-box .h-captcha {
+    transform: scale(0.78);
+  }
+}
+
+@media (max-height: 620px) {
+  body:has(.contact-content) .breadcrumbs,
+  body:has(.contact-content) .contact-box > p:not(.contact-note) {
+    display: none;
+  }
+
+  body:has(.contact-content) .contact-box {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  body:has(.contact-content) .contact-box h1 {
+    margin-bottom: 6px;
+  }
+
+  body:has(.contact-content) .contact-box textarea {
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+  }
+
+  body:has(.contact-content) .contact-box .h-captcha {
+    min-height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.contact-content) .contact-box {
+    animation: none;
+  }
+}
