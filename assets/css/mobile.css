@@ -271,3 +271,34 @@ body:has(.thank-you) .thank-you {
   body:has(.thank-you) .thank-you p { margin-top: 14px; }
   body:has(.thank-you) .back-home { margin-top: 14px; }
 }
+
+/* Keep confirmation content below the mobile navigation and inside the usable viewport. */
+@media (max-width: 900px) {
+  body:has(.thank-you) main {
+    inset: calc(68px + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
+    height: auto;
+  }
+
+  body:has(.thank-you) .thank-you {
+    height: 100%;
+    padding: clamp(12px, 3vh, 24px) clamp(20px, 6vw, 40px);
+  }
+
+  body:has(.thank-you) .breadcrumbs { margin-bottom: clamp(10px, 2vh, 18px); }
+  body:has(.thank-you) .section-label { margin-bottom: clamp(14px, 2.5vh, 28px); }
+}
+
+@media (max-width: 600px) {
+  body:has(.thank-you) .thank-you h1 { font-size: clamp(48px, 17vw, 96px); }
+  body:has(.thank-you) .thank-you p { margin-top: clamp(12px, 2.5vh, 20px); }
+  body:has(.thank-you) .back-home { margin-top: clamp(12px, 2.5vh, 20px); }
+}
+
+@media (max-height: 620px) {
+  body:has(.thank-you) .thank-you { padding-top: 10px; padding-bottom: 10px; }
+  body:has(.thank-you) .breadcrumbs { margin-bottom: 8px; }
+  body:has(.thank-you) .section-label { margin-bottom: 10px; }
+  body:has(.thank-you) .thank-you h1 { font-size: clamp(42px, 10vh, 64px); }
+  body:has(.thank-you) .thank-you p { margin-top: 10px; font-size: 13px; line-height: 1.4; }
+  body:has(.thank-you) .back-home { margin-top: 10px; }
+}
