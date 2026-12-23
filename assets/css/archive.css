@@ -87,9 +87,19 @@ body {
 .archive-heading:has(> .project-cover)::before {
   position: absolute;
   z-index: -1;
-  background: linear-gradient(to bottom, rgb(17 17 17 / 90%), #111);
+  background: linear-gradient(
+    to bottom,
+    rgb(17 17 17 / 75%) 0%,
+    rgb(17 17 17 / 85%) 100%
+  );
   content: "";
   inset: 0;
+}
+
+.archive-heading:has(> .project-cover) > :not(.project-cover) {
+  -webkit-text-stroke: 0.5px #111;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 90%);
 }
 
 .archive-heading .project-cover {
