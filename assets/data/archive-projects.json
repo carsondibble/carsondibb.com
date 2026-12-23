@@ -1,5 +1,14 @@
 ﻿[
     {
+        "slug":  "fall-photoshoot",
+        "category":  "Photoshoot",
+        "title":  "Fall Photoshoot",
+        "description":  "Photos from a fall photoshoot, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1lKIN-D3unr2LzdJkW6--iypqmY8rOH2J?usp=sharing",
+        "coverFileId":  "1mSGQgN6mMP3u2xVa_j8FtDYuk0dK21Hb",
+        "access":  "public"
+    },
+    {
         "slug":  "davis-high-6a-basketball-vs-highland",
         "category":  "Sport",
         "title":  "Davis High 6A Basketball vs Highland",
