@@ -308,3 +308,18 @@ body:has(.thank-you) .thank-you {
   body:has(.thank-you) .thank-you p { margin-top: 10px; font-size: 13px; line-height: 1.4; }
   body:has(.thank-you) .back-home { margin-top: 10px; }
 }
+
+/* The WELCOME home page has stacked sections and should use normal document scrolling. */
+html:has(.scroll-indicator),
+body:has(.scroll-indicator) {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body:has(.scroll-indicator) main {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
