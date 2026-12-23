@@ -131,6 +131,7 @@ summary:focus-visible,
     min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
   }
 
   html {
@@ -142,9 +143,8 @@ summary:focus-visible,
   }
 
   #sidebar {
-    position: sticky;
-    top: 0;
-    left: auto;
+    position: fixed;
+    inset: 0 0 auto;
     z-index: 1000;
     display: flex;
     flex-direction: row;
