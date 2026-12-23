@@ -107,6 +107,14 @@ body {
   line-height: 1.6;
 }
 
+.archive-main:has(> .project-grid) > .archive-heading {
+  margin-bottom: 8px;
+}
+
+.archive-main:has(> .project-grid) > .archive-status {
+  margin-top: 0;
+}
+
 .archive-filters {
   display: flex;
   align-items: center;
