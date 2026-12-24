@@ -60,6 +60,23 @@ def _rewrite_document(document, routes, current_route):
         if count == 0:
             raise ValueError("Cannot add the mobile navigation script: document has no <head> element.")
 
+    signature_photo_script = '<script src="/assets/js/signature-photo-fill.js" defer></script>'
+    has_signature = re.search(
+        r'class\s*=\s*["\'][^"\']*\bsidebar-signature\b[^"\']*["\']',
+        document,
+        flags=re.IGNORECASE,
+    )
+    if has_signature and signature_photo_script not in document:
+        document, count = re.subn(
+            r"(<head\b[^>]*>)",
+            rf"\1\n    {signature_photo_script}",
+            document,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+        if count == 0:
+            raise ValueError("Cannot add the signature photo-fill script: document has no <head> element.")
+
     if not re.search(r"<base\b", document, flags=re.IGNORECASE):
         document, count = re.subn(
             r"(<head\b[^>]*>)",

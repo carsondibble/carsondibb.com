@@ -6,6 +6,36 @@ from build_pretty_urls import build_pretty_urls
 
 
 class BuildPrettyUrlsTests(unittest.TestCase):
+    def test_adds_signature_photo_script_to_signature_pages_once(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text(
+                '<html><head></head><body><img class="sidebar-signature"></body></html>',
+                encoding="utf-8",
+            )
+            (root / "about.html").write_text(
+                '<html><head></head><body><img class="sidebar-signature"></body></html>',
+                encoding="utf-8",
+            )
+            (root / "gallery.html").write_text(
+                "<html><head></head><body></body></html>",
+                encoding="utf-8",
+            )
+
+            build_pretty_urls(root)
+
+            script = '<script src="/assets/js/signature-photo-fill.js" defer></script>'
+            homepage = (root / "index.html").read_text(encoding="utf-8")
+            about = (root / "about" / "index.html").read_text(encoding="utf-8")
+            gallery = (root / "gallery" / "index.html").read_text(encoding="utf-8")
+            self.assertIn(script, homepage)
+            self.assertIn(script, about)
+            self.assertNotIn(script, gallery)
+
+            build_pretty_urls(root)
+            about = (root / "about" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(1, about.count(script))
+
     def test_builds_routes_updates_links_and_preserves_old_urls(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

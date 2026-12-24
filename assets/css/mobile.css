@@ -27,6 +27,54 @@
 .logo { margin-bottom: 0; }
 .signature-link { height: 80px; flex: 0 0 80px; margin-bottom: 8px; }
 
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  #sidebar .logo {
+    position: relative;
+  }
+
+  #sidebar .logo::after {
+    content: "";
+    position: absolute;
+    left: var(--signature-photo-center-x, 50%);
+    top: var(--signature-photo-center-y, 50%);
+    width: var(--signature-photo-width, 200px);
+    height: var(--signature-photo-height, 121.62px);
+    transform: translate(-50%, -50%);
+    background-image: var(--signature-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    -webkit-mask-image: var(--signature-fill-mask);
+    mask-image: var(--signature-fill-mask);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease 200ms;
+    z-index: 1;
+  }
+
+  #sidebar .logo.has-signature-photo::after {
+    opacity: 0.9;
+    transition-delay: 0s;
+  }
+
+  #sidebar .logo.has-signature-photo .sidebar-signature {
+    opacity: 1 !important;
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .logo::after {
+    transition-delay: 0s;
+  }
+}
+
 .sidebar-links a {
   display: flex;
   width: 100%;

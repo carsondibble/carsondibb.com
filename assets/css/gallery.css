@@ -215,8 +215,9 @@ main {
   .gallery-hover-backdrop {
     display: block;
     position: fixed;
-    inset: 0;
+    inset: -8px;
     z-index: 0;
+    filter: grayscale(100%) blur(6px);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
