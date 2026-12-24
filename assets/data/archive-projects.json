@@ -225,6 +225,15 @@
         "access":  "public"
     },
     {
+        "slug":  "davis-vs-farmington-blackout",
+        "category":  "Sport",
+        "title":  "Davis vs. Farmington Blackout",
+        "description":  "Photos from the Davis vs. Farmington Blackout game, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1GvAb_4PjK6Fr_UiLvBqF0cUBgcXSI94t?usp=sharing",
+        "coverFileId":  "1EBqJcyixLdzOmMVqi15kvnIAYC8ESOif",
+        "access":  "public"
+    },
+    {
         "slug":  "davis-vs-american-fork-blackout-football",
         "category":  "Sport",
         "title":  "Davis vs American Fork Blackout Football",
