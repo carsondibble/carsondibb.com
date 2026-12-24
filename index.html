@@ -232,10 +232,16 @@
     }
 
     .hero h1 {
+      position: relative;
       font-size: clamp(90px, 13vw, 190px);
       font-weight: 700;
       letter-spacing: 10px;
       line-height: 0.85;
+      color: transparent;
+    }
+
+    .hero h1 > span {
+      display: block;
       color: transparent;
       -webkit-text-fill-color: transparent;
       -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
@@ -245,6 +251,19 @@
       background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
+    }
+
+    .hero h1 .welcome-title__next {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      -webkit-text-stroke-color: transparent;
+      background-image: var(--welcome-next-image, url("/assets/images/optimized/photo2-1800.jpg"));
+    }
+
+    .hero h1.is-transitioning .welcome-title__next {
+      opacity: 1;
+      transition: opacity 1.5s ease-in-out;
     }
 
     .hero p {
@@ -770,7 +789,10 @@
             width: 100%;
             text-align: center;
           ">
-        <h1>WELCOME</h1>
+        <h1>
+          <span class="welcome-title__current">WELCOME</span>
+          <span class="welcome-title__next" aria-hidden="true">WELCOME</span>
+        </h1>
         <p>Photography by <a href="about.html" style="color: white; text-decoration: underline;">Carson Dibb</a></p>
       </div>
 
@@ -790,19 +812,25 @@
 
       /* HERO SLIDESHOW */
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const updateWelcomeImage = () => {
-          const imageUrl = slides[currentSlide].currentSrc || slides[currentSlide].src;
-          welcomeHeading.style.setProperty("--welcome-slide-image", `url("${imageUrl}")`);
+        const setWelcomeImage = (property, slide) => {
+          const imageUrl = slide.currentSrc || slide.src;
+          welcomeHeading.style.setProperty(property, `url("${imageUrl}")`);
         };
-        updateWelcomeImage();
+        setWelcomeImage("--welcome-slide-image", slides[currentSlide]);
 
         setInterval(() => {
           slides[currentSlide].style.opacity = "0";
 
           currentSlide = (currentSlide + 1) % slides.length;
 
-          updateWelcomeImage();
+          const nextSlide = slides[currentSlide];
+          setWelcomeImage("--welcome-next-image", nextSlide);
+          welcomeHeading.classList.add("is-transitioning");
           slides[currentSlide].style.opacity = "1";
+          setTimeout(() => {
+            setWelcomeImage("--welcome-slide-image", nextSlide);
+            welcomeHeading.classList.remove("is-transitioning");
+          }, 1500);
         }, 2500);
       }
 
