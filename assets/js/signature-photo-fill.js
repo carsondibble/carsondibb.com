@@ -55,6 +55,7 @@
 
   function getPhotoContext(target) {
     if (!(target instanceof Element)) return null;
+    if (target.closest('[data-signature-photo-fill="disabled"]')) return null;
 
     const galleryItem = target.closest(".gallery-item");
     if (galleryItem) {
