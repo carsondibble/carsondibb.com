@@ -183,6 +183,8 @@ body {
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: #191919;
   border: 1px solid #333;
@@ -219,6 +221,7 @@ body {
 }
 
 .project-card-copy {
+  flex: 1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
