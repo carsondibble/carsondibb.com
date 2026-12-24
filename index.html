@@ -208,6 +208,20 @@
       border-bottom: 1px solid #333;
     }
 
+    @keyframes heroSlidePan {
+      from {
+        transform: scale(1.04) translateY(0.8%);
+      }
+
+      to {
+        transform: scale(1.04) translateY(-0.8%);
+      }
+    }
+
+    .hero-slideshow .slide {
+      animation: heroSlidePan 2.5s linear infinite;
+    }
+
     .hero-video {
       position: absolute;
       inset: 0;
@@ -574,6 +588,10 @@
     @media (prefers-reduced-motion: reduce) {
       #page-transition {
         transition: none;
+      }
+
+      .hero-slideshow .slide {
+        animation: none;
       }
     }
 
