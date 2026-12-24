@@ -245,8 +245,8 @@
       display: block;
       color: transparent;
       -webkit-text-fill-color: transparent;
-      -webkit-text-stroke-width: 0;
-      -webkit-text-stroke-color: transparent;
+      -webkit-text-stroke: 1.8px #fff;
+      paint-order: stroke fill;
       background-image: var(--welcome-slide-image, url("/assets/images/optimized/photo2-1800.jpg"));
       background-position: center;
       background-size: auto 100vh;
@@ -266,17 +266,6 @@
     .hero h1 .welcome-title__current {
       position: relative;
       z-index: 0;
-    }
-
-    .hero h1 .welcome-title__outline {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: none;
-      -webkit-background-clip: border-box;
-      background-clip: border-box;
-      -webkit-text-stroke: 3px #fff;
-      pointer-events: none;
     }
 
     .hero h1.is-transitioning .welcome-title__next {
@@ -315,6 +304,10 @@
 
     .featured--fireworks {
       --section-background: url("/assets/images/optimized/fireworks-background.jpg");
+    }
+
+    .featured--fireworks::before {
+      opacity: 0.21;
     }
 
     .featured--football {
@@ -810,7 +803,6 @@
         <h1>
           <span class="welcome-title__current">WELCOME</span>
           <span class="welcome-title__next" aria-hidden="true">WELCOME</span>
-          <span class="welcome-title__outline" aria-hidden="true">WELCOME</span>
         </h1>
         <p>Photography by <a href="about.html" style="color: white; text-decoration: underline;">Carson Dibb</a></p>
       </div>
@@ -1025,6 +1017,8 @@
     const featureImages = Array.from(document.querySelectorAll(".feature-image"));
     let currentPhotoIndex = -1;
     let touchStart = null;
+    let previousDocumentOverflow = "";
+    let previousBodyOverflow = "";
 
     function showPhoto(index) {
       if (index < 0 || index >= featureImages.length) return;
@@ -1041,8 +1035,11 @@
     featureImages.forEach((card, index) => {
       card.addEventListener("click", () => {
         showPhoto(index);
+        previousDocumentOverflow = document.documentElement.style.overflow;
+        previousBodyOverflow = document.body.style.overflow;
         lightbox.classList.add("active");
         lightbox.setAttribute("aria-hidden", "false");
+        document.documentElement.style.overflow = "hidden";
         document.body.style.overflow = "hidden";
       });
     });
@@ -1050,7 +1047,8 @@
     function closeLightbox() {
       lightbox.classList.remove("active");
       lightbox.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = previousDocumentOverflow;
+      document.body.style.overflow = previousBodyOverflow;
     }
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox || e.target.id === "close") closeLightbox();
@@ -1099,7 +1097,7 @@
         featureImageElements.forEach((image) => {
           const bounds = image.closest(".feature-image").getBoundingClientRect();
           const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
-          const offset = Math.max(-71.28, Math.min(71.28, distanceFromCenter * 0.1188));
+          const offset = Math.max(-17.82, Math.min(17.82, distanceFromCenter * 0.0297));
           image.style.setProperty("--parallax-offset", `${offset}px`);
         });
 
