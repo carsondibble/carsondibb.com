@@ -249,6 +249,7 @@
     .featured {
       position: relative;
       isolation: isolate;
+      overflow: hidden;
     }
 
     .featured::before {
@@ -261,6 +262,8 @@
       background-size: cover;
       background-repeat: no-repeat;
       opacity: 0.26;
+      transform: translate3d(0, var(--background-parallax-offset, 0px), 0) scale(1.08);
+      transform-origin: center;
       pointer-events: none;
     }
 
@@ -1023,18 +1026,26 @@
       touchStart = null;
     });
 
-    const featureImages = document.querySelectorAll(".feature-image img");
+    const featureImageElements = document.querySelectorAll(".feature-image img");
+    const featureSections = document.querySelectorAll(".featured");
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let parallaxFrame = 0;
       const updateParallax = () => {
         parallaxFrame = 0;
         const viewportCenter = window.innerHeight / 2;
 
-        featureImages.forEach((image) => {
+        featureImageElements.forEach((image) => {
           const bounds = image.closest(".feature-image").getBoundingClientRect();
           const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
           const offset = Math.max(-24, Math.min(24, distanceFromCenter * 0.04));
           image.style.setProperty("--parallax-offset", `${offset}px`);
+        });
+
+        featureSections.forEach((section) => {
+          const bounds = section.getBoundingClientRect();
+          const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
+          const offset = Math.max(-18, Math.min(18, distanceFromCenter * 0.025));
+          section.style.setProperty("--background-parallax-offset", `${offset}px`);
         });
       };
       const requestParallaxUpdate = () => {
