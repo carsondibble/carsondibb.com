@@ -208,20 +208,6 @@
       border-bottom: 1px solid #333;
     }
 
-    @keyframes heroSlidePan {
-      from {
-        transform: scale(1.04) translateY(0.8%);
-      }
-
-      to {
-        transform: scale(1.04) translateY(-0.8%);
-      }
-    }
-
-    .hero-slideshow .slide {
-      animation: heroSlidePan 2.5s linear infinite;
-    }
-
     .hero-video {
       position: absolute;
       inset: 0;
@@ -250,6 +236,15 @@
       font-weight: 700;
       letter-spacing: 10px;
       line-height: 0.85;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+      background-image: var(--welcome-slide-image, url("/assets/images/optimized/photo2-1800.jpg"));
+      background-position: center;
+      background-size: auto 100vh;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
     }
 
     .hero p {
@@ -589,10 +584,6 @@
       #page-transition {
         transition: none;
       }
-
-      .hero-slideshow .slide {
-        animation: none;
-      }
     }
 
     @media (max-width: 900px) {
@@ -791,6 +782,7 @@
 
     <script>
       const slides = document.querySelectorAll(".hero .slide");
+      const welcomeHeading = document.querySelector(".hero h1");
       const scrollIndicator = document.querySelector(".scroll-indicator");
       const featuredSection = document.querySelector(".featured");
 
@@ -798,11 +790,18 @@
 
       /* HERO SLIDESHOW */
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const updateWelcomeImage = () => {
+          const imageUrl = slides[currentSlide].currentSrc || slides[currentSlide].src;
+          welcomeHeading.style.setProperty("--welcome-slide-image", `url("${imageUrl}")`);
+        };
+        updateWelcomeImage();
+
         setInterval(() => {
           slides[currentSlide].style.opacity = "0";
 
           currentSlide = (currentSlide + 1) % slides.length;
 
+          updateWelcomeImage();
           slides[currentSlide].style.opacity = "1";
         }, 2500);
       }
