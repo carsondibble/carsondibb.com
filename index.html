@@ -247,28 +247,55 @@
     }
 
     .featured {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 100px 70px 30px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .featured::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: var(--section-background);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+
+    .featured--fireworks {
+      --section-background: url("/assets/images/optimized/fireworks-background.jpg");
+    }
+
+    .featured--football {
+      --section-background: url("/assets/images/optimized/football-background.jpg");
+    }
+
+    .featured--jersey {
+      --section-background: url("/assets/images/optimized/jersey-landscape-background.jpg");
     }
 
     .feature-row {
+      position: relative;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 80px 70px;
       display: grid;
       grid-template-columns: 1.45fr 1fr;
       gap: 70px;
       align-items: center;
-      margin-bottom: 120px;
     }
 
-    .feature-row:nth-child(even) {
+    .featured--reverse .feature-row {
       grid-template-columns: 1fr 1.45fr;
     }
 
-    .feature-row:nth-child(even) .feature-image {
+    .featured--reverse .feature-image {
       order: 2;
     }
 
-    .feature-row:nth-child(even) .feature-copy {
+    .featured--reverse .feature-copy {
       order: 1;
     }
 
@@ -566,21 +593,19 @@
         font-size: 12px;
       }
 
-      .featured {
-        padding: 70px 25px 20px;
-      }
+      .featured { padding: 0; }
 
-      .feature-row,
-      .feature-row:nth-child(even) {
+      .feature-row {
         display: flex;
         flex-direction: column;
         gap: 30px;
-        margin-bottom: 75px;
+        margin: 0 auto;
+        padding: 70px 25px;
         align-items: stretch;
       }
 
-      .feature-row:nth-child(even) .feature-image,
-      .feature-row:nth-child(even) .feature-copy {
+      .featured--reverse .feature-image,
+      .featured--reverse .feature-copy {
         order: initial;
       }
 
@@ -823,14 +848,14 @@
         pageTransition.classList.remove("active");
       });
     </script>
-    <section class="featured">
+    <section class="featured featured--fireworks" aria-labelledby="fireworks-heading">
       <article class="feature-row">
         <div class="feature-image" data-title="4th of July Fireworks" data-location="Kaysville, Utah"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/8 • 13s • ISO 100">
           <img src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="4th of July fireworks over Kaysville, Utah, photographed by Carson Dibb."  loading="lazy" decoding="async" width="1080" height="1620" />
         </div>
         <div class="feature-copy">
-          <h2>"Fireworks" - 4th of July</h2>
+          <h2 id="fireworks-heading">"Fireworks" - 4th of July</h2>
           <div class="meta">
             Kaysville, Utah<br />Canon EOS R8 · 50mm · f/8 · 13s · ISO 100
           </div>
@@ -843,14 +868,16 @@
           </p>
         </div>
       </article>
+    </section>
 
+    <section class="featured featured--football featured--reverse" aria-labelledby="football-heading">
       <article class="feature-row">
         <div class="feature-image" data-title="Catch - Fremont Football Stadium" data-location="Fremont, Utah"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/1.8 • 1/30s • ISO 2075">
           <img src="/assets/images/optimized/photo30-1800.jpg" srcset="/assets/images/optimized/photo30-800.jpg 800w, /assets/images/optimized/photo30-1800.jpg 1800w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Football player making a catch at Fremont Stadium in Utah, photographed by Carson Dibb."  loading="lazy" decoding="async" width="1800" height="2691" />
         </div>
         <div class="feature-copy">
-          <h2>"Catch" - Fremont Football Stadium</h2>
+          <h2 id="football-heading">"Catch" - Fremont Football Stadium</h2>
           <div class="meta">
             Fremont, Utah<br />Canon EOS R8 · 50mm · f/3.2 · 1/640s · ISO 640
           </div>
@@ -864,7 +891,9 @@
           </p>
         </div>
       </article>
+    </section>
 
+    <section class="featured featured--jersey" aria-labelledby="jersey-heading">
       <article class="feature-row">
         <div class="feature-image" data-title="Jersey Modeling - University of Utah"
           data-location="Salt Lake City, Utah"
@@ -872,7 +901,7 @@
           <img src="/assets/images/optimized/jersey-portrait.jpg" srcset="/assets/images/optimized/jersey-portrait.jpg 768w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Woman posing in a white sports jersey against a red and blue geometric background, photographed by Carson Dibb." loading="lazy" decoding="async" width="768" height="1152" />
         </div>
         <div class="feature-copy">
-          <h2>"Jersey Modeling" - University of Utah</h2>
+          <h2 id="jersey-heading">"Jersey Modeling" - University of Utah</h2>
           <div class="meta">
             Provo, Utah<br />Canon EOS R8 · 50mm · f/4.5 · 1/4000s · ISO 20000
           </div>
