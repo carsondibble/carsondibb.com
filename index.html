@@ -150,7 +150,7 @@
 
       z-index: 10;
 
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       gap: 10px;
@@ -252,13 +252,6 @@
       padding: 100px 70px 30px;
     }
 
-    .section-label {
-      font-size: 12px;
-      letter-spacing: 4px;
-      color: #888;
-      margin-bottom: 35px;
-    }
-
     .feature-row {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -289,25 +282,18 @@
       display: block;
       width: 100%;
       height: auto;
-      transition:
-        transform 0.45s ease,
-        filter 0.45s ease;
+      translate: 0 var(--parallax-offset, 0px);
+      scale: 1.08;
+      transition: scale 0.45s ease, filter 0.45s ease;
     }
 
     .feature-image:hover img {
-      transform: scale(1.035);
+      scale: 1.12;
       filter: brightness(0.9);
     }
 
     .feature-copy {
       padding: 10px 0;
-    }
-
-    .photo-number {
-      color: #c49a45;
-      font-size: 11px;
-      letter-spacing: 3px;
-      margin-bottom: 18px;
     }
 
     .feature-copy h2 {
@@ -380,7 +366,7 @@
       z-index: 1;
     }
 
-    .contact-content {
+    .contact-cta-content {
       position: relative;
       z-index: 2;
     }
@@ -837,15 +823,12 @@
       });
     </script>
     <section class="featured">
-      <div class="section-label">SELECTED WORK</div>
-
       <article class="feature-row">
         <div class="feature-image" data-title="4th of July Fireworks" data-location="Kaysville, Utah"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/8 • 13s • ISO 100">
           <img src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="4th of July fireworks over Kaysville, Utah, photographed by Carson Dibb."  loading="lazy" decoding="async" width="1080" height="1620" />
         </div>
         <div class="feature-copy">
-          <div class="photo-number">01 / 03</div>
           <h2>"Fireworks" - 4th of July</h2>
           <div class="meta">
             Kaysville, Utah<br />Canon EOS R8 · 50mm · f/8 · 13s · ISO 100
@@ -866,7 +849,6 @@
           <img src="/assets/images/optimized/photo30-1800.jpg" srcset="/assets/images/optimized/photo30-800.jpg 800w, /assets/images/optimized/photo30-1800.jpg 1800w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Football player making a catch at Fremont Stadium in Utah, photographed by Carson Dibb."  loading="lazy" decoding="async" width="1800" height="2691" />
         </div>
         <div class="feature-copy">
-          <div class="photo-number">02 / 03</div>
           <h2>"Catch" - Fremont Football Stadium</h2>
           <div class="meta">
             Fremont, Utah<br />Canon EOS R8 · 50mm · f/3.2 · 1/640s · ISO 640
@@ -889,7 +871,6 @@
           <img src="/assets/images/optimized/photo10-1800.jpg" srcset="/assets/images/optimized/photo10-800.jpg 800w, /assets/images/optimized/photo10-1800.jpg 1800w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Woman modeling a sports jersey in a dusk portrait, photographed by Carson Dibb."  loading="lazy" decoding="async" width="1800" height="2700" />
         </div>
         <div class="feature-copy">
-          <div class="photo-number">03 / 03</div>
           <h2>"Jersey Modeling" - University of Utah</h2>
           <div class="meta">
             Provo, Utah<br />Canon EOS R8 · 50mm · f/4.5 · 1/4000s · ISO 20000
@@ -912,8 +893,7 @@
         <img src="/assets/images/optimized/photo29-1800.jpg" srcset="/assets/images/optimized/photo29-800.jpg 759w, /assets/images/optimized/photo29-1800.jpg 759w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="759" height="1138" />
         <img src="/assets/images/optimized/photo28-1800.jpg" srcset="/assets/images/optimized/photo28-800.jpg 800w, /assets/images/optimized/photo28-1800.jpg 1080w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="1080" height="1620" />
       </div>
-      <div class="contact-content">
-        <h2>Visit my Gallery</h2>
+      <div class="contact-cta-content">
         <a href="gallery.html" class="contact-button">Gallery</a>
       </div>
     </section>
@@ -973,6 +953,29 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
+
+    const featureImages = document.querySelectorAll(".feature-image img");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let parallaxFrame = 0;
+      const updateParallax = () => {
+        parallaxFrame = 0;
+        const viewportCenter = window.innerHeight / 2;
+
+        featureImages.forEach((image) => {
+          const bounds = image.closest(".feature-image").getBoundingClientRect();
+          const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
+          const offset = Math.max(-24, Math.min(24, distanceFromCenter * 0.04));
+          image.style.setProperty("--parallax-offset", `${offset}px`);
+        });
+      };
+      const requestParallaxUpdate = () => {
+        if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+      };
+
+      window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+      window.addEventListener("resize", requestParallaxUpdate);
+      requestParallaxUpdate();
+    }
 
     const toTop = document.getElementById("to-top");
     window.addEventListener("scroll", () =>

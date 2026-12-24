@@ -304,21 +304,6 @@ body {
 }
 
 /* ========================================
-   FOOTER
-======================================== */
-
-footer {
-  position: absolute;
-  bottom: 0;
-  width: calc(100% - 280px);
-  margin-left: 280px;
-  padding: 20px;
-  text-align: center;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.4);
-}
-
-/* ========================================
    RESPONSIVE
 ======================================== */
 
@@ -345,12 +330,6 @@ footer {
   .contact-box {
     width: min(100%, 600px);
     padding: 36px 25px;
-  }
-
-  footer {
-    position: relative;
-    width: 100%;
-    margin-left: 0;
   }
 }
 
@@ -384,10 +363,6 @@ footer {
   .contact-box button {
     min-height: 48px;
     width: 100%;
-  }
-
-  footer {
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -505,10 +480,6 @@ body:has(.contact-content) .contact-box button {
 body:has(.contact-content) .contact-box .contact-note {
   margin-top: 14px !important;
   line-height: 1.5;
-}
-
-body:has(.contact-content) footer {
-  display: none;
 }
 
 @media (max-height: 760px) {

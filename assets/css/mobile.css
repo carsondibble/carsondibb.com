@@ -126,7 +126,7 @@ summary:focus-visible,
 }
 
 @media (hover: none) {
-  .feature-image:hover img,
+  .feature-image:hover img { filter: none; scale: 1.08; }
   .gallery-item:hover img { filter: none; transform: none; }
   .gallery-item .overlay {
     align-items: flex-end; justify-content: flex-start; padding: 16px;
@@ -173,7 +173,6 @@ body:has(.contact-content) .contact-box textarea { height: 68px; min-height: 68p
 body:has(.contact-content) .contact-box .h-captcha { min-height: 72px; align-items: center; }
 body:has(.contact-content) .contact-box button { min-height: 44px; margin-top: 0; }
 body:has(.contact-content) .contact-box .contact-note { margin: 8px 0 0 !important; font-size: 13px !important; line-height: 1.4; }
-body:has(.contact-content) footer { display: none; }
 @media (max-width: 900px) {
   body:has(.contact-content) #sidebar { position: fixed; inset: 0 0 auto; width: 100%; height: calc(68px + env(safe-area-inset-top, 0px)); z-index: 5; }
   body:has(.contact-content) .contact-content {
@@ -228,6 +227,7 @@ body:has(.thank-you) main {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  isolation: isolate;
 }
 
 body:has(.thank-you) .background-video,
