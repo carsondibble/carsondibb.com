@@ -9,6 +9,8 @@
       navigation.classList.add("is-closing");
     }
 
+    let touchStart = null;
+
     links.addEventListener("animationend", (event) => {
       if (
         event.animationName !== "mobile-menu-slide-out" ||
@@ -36,6 +38,37 @@
       if (navigation.open && !navigation.contains(event.target)) {
         closeMenu();
       }
+    });
+
+    document.addEventListener("touchstart", (event) => {
+      if (!navigation.open || event.touches.length !== 1) {
+        touchStart = null;
+        return;
+      }
+
+      const touch = event.touches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY, target: event.target };
+    }, { passive: true });
+
+    document.addEventListener("touchend", (event) => {
+      if (!touchStart || !navigation.open || event.changedTouches.length !== 1) {
+        touchStart = null;
+        return;
+      }
+
+      const start = touchStart;
+      const touch = event.changedTouches[0];
+      touchStart = null;
+      if (Math.hypot(touch.clientX - start.x, touch.clientY - start.y) < 50) return;
+
+      const endTarget = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (!navigation.contains(start.target) || !navigation.contains(endTarget)) {
+        closeMenu();
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", () => {
+      touchStart = null;
     });
 
     document.addEventListener("keydown", (event) => {

@@ -222,7 +222,7 @@ main {
     background-repeat: no-repeat;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 144ms ease-out;
+    transition: opacity 172.8ms ease-out;
   }
 
   .gallery-hover-backdrop.is-visible {
