@@ -245,14 +245,26 @@
       display: block;
       color: transparent;
       -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 1.8px #fff;
-      paint-order: stroke fill;
+      -webkit-text-stroke-width: 0;
+      -webkit-text-stroke-color: transparent;
       background-image: var(--welcome-slide-image, url("/assets/images/optimized/photo2-1800.jpg"));
       background-position: center;
       background-size: auto 100vh;
       background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
+    }
+
+    .hero h1 .welcome-title__outline {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-stroke: 1.8px #fff;
+      paint-order: stroke fill;
+      pointer-events: none;
     }
 
     .hero h1 .welcome-title__next {
@@ -368,7 +380,14 @@
     .feature-copy h2 {
       font-size: 34px;
       letter-spacing: 1px;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
+    }
+
+    .feature-location {
+      margin-bottom: 14px;
+      color: #bbb;
+      font-size: 15px;
+      letter-spacing: 0.02em;
     }
 
     .meta {
@@ -803,6 +822,7 @@
         <h1>
           <span class="welcome-title__current">WELCOME</span>
           <span class="welcome-title__next" aria-hidden="true">WELCOME</span>
+          <span class="welcome-title__outline" aria-hidden="true">WELCOME</span>
         </h1>
         <p>Photography by <a href="about.html" style="color: white; text-decoration: underline;">Carson Dibb</a></p>
       </div>
@@ -909,14 +929,15 @@
     </script>
     <section class="featured featured--fireworks" aria-labelledby="fireworks-heading">
       <article class="feature-row">
-        <div class="feature-image" data-title="4th of July Fireworks" data-location="Kaysville, Utah"
+        <div class="feature-image" data-title="Fireworks" data-location="4th of July · Kaysville, Utah"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/8 • 13s • ISO 100">
           <img src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="4th of July fireworks over Kaysville, Utah, photographed by Carson Dibb."  loading="lazy" decoding="async" width="1080" height="1620" />
         </div>
         <div class="feature-copy">
-          <h2 id="fireworks-heading">"Fireworks" - 4th of July</h2>
+          <h2 id="fireworks-heading">Fireworks</h2>
+          <div class="feature-location">4th of July · Kaysville, Utah</div>
           <div class="meta">
-            Kaysville, Utah<br />Canon EOS R8 · 50mm · f/8 · 13s · ISO 100
+            Canon EOS R8 · 50mm · f/8 · 13s · ISO 100
           </div>
           <p class="description">
             Taken at a local fireworks show. This photograph uses a long-exposure technique to capture the movement and
@@ -931,14 +952,15 @@
 
     <section class="featured featured--football featured--reverse" aria-labelledby="football-heading">
       <article class="feature-row">
-        <div class="feature-image" data-title="Catch - Fremont Football Stadium" data-location="Fremont, Utah"
+        <div class="feature-image" data-title="Catch" data-location="Davis Darts Stadium"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/1.8 • 1/30s • ISO 2075">
-          <img src="/assets/images/optimized/catch-photo.jpg" srcset="/assets/images/optimized/catch-photo.jpg 768w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Football players reaching for a catch under the goalpost at Fremont Stadium in Utah, photographed by Carson Dibb." loading="lazy" decoding="async" width="768" height="1152" />
+          <img src="/assets/images/optimized/catch-photo.jpg" srcset="/assets/images/optimized/catch-photo.jpg 768w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Football players reaching for a catch under the goalpost at Davis Darts Stadium in Utah, photographed by Carson Dibb." loading="lazy" decoding="async" width="768" height="1152" />
         </div>
         <div class="feature-copy">
-          <h2 id="football-heading">"Catch" - Fremont Football Stadium</h2>
+          <h2 id="football-heading">Catch</h2>
+          <div class="feature-location">Davis Darts Stadium</div>
           <div class="meta">
-            Fremont, Utah<br />Canon EOS R8 · 50mm · f/3.2 · 1/640s · ISO 640
+            Canon EOS R8 · 50mm · f/3.2 · 1/640s · ISO 640
           </div>
           <p class="description">
             Rather than using a traditional telephoto sports lens, I used a 50mm prime, which required me to gamble a position
@@ -951,15 +973,16 @@
 
     <section class="featured featured--jersey" aria-labelledby="jersey-heading">
       <article class="feature-row">
-        <div class="feature-image" data-title="Jersey Modeling - University of Utah"
-          data-location="Salt Lake City, Utah"
+        <div class="feature-image" data-title="Jersey Modeling"
+          data-location="University of Utah"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/4.5 • 1/4000s • ISO 20000">
           <img src="/assets/images/optimized/jersey-portrait.jpg" srcset="/assets/images/optimized/jersey-portrait.jpg 768w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Woman posing in a white sports jersey against a red and blue geometric background, photographed by Carson Dibb." loading="lazy" decoding="async" width="768" height="1152" />
         </div>
         <div class="feature-copy">
-          <h2 id="jersey-heading">"Jersey Modeling" - University of Utah</h2>
+          <h2 id="jersey-heading">Jersey Modeling</h2>
+          <div class="feature-location">University of Utah</div>
           <div class="meta">
-            Provo, Utah<br />Canon EOS R8 · 50mm · f/4.5 · 1/4000s · ISO 20000
+            Canon EOS R8 · 50mm · f/4.5 · 1/4000s · ISO 20000
           </div>
           <p class="description">
             This photoshoot combined product design, apparel manufacturing, and experimental portrait photography on the
