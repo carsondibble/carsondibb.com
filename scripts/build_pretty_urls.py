@@ -45,6 +45,21 @@ def _rewrite_document(document, routes, current_route):
         document = document.replace(f"{SITE}/{filename}", f"{SITE}{route}")
     document = document.replace(f"{SITE}/index.html", f"{SITE}/")
 
+    mobile_navigation_script = '<script src="/assets/js/mobile-navigation.js" defer></script>'
+    if (
+        'class="mobile-navigation"' in document
+        and mobile_navigation_script not in document
+    ):
+        document, count = re.subn(
+            r"(<head\b[^>]*>)",
+            rf"\1\n    {mobile_navigation_script}",
+            document,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+        if count == 0:
+            raise ValueError("Cannot add the mobile navigation script: document has no <head> element.")
+
     if not re.search(r"<base\b", document, flags=re.IGNORECASE):
         document, count = re.subn(
             r"(<head\b[^>]*>)",

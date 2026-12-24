@@ -16,6 +16,7 @@ class BuildPrettyUrlsTests(unittest.TestCase):
             (root / "about.html").write_text(
                 '<html><head><link rel="canonical" href="https://www.carsondibb.com/about.html">'
                 '<link rel="stylesheet" href="/assets/css/about.css"></head><body>'
+                '<details class="mobile-navigation"></details>'
                 '<a href="gallery.html?from=about#photos">Gallery</a>'
                 '<a href="#top">Top</a></body></html>',
                 encoding="utf-8",
@@ -33,9 +34,17 @@ class BuildPrettyUrlsTests(unittest.TestCase):
             self.assertIn('href="/gallery/?from=about#photos"', about)
             self.assertIn('href="/about/#top"', about)
             self.assertIn('href="/assets/css/about.css"', about)
+            self.assertIn(
+                '<script src="/assets/js/mobile-navigation.js" defer></script>',
+                about,
+            )
             homepage = (root / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="/about/"', homepage)
             self.assertIn('window.location.pathname.toLowerCase() === "/index.html"', homepage)
+            self.assertNotIn(
+                '<script src="/assets/js/mobile-navigation.js" defer></script>',
+                (root / "gallery" / "index.html").read_text(encoding="utf-8"),
+            )
             self.assertIn(
                 'content="0;url=/about/"',
                 (root / "about.html").read_text(encoding="utf-8"),
@@ -71,7 +80,8 @@ class BuildPrettyUrlsTests(unittest.TestCase):
             )
             (archive / "index.html").write_text(
                 '<html><head><link rel="stylesheet" href="/assets/css/archive.css"></head>'
-                '<body><a href="../../about.html">About</a></body></html>',
+                '<body><details class="mobile-navigation"></details>'
+                '<a href="../../about.html">About</a></body></html>',
                 encoding="utf-8",
             )
 
@@ -81,6 +91,10 @@ class BuildPrettyUrlsTests(unittest.TestCase):
             self.assertIn('href="/about/"', project)
             self.assertIn('<base href="/" />', project)
             self.assertIn('href="/assets/css/archive.css"', project)
+            self.assertIn(
+                '<script src="/assets/js/mobile-navigation.js" defer></script>',
+                project,
+            )
 
 
 if __name__ == "__main__":

@@ -121,6 +121,14 @@ summary:focus-visible,
     from { opacity: 0; transform: translateY(-8px) scaleY(0.96); }
     to { opacity: 1; transform: translateY(0) scaleY(1); }
   }
+  .mobile-navigation[open].is-closing .mobile-navigation-links {
+    animation: mobile-menu-slide-out 180ms ease-in both;
+    transform-origin: top right;
+  }
+  @keyframes mobile-menu-slide-out {
+    from { opacity: 1; transform: translateY(0) scaleY(1); }
+    to { opacity: 0; transform: translateY(-8px) scaleY(0.96); }
+  }
   main {
     margin-left: 0; padding-top: calc(68px + env(safe-area-inset-top, 0px)); height: auto;
     min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); overflow: visible;
