@@ -51,9 +51,11 @@ class BuildPrettyUrlsTests(unittest.TestCase):
             )
 
             build_pretty_urls(root)
-            self.assertIn(
-                'href="/gallery/?from=about#photos"',
-                (root / "about" / "index.html").read_text(encoding="utf-8"),
+            about = (root / "about" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="/gallery/?from=about#photos"', about)
+            self.assertEqual(
+                1,
+                about.count('<script src="/assets/js/mobile-navigation.js" defer></script>'),
             )
             homepage = (root / "index.html").read_text(encoding="utf-8")
             self.assertEqual(
