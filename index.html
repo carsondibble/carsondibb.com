@@ -262,7 +262,7 @@
       background-size: cover;
       background-repeat: no-repeat;
       opacity: 0.26;
-      transform: translate3d(0, var(--background-parallax-offset, 0px), 0) scale(1.08);
+      transform: translate3d(0, var(--background-parallax-offset, 0px), 0) scale(1.16);
       transform-origin: center;
       pointer-events: none;
     }
@@ -1042,7 +1042,7 @@
         featureSections.forEach((section) => {
           const bounds = section.getBoundingClientRect();
           const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
-          const offset = Math.max(-18, Math.min(18, distanceFromCenter * 0.025));
+          const offset = Math.max(-60, Math.min(60, distanceFromCenter * 0.08));
           section.style.setProperty("--background-parallax-offset", `${offset}px`);
         });
       };
