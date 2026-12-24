@@ -1035,14 +1035,14 @@
         featureImageElements.forEach((image) => {
           const bounds = image.closest(".feature-image").getBoundingClientRect();
           const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
-          const offset = Math.max(-54, Math.min(54, distanceFromCenter * 0.09));
+          const offset = Math.max(-59.4, Math.min(59.4, distanceFromCenter * 0.099));
           image.style.setProperty("--parallax-offset", `${offset}px`);
         });
 
         featureSections.forEach((section) => {
           const bounds = section.getBoundingClientRect();
           const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
-          const offset = Math.max(-202.5, Math.min(202.5, distanceFromCenter * 0.27));
+          const offset = Math.max(-222.75, Math.min(222.75, distanceFromCenter * 0.297));
           section.style.setProperty("--background-parallax-offset", `${offset}px`);
         });
       };
