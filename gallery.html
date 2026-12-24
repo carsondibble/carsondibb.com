@@ -401,6 +401,24 @@
     const images = document.querySelectorAll(".gallery-item img");
     const galleryItems = document.querySelectorAll(".gallery-item");
 
+    const hoverBackdrop = document.createElement("div");
+    hoverBackdrop.className = "gallery-hover-backdrop";
+    hoverBackdrop.setAttribute("aria-hidden", "true");
+    document.body.prepend(hoverBackdrop);
+
+    galleryItems.forEach((item) => {
+      item.addEventListener("mouseenter", () => {
+        const image = item.querySelector("img");
+        hoverBackdrop.style.backgroundImage = `url("${image.src}")`;
+        hoverBackdrop.classList.remove("is-fading-out");
+        requestAnimationFrame(() => hoverBackdrop.classList.add("is-visible"));
+      });
+      item.addEventListener("mouseleave", () => {
+        hoverBackdrop.classList.remove("is-visible");
+        hoverBackdrop.classList.add("is-fading-out");
+      });
+    });
+
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const closeButton = document.getElementById("close");

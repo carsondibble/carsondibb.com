@@ -203,6 +203,50 @@ main {
   transform: scale(1.03);
 }
 
+.gallery-hover-backdrop {
+  display: none;
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  body {
+    isolation: isolate;
+  }
+
+  .gallery-hover-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 144ms ease-out;
+  }
+
+  .gallery-hover-backdrop.is-visible {
+    opacity: 0.12;
+  }
+
+  .gallery-hover-backdrop.is-fading-out {
+    opacity: 0;
+    transition-duration: 172.8ms;
+  }
+
+  main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-hover-backdrop {
+    transition: none;
+  }
+}
+
 /* ========================================
    OVERLAY
 ======================================== */
