@@ -21,6 +21,22 @@
     return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${size}`;
   }
 
+  function addProjectCardBackdrop(card) {
+    const cover = card.querySelector(":scope > img");
+    const copy = card.querySelector(":scope > .project-card-copy");
+    if (!cover || !copy || copy.querySelector(".project-card-backdrop")) return;
+
+    const backdrop = cover.cloneNode();
+    backdrop.className = "project-card-backdrop";
+    backdrop.alt = "";
+    backdrop.setAttribute("aria-hidden", "true");
+    copy.prepend(backdrop);
+  }
+
+  if (projectList) {
+    projectList.querySelectorAll(".project-card").forEach(addProjectCardBackdrop);
+  }
+
   function parseFolderId(folderUrl) {
     let url;
     try {
@@ -109,6 +125,7 @@
       copy.append(description);
     }
     link.append(copy);
+    addProjectCardBackdrop(link);
     return link;
   }
 

@@ -219,7 +219,24 @@ body {
 }
 
 .project-card-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 18px;
+}
+
+.project-card img.project-card-backdrop {
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  aspect-ratio: auto;
+  object-fit: cover;
+  background: none;
+  filter: blur(4px);
+  opacity: 0.2;
+  pointer-events: none;
 }
 
 .project-card h2 {
