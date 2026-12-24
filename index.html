@@ -256,6 +256,7 @@
     .hero h1 .welcome-title__next {
       position: absolute;
       inset: 0;
+      z-index: 0;
       opacity: 0;
       background-image: var(--welcome-next-image, url("/assets/images/optimized/photo2-1800.jpg"));
     }
@@ -263,10 +264,11 @@
     .hero h1 .welcome-title__outline {
       position: absolute;
       inset: 0;
+      z-index: 1;
       background: none;
       -webkit-background-clip: border-box;
       background-clip: border-box;
-      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+      -webkit-text-stroke: 1.5px #fff;
       pointer-events: none;
     }
 
