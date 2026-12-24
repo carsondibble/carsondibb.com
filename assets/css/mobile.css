@@ -54,7 +54,7 @@
     mask-size: contain;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 180ms ease 200ms;
+    transition: opacity 180ms ease 0s;
     z-index: 1;
   }
 
