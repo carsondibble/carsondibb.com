@@ -116,14 +116,18 @@
   .sidebar-links a[href*="archive"]::before {
     content: "";
     position: absolute;
-    inset: 0;
+    left: 50%;
+    top: 50%;
+    width: 118px;
+    height: 28px;
+    transform: translate(-50%, -50%);
     z-index: -1;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     filter: blur(4px) brightness(0.75);
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 95%);
-    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 90%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 90%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.28s ease;
