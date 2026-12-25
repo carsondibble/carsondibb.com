@@ -181,6 +181,10 @@ summary:focus-visible,
     margin-left: 0; padding-top: calc(68px + env(safe-area-inset-top, 0px)); height: auto;
     min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); overflow: visible;
   }
+  .breadcrumbs,
+  #to-top {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {

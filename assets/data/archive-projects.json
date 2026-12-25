@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "slug":  "fall-photoshoot",
         "category":  "Photoshoot",
@@ -321,6 +321,15 @@
         "description":  "Photos from the Davis High Luminary Night, photographed by Carson Dibb. Luminary Night is a yearly ritual where students set goals and reflect on their high school experience.",
         "folderUrl":  "https://drive.google.com/drive/folders/1XCWcCDybmOE5Jq8QyvHOgWYKrRgehQ1a?usp=sharing",
         "coverFileId":  "1PAMw6MIuuBTlU2to5jYIdzeCsi0WoGq5",
+        "access":  "public"
+    },
+    {
+        "slug":  "sparks-venue-swing-dancing",
+        "category":  "Event",
+        "title":  "Sparks Venue Swing Dancing",
+        "description":  "Photos from Sparks Venue Swing Dancing, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1QzLSC22-nAZocEyqK-w2Kwf0YNxtbrFw?usp=sharing",
+        "coverFileId":  "1FJv7pPoE16fL3tDhmI90PmLJyYz8PSwK",
         "access":  "public"
     }
 ]
