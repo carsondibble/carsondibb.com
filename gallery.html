@@ -414,6 +414,27 @@
     hoverBackdrop.setAttribute("aria-hidden", "true");
     document.body.prepend(hoverBackdrop);
 
+    const bottomBanner = document.querySelector(".gallery-bottom-slideshow");
+    const ctaSection = document.querySelector(".contact-cta");
+    const siteFooter = document.querySelector("footer");
+    function syncBottomBanner() {
+      if (!bottomBanner || !ctaSection || !siteFooter) return;
+      const bodyTop = document.body.getBoundingClientRect().top;
+      const top = ctaSection.getBoundingClientRect().top - bodyTop;
+      const bottom = siteFooter.getBoundingClientRect().top - bodyTop;
+      bottomBanner.style.top = `${top}px`;
+      bottomBanner.style.height = `${Math.max(0, bottom - top)}px`;
+    }
+    syncBottomBanner();
+    window.addEventListener("load", syncBottomBanner);
+    window.addEventListener("resize", syncBottomBanner);
+    if (typeof ResizeObserver === "function" && ctaSection && siteFooter) {
+      const bannerObserver = new ResizeObserver(syncBottomBanner);
+      bannerObserver.observe(document.querySelector("main"));
+      bannerObserver.observe(ctaSection);
+      bannerObserver.observe(siteFooter);
+    }
+
     galleryItems.forEach((item) => {
       item.addEventListener("mouseenter", () => {
         const image = item.querySelector("img");
