@@ -2,6 +2,7 @@ import html
 import json
 import os
 import re
+import shutil
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -257,6 +258,7 @@ def main():
     projects = load_projects()
     api_key = os.environ.get("GOOGLE_DRIVE_API_KEY", "").strip()
     sitemap_urls = list(STATIC_PAGES)
+    public_slugs = set()
     for project in projects:
         slug = project.get("slug", "")
         if not re.fullmatch(r"[a-z0-9-]+", slug):
@@ -282,7 +284,14 @@ def main():
             encoding="utf-8",
             newline="\n",
         )
+        public_slugs.add(slug)
         sitemap_urls.append(f"/archive/{slug}/")
+
+    archive_root = ROOT / "archive"
+    if archive_root.exists():
+        for entry in archive_root.iterdir():
+            if entry.is_dir() and entry.name not in public_slugs:
+                shutil.rmtree(entry)
 
     SITEMAP_FILE.write_text(
         render_sitemap(sitemap_urls),

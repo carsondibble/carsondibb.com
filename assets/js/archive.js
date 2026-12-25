@@ -237,10 +237,8 @@
     document.querySelector("[data-project-title]").textContent = project.title;
     document.querySelector("[data-project-description]").textContent = project.description || "";
     document.querySelector("[data-project-breadcrumb]").textContent = project.title;
-    const canonicalUrl = new URL(window.location.href);
-    canonicalUrl.search = new URLSearchParams({ project: project.slug }).toString();
-    canonicalUrl.hash = "";
-    document.querySelector('link[rel="canonical"]').href = canonicalUrl.href;
+    document.querySelector('link[rel="canonical"]').href =
+      `https://www.carsondibb.com/archive/${encodeURIComponent(project.slug)}/`;
     document.querySelector('meta[name="description"]').content =
       project.description || `Browse photos from ${project.title} by Carson Dibb.`;
     document.querySelector('meta[property="og:title"]').content = document.title;

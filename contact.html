@@ -45,6 +45,8 @@
 
 	<link rel="stylesheet" href="/assets/css/contact.css" />
 	<link rel="stylesheet" href="/assets/css/mobile.css" />
+	<script src="/assets/js/mobile-navigation.js" defer></script>
+	<script src="/assets/js/signature-photo-fill.js" defer></script>
 </head>
 
 <body>
@@ -81,13 +83,13 @@
 		<img class="slide active" src="/assets/images/optimized/photo23-1800.jpg" srcset="/assets/images/optimized/photo23-800.jpg 800w, /assets/images/optimized/photo23-1800.jpg 1620w" sizes="100vw" alt=""
 			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 1; transition: opacity 1.5s ease-in-out; "  fetchpriority="high" decoding="async" width="1620" height="1080" />
 		<img class="slide" src="/assets/images/optimized/photo8-1800.jpg" srcset="/assets/images/optimized/photo8-800.jpg 800w, /assets/images/optimized/photo8-1800.jpg 1800w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  loading="lazy" decoding="async" width="1800" height="2700" />
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1800" height="2700" />
 		<img class="slide" src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  loading="lazy" decoding="async" width="1080" height="1620" />
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1080" height="1620" />
 		<img class="slide" src="/assets/images/optimized/photo17-1800.jpg" srcset="/assets/images/optimized/photo17-800.jpg 800w, /assets/images/optimized/photo17-1800.jpg 1800w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  loading="lazy" decoding="async" width="1800" height="2705" />
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1800" height="2705" />
 		<img class="slide" src="/assets/images/optimized/photo29-1800.jpg" srcset="/assets/images/optimized/photo29-800.jpg 759w, /assets/images/optimized/photo29-1800.jpg 759w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  loading="lazy" decoding="async" width="759" height="1138" />
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="759" height="1138" />
 	</div> <!-- Dark overlay -->
 	<div
 		style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.42); z-index: 1; pointer-events: none; ">
@@ -112,19 +114,19 @@
 
 			<form action="https://api.web3forms.com/submit" method="POST">
 				<input type="hidden" name="access_key" value="bc09d7ec-ba78-420c-aea5-d7078cbcad25">
-				<input type="hidden" name="redirect" value="https://www.carsondibb.com/thank-you.html">
+				<input type="hidden" name="redirect" value="https://www.carsondibb.com/thank-you/">
 				<div class="form-row">
-					<input type="text" name="name" placeholder="Name*" required>
-					<input type="email" name="email" placeholder="Email*" required>
+					<input id="contact-name" type="text" name="name" placeholder="Name*" aria-label="Name" required>
+					<input id="contact-email" type="email" name="email" placeholder="Email*" aria-label="Email" required>
 				</div>
-				<textarea name="message" placeholder="Content" required></textarea>
+				<textarea id="contact-message" name="message" placeholder="Content" aria-label="Message" required></textarea>
 				<div class="h-captcha" data-captcha="true"></div>
 				<p class="captcha-error" role="alert" hidden>Please complete the human verification before submitting.</p>
 				<button type="submit">Submit</button>
 			</form>
 			<p class="contact-note">
 				You can also contact me through
-				<a href="https://www.instagram.com/carsondibb/" target="_blank">
+				<a href="https://www.instagram.com/carsondibb/" target="_blank" rel="noopener noreferrer">
 					Instagram
 				</a>
 				or
@@ -145,8 +147,15 @@
 
 		contactForm.addEventListener("submit", (event) => {
 			const captchaResponse = contactForm.querySelector('textarea[name="h-captcha-response"]');
-			if (!captchaResponse || !captchaResponse.value.trim()) {
+			if (!captchaResponse) {
 				event.preventDefault();
+				captchaError.textContent = "Human verification could not load (it may be blocked by a browser extension). Please refresh or email me directly.";
+				captchaError.hidden = false;
+				return;
+			}
+			if (!captchaResponse.value.trim()) {
+				event.preventDefault();
+				captchaError.textContent = "Please complete the human verification before submitting.";
 				captchaError.hidden = false;
 				return;
 			}

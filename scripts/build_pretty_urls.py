@@ -42,8 +42,14 @@ def _rewrite_document(document, routes, current_route):
         flags=re.IGNORECASE,
     )
     for filename, route in routes.items():
-        document = document.replace(f"{SITE}/{filename}", f"{SITE}{route}")
-    document = document.replace(f"{SITE}/index.html", f"{SITE}/")
+        pattern = re.escape(f"{SITE}/{filename}") + r"(?=$|[?#\"'<>\s])"
+        document = re.sub(pattern, f"{SITE}{route}", document, flags=re.IGNORECASE)
+    document = re.sub(
+        re.escape(f"{SITE}/index.html") + r"(?=$|[?#\"'<>\s])",
+        f"{SITE}/",
+        document,
+        flags=re.IGNORECASE,
+    )
 
     mobile_navigation_script = '<script src="/assets/js/mobile-navigation.js" defer></script>'
     if (
@@ -156,7 +162,8 @@ def build_pretty_urls(root=ROOT):
                 raise ValueError("Cannot add the homepage URL redirect: document has no <head> element.")
         path.write_text(document, encoding="utf-8", newline="\n")
 
-    for filename, route in routes.items():
+    for filename in source_pages:
+        route = routes[filename.casefold()]
         (root / filename).write_text(
             _redirect_document(route),
             encoding="utf-8",

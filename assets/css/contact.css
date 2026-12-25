@@ -399,7 +399,7 @@ body:has(.contact-content) .hero-slideshow + div {
 }
 
 body:has(.contact-content) #sidebar {
-  z-index: 5;
+  z-index: 1000;
 }
 
 body:has(.contact-content) .contact-content {
@@ -524,7 +524,7 @@ body:has(.contact-content) .contact-box .contact-note {
     inset: 0 0 auto;
     width: 100%;
     height: calc(68px + env(safe-area-inset-top, 0px));
-    z-index: 5;
+    z-index: 1000;
   }
 
   body:has(.contact-content) .contact-content {

@@ -1,4 +1,10 @@
-window.ARCHIVE_CONFIG = { apiKey: "", projects: [] };
+window.ARCHIVE_CONFIG = window.ARCHIVE_CONFIG || Object.create(null);
+if (typeof window.ARCHIVE_CONFIG.apiKey !== "string") {
+  window.ARCHIVE_CONFIG.apiKey = "";
+}
+if (!Array.isArray(window.ARCHIVE_CONFIG.projects)) {
+  window.ARCHIVE_CONFIG.projects = [];
+}
 window.ARCHIVE_PROJECTS_PROMISE = fetch("/assets/data/archive-projects.json")
   .then((response) => {
     if (!response.ok) {

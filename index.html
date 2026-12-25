@@ -524,6 +524,9 @@
       position: absolute;
       top: 20px;
       right: 35px;
+      background: transparent;
+      border: 0;
+      padding: 0;
       color: #fff;
       font-size: 50px;
       font-weight: 300;
@@ -552,55 +555,6 @@
     #photo-location,
     #photo-details {
       font-size: 12px;
-    }
-
-    #to-top {
-      position: fixed;
-      right: 35px;
-      bottom: 35px;
-      width: 50px;
-      height: 50px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: rgba(17, 17, 17, 0.9);
-      color: #fff;
-      border: 1px solid #666;
-      border-radius: 0;
-      cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(15px);
-      transition:
-        opacity 0.3s,
-        visibility 0.3s,
-        transform 0.3s;
-      z-index: 200;
-    }
-
-    #to-top::before {
-      content: "";
-      width: 0;
-      height: 0;
-      border-left: 9px solid transparent;
-      border-right: 9px solid transparent;
-      border-bottom: 14px solid currentColor;
-    }
-
-    #to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    #to-top:hover {
-      background: #fff;
-      color: #111;
-      border-color: #fff;
-    }
-
-    #to-top span {
-      display: none;
     }
 
     /* ========================================
@@ -688,21 +642,15 @@
         white-space: normal;
         width: 90%;
       }
-
-      #to-top {
-        right: 20px;
-        bottom: 20px;
-      }
     }
   </style>
   <link rel="stylesheet" href="/assets/css/mobile.css" />
+  <script src="/assets/js/mobile-navigation.js" defer></script>
+  <script src="/assets/js/signature-photo-fill.js" defer></script>
 </head>
 
 <body>
   <div id="page-transition"></div>
-  <button id="to-top" aria-label="Back to top">
-    <span>Back to top</span>
-  </button>
   <nav id="sidebar">
     <div class="logo">
       <img class="sidebar-signature" src="/assets/images/signature.svg" alt="" aria-hidden="true" />
@@ -758,7 +706,7 @@
               filter: grayscale(100%);
               opacity: 0;
               transition: opacity 3s ease-in-out;
-            "  loading="lazy" decoding="async" width="1800" height="1198" />
+            "  decoding="async" width="1800" height="1198" />
 
         <img class="slide" src="/assets/images/optimized/photo19-1800.jpg" srcset="/assets/images/optimized/photo19-800.jpg 800w, /assets/images/optimized/photo19-1800.jpg 1800w" sizes="100vw" alt="" style="
               position: absolute;
@@ -770,7 +718,7 @@
               filter: grayscale(100%);
               opacity: 0;
               transition: opacity 3s ease-in-out;
-            "  loading="lazy" decoding="async" width="1800" height="1200" />
+            "  decoding="async" width="1800" height="1200" />
 
         <img class="slide" src="/assets/images/optimized/photo4-1800.jpg" srcset="/assets/images/optimized/photo4-800.jpg 671w, /assets/images/optimized/photo4-1800.jpg 671w" sizes="100vw" alt="" style="
               position: absolute;
@@ -782,7 +730,7 @@
               filter: grayscale(100%);
               opacity: 0;
               transition: opacity 3s ease-in-out;
-            "  loading="lazy" decoding="async" width="671" height="1006" />
+            "  decoding="async" width="671" height="1006" />
 
         <img class="slide" src="/assets/images/optimized/photo31-1800.jpg" srcset="/assets/images/optimized/photo31-800.jpg 800w, /assets/images/optimized/photo31-1800.jpg 1620w" sizes="100vw" alt="" style="
               position: absolute;
@@ -794,7 +742,7 @@
               filter: grayscale(100%);
               opacity: 0;
               transition: opacity 3s ease-in-out;
-            "  loading="lazy" decoding="async" width="1620" height="1080" />
+            "  decoding="async" width="1620" height="1080" />
       </div>
 
       <!-- Dark overlay -->
@@ -836,20 +784,29 @@
     <script>
       const slides = document.querySelectorAll(".hero .slide");
       const welcomeHeading = document.querySelector(".hero h1");
-      const scrollIndicator = document.querySelector(".scroll-indicator");
-      const featuredSection = document.querySelector(".featured");
 
       let currentSlide = 0;
+      let slideTransitionTimer = 0;
 
       /* HERO SLIDESHOW */
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const setWelcomeImage = (property, slide) => {
           const imageUrl = slide.currentSrc || slide.src;
-          welcomeHeading.style.setProperty(property, `url("${imageUrl}")`);
+          if (imageUrl) {
+            welcomeHeading.style.setProperty(property, `url("${imageUrl}")`);
+          }
         };
         setWelcomeImage("--welcome-slide-image", slides[currentSlide]);
 
         setInterval(() => {
+          if (document.hidden) return;
+          if (slideTransitionTimer) {
+            window.clearTimeout(slideTransitionTimer);
+            slideTransitionTimer = 0;
+            setWelcomeImage("--welcome-slide-image", slides[currentSlide]);
+            welcomeHeading.classList.remove("is-transitioning");
+          }
+
           slides[currentSlide].style.opacity = "0";
 
           currentSlide = (currentSlide + 1) % slides.length;
@@ -858,32 +815,14 @@
           setWelcomeImage("--welcome-next-image", nextSlide);
           welcomeHeading.classList.add("is-transitioning");
           slides[currentSlide].style.opacity = "1";
-          setTimeout(() => {
+          slideTransitionTimer = window.setTimeout(() => {
+            slideTransitionTimer = 0;
             setWelcomeImage("--welcome-slide-image", nextSlide);
             welcomeHeading.classList.remove("is-transitioning");
           }, 3000);
         }, 4000);
       }
 
-      /* SCROLL TO EXPLORE */
-      scrollIndicator.addEventListener("click", () => {
-        featuredSection.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth",
-        });
-      });
-
-      /* FADE INDICATOR WHEN SCROLLING */
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-          scrollIndicator.style.opacity = "0";
-          scrollIndicator.style.pointerEvents = "none";
-        } else {
-          scrollIndicator.style.opacity = "1";
-          scrollIndicator.style.pointerEvents = "auto";
-        }
-      });
       /* ========================================
  PAGE TRANSITION
 ======================================== */
@@ -891,6 +830,17 @@
       const pageTransition = document.getElementById("page-transition");
 
       document.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
         const link = event.target.closest("a[href]");
 
         if (!link) return;
@@ -953,7 +903,7 @@
     <section class="featured featured--football featured--reverse" aria-labelledby="football-heading">
       <article class="feature-row">
         <div class="feature-image" data-title="Catch" data-location="Davis Darts Stadium"
-          data-details="© Carson Dibb • Canon EOS R8 • 50mm f/1.8 • 1/30s • ISO 2075">
+          data-details="© Carson Dibb • Canon EOS R8 • 50mm f/3.2 • 1/640s • ISO 640">
           <img src="/assets/images/optimized/catch-photo.jpg" srcset="/assets/images/optimized/catch-photo.jpg 768w" sizes="(max-width: 900px) calc(100vw - 50px), 40vw" alt="Football players reaching for a catch under the goalpost at Davis Darts Stadium in Utah, photographed by Carson Dibb." loading="lazy" decoding="async" width="768" height="1152" />
         </div>
         <div class="feature-copy">
@@ -1021,8 +971,8 @@
     </nav>
   </footer>
 
-  <div id="lightbox" aria-hidden="true">
-    <span id="close" aria-label="Close">&times;</span>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="photo-title" aria-hidden="true" tabindex="-1">
+    <button id="close" type="button" aria-label="Close">&times;</button>
     <img id="lightbox-img" alt="" />
     <div id="photo-info">
       <div id="photo-title"></div>
@@ -1033,6 +983,7 @@
 
   <script>
     const lightbox = document.getElementById("lightbox");
+    const closeButton = document.getElementById("close");
     const lightboxImg = document.getElementById("lightbox-img");
     const title = document.getElementById("photo-title");
     const locationText = document.getElementById("photo-location");
@@ -1042,6 +993,7 @@
     let touchStart = null;
     let previousDocumentOverflow = "";
     let previousBodyOverflow = "";
+    let previouslyFocusedElement = null;
 
     function showPhoto(index) {
       if (index < 0 || index >= featureImages.length) return;
@@ -1055,15 +1007,28 @@
       details.textContent = card.dataset.details;
     }
 
+    function openLightbox(index, trigger) {
+      previouslyFocusedElement = trigger;
+      showPhoto(index);
+      previousDocumentOverflow = document.documentElement.style.overflow;
+      previousBodyOverflow = document.body.style.overflow;
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    }
+
     featureImages.forEach((card, index) => {
-      card.addEventListener("click", () => {
-        showPhoto(index);
-        previousDocumentOverflow = document.documentElement.style.overflow;
-        previousBodyOverflow = document.body.style.overflow;
-        lightbox.classList.add("active");
-        lightbox.setAttribute("aria-hidden", "false");
-        document.documentElement.style.overflow = "hidden";
-        document.body.style.overflow = "hidden";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", card.dataset.title ? `Open ${card.dataset.title} photo` : "Open photo");
+      card.addEventListener("click", () => openLightbox(index, card));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(index, card);
+        }
       });
     });
 
@@ -1072,6 +1037,7 @@
       lightbox.setAttribute("aria-hidden", "true");
       document.documentElement.style.overflow = previousDocumentOverflow;
       document.body.style.overflow = previousBodyOverflow;
+      previouslyFocusedElement?.focus();
     }
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox || e.target.id === "close") closeLightbox();
@@ -1080,6 +1046,9 @@
       if (!lightbox.classList.contains("active")) return;
       if (e.key === "Escape") {
         closeLightbox();
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        closeButton.focus();
       } else if (e.key === "ArrowLeft" && currentPhotoIndex > 0) {
         e.preventDefault();
         showPhoto(currentPhotoIndex - 1);
@@ -1139,17 +1108,7 @@
       window.addEventListener("resize", requestParallaxUpdate);
       requestParallaxUpdate();
     }
-
-    const toTop = document.getElementById("to-top");
-    window.addEventListener("scroll", () =>
-      toTop.classList.toggle("visible", window.scrollY > 500),
-    );
-    toTop.addEventListener("click", () =>
-      window.scrollTo({ top: 0, behavior: "smooth" }),
-    );
   </script>
 </body>
 
 </html>
-
-<!-- Git connection test -->

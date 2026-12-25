@@ -98,25 +98,6 @@
       transition: opacity 0.3s ease;
     }
 
-    .signature-name {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-
-      width: max-content;
-
-      color: white;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 80px;
-      font-weight: 1800;
-      letter-spacing: 2px;
-      text-align: center;
-
-      opacity: 0;
-      transition: opacity 0.8s ease;
-    }
-
     .signature-link:hover .sidebar-signature {
       opacity: 0;
     }
@@ -395,6 +376,8 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/mobile.css" />
+  <script src="/assets/js/mobile-navigation.js" defer></script>
+  <script src="/assets/js/signature-photo-fill.js" defer></script>
 </head>
 
 <body>
@@ -402,7 +385,7 @@
          SIDEBAR
     ======================================== -->
 
-  <aside id="sidebar">
+  <nav id="sidebar" aria-label="Main navigation">
     <!-- SIGNATURE -->
     <a href="index.html" class="signature-link">
       <div class="signature-container">
@@ -427,7 +410,7 @@
         <a href="contact.html">Contact</a>
       </nav>
     </details>
-  </aside>
+  </nav>
 
   <!-- ========================================
          MAIN CONTENT

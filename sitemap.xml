@@ -1,27 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.carsondibb.com/</loc></url>
-  <url><loc>https://www.carsondibb.com/gallery.html</loc></url>
-  <url><loc>https://www.carsondibb.com/about.html</loc></url>
-  <url><loc>https://www.carsondibb.com/contact.html</loc></url>
-  <url><loc>https://www.carsondibb.com/archive.html</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/robotics-competition/</loc></url>
-  <url><loc>https://www.carsondibb.com/sports-photography.html</loc></url>
-  <url><loc>https://www.carsondibb.com/event-photography.html</loc></url>
-  <url><loc>https://www.carsondibb.com/portrait-photography.html</loc></url>
-  <url><loc>https://www.carsondibb.com/concert-photography.html</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/undefeated-utah-vs-west-virginia/</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/usa-out/</loc></url>
+  <url><loc>https://www.carsondibb.com/gallery/</loc></url>
+  <url><loc>https://www.carsondibb.com/about/</loc></url>
+  <url><loc>https://www.carsondibb.com/contact/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/</loc></url>
+  <url><loc>https://www.carsondibb.com/sports-photography/</loc></url>
+  <url><loc>https://www.carsondibb.com/event-photography/</loc></url>
+  <url><loc>https://www.carsondibb.com/portrait-photography/</loc></url>
+  <url><loc>https://www.carsondibb.com/concert-photography/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/fall-photoshoot/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-high-6a-basketball-vs-highland/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/hanks-garage/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/utah-car-show/</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/project-107-private-event/</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/drum-and-bus-salt-lake-block-concert/</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/tony-hawk-skate-vert-alert/</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/dartman-photoshoot/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/foam-party-vcd-provo/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/foam-party-vcd-orem/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/tony-hawk-skate-vert-alert/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-vs-corner-canyon-red-out-football/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/bones-vcd-salt-lake-event/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/boston-massachusetts-portraits/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/provo-punkofest-concert/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-vs-layton-neon-out-football/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/robotics-competition/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/undefeated-utah-vs-west-virginia/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/usa-out/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/project-107-private-event/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/drum-and-bus-salt-lake-block-concert/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/dartman-photoshoot/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/385-concert/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/davis-state-girls-soccer-6a-championship/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/utah-state-tennis-championships-6a/</loc></url>
-  <url><loc>https://www.carsondibb.com/archive/davis-vs-corner-canyon-red-out-football/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/suu-silent-disco-event/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/cheer-halloween-fundraiser-dance/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-theater-presents-the-crucible/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-vs-farmington-state-playoff-football/</loc></url>
   <url><loc>https://www.carsondibb.com/archive/davis-vs-farmington-blackout/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-vs-american-fork-blackout-football/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/mountain-trampoline/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/capitol-photoshoot/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/kaysville-fireworks-show/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/university-of-utah-jersey-photoshoot/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/varsity-lacrosse-game/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/comic-product-shoot/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/dartman-merch-photoshoot/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/charity-santa-photoshoot/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/davis-high-luminary-night/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/sparks-venue-swing-dancing/</loc></url>
+  <url><loc>https://www.carsondibb.com/archive/utah-crimson-nights-event/</loc></url>
 </urlset>

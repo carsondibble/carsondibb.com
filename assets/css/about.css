@@ -286,20 +286,6 @@ RESPONSIVE
     .about-text p {
         font-size: clamp(17px, 4.5vw, 21px);
     }
-
-    .contact-cta {
-        margin-top: 80px;
-        padding: 60px 20px;
-    }
-
-    .contact-cta h2 {
-        font-size: 42px;
-        letter-spacing: 5px;
-    }
-
-    .contact-cta p {
-        font-size: 18px;
-    }
 }
 
 @media (max-width: 600px) {

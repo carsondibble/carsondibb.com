@@ -49,12 +49,44 @@ jobs:
           python scripts/test_build_seo_pages.py
       - name: Generate extension-free page routes
         run: python scripts/build_pretty_urls.py
+      - name: Stage deployable site files
+        run: |
+          python - <<'PY'
+          import pathlib, shutil
+
+          root = pathlib.Path(".")
+          out = root / "_site"
+          if out.exists():
+              shutil.rmtree(out)
+          out.mkdir()
+
+          skip_dirs = {".git", ".github", ".vscode", "scripts", "assets", "_site", "__pycache__"}
+          for entry in root.iterdir():
+              if entry.is_file() and (entry.suffix == ".html" or entry.name in {"robots.txt", "sitemap.xml", "CNAME"}):
+                  shutil.copy2(entry, out / entry.name)
+              elif entry.is_dir() and entry.name not in skip_dirs:
+                  shutil.copytree(entry, out / entry.name)
+
+          for sub in ("css", "js", "data", "video"):
+              src = root / "assets" / sub
+              if src.exists():
+                  shutil.copytree(src, out / "assets" / sub)
+
+          images_out = out / "assets" / "images"
+          images_out.mkdir(parents=True, exist_ok=True)
+          for name in ("favicon.png", "signature.svg"):
+              src = root / "assets" / "images" / name
+              if src.exists():
+                  shutil.copy2(src, images_out / name)
+          optimized = root / "assets" / "images" / "optimized"
+          if optimized.exists():
+              shutil.copytree(optimized, images_out / "optimized")
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: "github-pages-${{ github.run_attempt }}"
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Wait for Pages artifact metadata
         env:
           ARTIFACT_NAME: github-pages-${{ github.run_attempt }}

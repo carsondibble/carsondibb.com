@@ -4,10 +4,25 @@
     const links = navigation.querySelector(".mobile-navigation-links");
     if (!summary || !links) return;
 
+    const desktopQuery = window.matchMedia("(min-width: 901px)");
+
+    function resetMenu() {
+      navigation.open = false;
+      navigation.classList.remove("is-closing");
+    }
+
     function closeMenu() {
       if (!navigation.open || navigation.classList.contains("is-closing")) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        resetMenu();
+        return;
+      }
       navigation.classList.add("is-closing");
     }
+
+    desktopQuery.addEventListener("change", (event) => {
+      if (event.matches) resetMenu();
+    });
 
     let touchStart = null;
 
@@ -19,8 +34,7 @@
         return;
       }
 
-      navigation.open = false;
-      navigation.classList.remove("is-closing");
+      resetMenu();
     });
 
     summary.addEventListener("click", (event) => {

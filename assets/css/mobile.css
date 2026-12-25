@@ -181,8 +181,13 @@ summary:focus-visible,
     margin-left: 0; padding-top: calc(68px + env(safe-area-inset-top, 0px)); height: auto;
     min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); overflow: visible;
   }
-  .breadcrumbs,
-  #to-top {
+  main.archive-main,
+  main.service-main,
+  main.error-page,
+  main:has(> .gallery) {
+    padding-top: calc(92px + env(safe-area-inset-top, 0px));
+  }
+  .breadcrumbs {
     display: none;
   }
 }
@@ -196,7 +201,6 @@ summary:focus-visible,
   .contact-cta { height: auto; min-height: 440px; padding: 48px 20px; }
   .contact-cta h2 { font-size: clamp(30px, 8vw, 42px); letter-spacing: 3px; }
   .contact-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #to-top { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (hover: none) {
@@ -226,13 +230,13 @@ body:has(.contact-content) .hero-slideshow + div {
 }
 body:has(.contact-content) .hero-slideshow { z-index: 0 !important; overflow: hidden !important; }
 body:has(.contact-content) .hero-slideshow + div { z-index: 1 !important; pointer-events: none; }
-body:has(.contact-content) #sidebar { z-index: 5; }
+body:has(.contact-content) #sidebar { z-index: 1000; }
 body:has(.contact-content) .contact-content {
-  position: fixed; z-index: 10; inset: 0 0 0 280px; width: auto; height: 100vh; height: 100dvh;
+  position: fixed; z-index: 2; inset: 0 0 0 280px; width: auto; height: 100vh; height: 100dvh;
   min-height: 0; margin: 0; padding: 20px clamp(16px, 4vw, 60px); display: grid; place-items: center; overflow: hidden;
 }
 body:has(.contact-content) .contact-box {
-  position: relative; z-index: 11; width: min(600px, 100%); max-height: 100%;
+  position: relative; z-index: 3; width: min(600px, 100%); max-height: 100%;
   padding: clamp(16px, 4vh, 36px) clamp(18px, 4vw, 42px); overflow: hidden;
   background: rgba(10, 10, 10, 0.92); border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: 0 18px 60px rgb(0 0 0 / 55%); animation: none;
@@ -248,7 +252,7 @@ body:has(.contact-content) .contact-box .h-captcha { min-height: 72px; align-ite
 body:has(.contact-content) .contact-box button { min-height: 44px; margin-top: 0; }
 body:has(.contact-content) .contact-box .contact-note { margin: 8px 0 0 !important; font-size: 13px !important; line-height: 1.4; }
 @media (max-width: 900px) {
-  body:has(.contact-content) #sidebar { position: fixed; inset: 0 0 auto; width: 100%; height: calc(68px + env(safe-area-inset-top, 0px)); z-index: 5; }
+  body:has(.contact-content) #sidebar { position: fixed; inset: 0 0 auto; width: 100%; height: calc(68px + env(safe-area-inset-top, 0px)); z-index: 1000; }
   body:has(.contact-content) .contact-content {
     inset: calc(68px + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px); width: 100%; height: auto;
     min-height: 0; padding: 10px 16px;
