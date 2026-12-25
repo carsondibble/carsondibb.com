@@ -487,6 +487,7 @@ main {
 ======================================== */
 
 footer {
+  margin-left: 280px;
   padding: 30px 20px;
 
   background: #0d0d0d;
@@ -583,6 +584,10 @@ footer p {
   main {
     margin-left: 0;
     padding: 25px 25px 0;
+  }
+
+  footer {
+    margin-left: 0;
   }
 
   .gallery-item {
