@@ -44,6 +44,7 @@
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+    filter: none;
     -webkit-mask-image: var(--signature-fill-mask);
     mask-image: var(--signature-fill-mask);
     -webkit-mask-position: center;

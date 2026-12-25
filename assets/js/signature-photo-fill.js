@@ -62,7 +62,19 @@
       return { photo: galleryItem.querySelector("img"), owner: galleryItem };
     }
 
-    const image = target.closest("img:not(.sidebar-signature)");
+    const projectCard = target.closest(".project-card");
+    if (projectCard) {
+      const cover = projectCard.querySelector(":scope > img:not(.project-card-backdrop)");
+      if (cover) return { photo: cover, owner: projectCard };
+    }
+
+    const drivePhoto = target.closest(".drive-photo");
+    if (drivePhoto) {
+      const photo = drivePhoto.querySelector("img");
+      if (photo) return { photo, owner: drivePhoto };
+    }
+
+    const image = target.closest("img:not(.sidebar-signature):not(.project-card-backdrop)");
     if (image && !image.closest("#sidebar")) {
       const slideshow = image.closest(".hero-slideshow");
       return {
