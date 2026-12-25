@@ -436,7 +436,7 @@ main {
 }
 
 .contact-cta h2 {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 
   font-size: 28px;
   font-weight: 700;
@@ -444,30 +444,37 @@ main {
 }
 
 .contact-cta p {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 
-  color: #999;
+  color: #bbb;
   font-size: 14px;
+  line-height: 1.5;
 }
 
 .contact-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
 
-  padding: 8px 18px;
+  padding: 10px 24px;
 
-  color: white;
+  color: #fff;
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 
-  border: 1px solid #c49a45;
+  border: 1px solid #fff;
 
-  transition: 0.3s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .contact-button:hover {
-  background: #c49a45;
+  background: #fff;
   color: #111;
 }
 
