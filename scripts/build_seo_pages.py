@@ -217,7 +217,6 @@ def render_project(project, photos, api_key_available):
         {"".join(image_markup)}
       </section>
       <a class="archive-back-link" href="../../archive.html">← All projects</a>
-      <a class="archive-back-link" href="../../contact.html">Contact Carson Dibb about a photography project</a>
     </main>
     <dialog class="archive-lightbox" data-lightbox aria-label="Photo viewer">
       <div class="lightbox-controls">
