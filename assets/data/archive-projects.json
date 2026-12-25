@@ -340,5 +340,32 @@
         "folderUrl":  "https://drive.google.com/drive/folders/1Y5uiF3yeSYdpy8Esy3QQgwpOjk3ll9G4?usp=sharing",
         "coverFileId":  "1BgDVvD7wISNurn_Dc_9Q_M2IX6UJyhlc",
         "access":  "public"
+    },
+    {
+        "slug":  "davis-at-fremont-football-6a",
+        "category":  "Sport",
+        "title":  "Davis at Fremont Football 6A",
+        "description":  "Photos from Davis at Fremont Football 6A, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1rD9J46IX9umW1LigMLg_8ml3OPQUZlDg?usp=sharing",
+        "coverFileId":  "1RfyERk0tUFTh3dPcuWBslaQ9pqDmftQ5",
+        "access":  "public"
+    },
+    {
+        "slug":  "davis-at-mountain-ridge-6a-football",
+        "category":  "Sport",
+        "title":  "Davis at Mountain Ridge 6A Football",
+        "description":  "Photos from Davis at Mountain Ridge 6A Football, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1ZDlJtSLM9MGSCVYy2GY0F8Gftx7JjH4L?usp=sharing",
+        "coverFileId":  "1ZjJxdSYo-zQUxu-r7bb3i7H0Zkvg1Bj9",
+        "access":  "public"
+    },
+    {
+        "slug":  "davis-football-brown-and-gold-fundraiser",
+        "category":  "Sport",
+        "title":  "Davis Football Brown\u0026Gold Fundraiser",
+        "description":  "Photos from the Davis Football Brown\u0026Gold Fundraiser, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1S14fx8Mj-eOuTihlsD-VbiFGEtcl-N-c?usp=sharing",
+        "coverFileId":  "1J6qmgpggziTc0Sf7f5uZGh3rEZwNJOx8",
+        "access":  "public"
     }
 ]
