@@ -638,7 +638,13 @@
     #page-transition {
       position: fixed;
       inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       background: #111;
+      color: #fff;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -647,6 +653,25 @@
       transition:
         opacity 0.3s ease,
         visibility 0s linear 0.3s;
+    }
+
+    .page-transition-spinner {
+      width: 28px;
+      height: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: page-transition-spin 0.8s linear infinite;
+    }
+
+    @keyframes page-transition-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .page-transition-message {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     #page-transition.active {
@@ -660,6 +685,10 @@
     @media (prefers-reduced-motion: reduce) {
       #page-transition {
         transition: none;
+      }
+
+      .page-transition-spinner {
+        animation: none;
       }
     }
 
@@ -728,15 +757,18 @@
 </head>
 
 <body>
-  <div id="page-transition"></div>
+  <div id="page-transition" role="status" aria-live="polite">
+    <span class="page-transition-spinner" aria-hidden="true"></span>
+    <span class="page-transition-message" id="page-transition-message">Loading page...</span>
+  </div>
   <nav id="sidebar">
-    <a href="" class="logo" aria-label="Reload homepage">
+    <div class="logo">
       <div class="signature-slideshow-fill" aria-hidden="true">
         <span class="signature-slideshow-fill__current"></span>
         <span class="signature-slideshow-fill__next"></span>
       </div>
       <img class="sidebar-signature" src="/assets/images/signature.svg" alt="" aria-hidden="true" />
-    </a>
+    </div>
     <nav class="sidebar-links" aria-label="Main pages">
       <a href="gallery.html">Gallery</a>
       <a href="archive.html">Archive</a>
@@ -914,6 +946,7 @@
 ======================================== */
 
       const pageTransition = document.getElementById("page-transition");
+      const pageTransitionMessage = document.getElementById("page-transition-message");
 
       document.addEventListener("click", (event) => {
         if (
@@ -952,6 +985,7 @@
 
         event.preventDefault();
 
+        pageTransitionMessage.textContent = "Loading page...";
         pageTransition.classList.add("active");
 
         setTimeout(() => {
