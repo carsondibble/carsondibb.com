@@ -100,7 +100,49 @@
 .sidebar-links a:active { color: #c9c9c9; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar-links a { transition: none; }
+  .sidebar-links a,
+  .sidebar-links a::before { transition: none; }
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .sidebar-links a[href*="gallery"],
+  .sidebar-links a[href*="archive"] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .sidebar-links a[href*="gallery"]::before,
+  .sidebar-links a[href*="archive"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(4px) brightness(0.75);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 95%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 95%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  .sidebar-links a[href*="gallery"]::before {
+    background-image: url("/assets/images/optimized/photo2-800.jpg");
+  }
+
+  .sidebar-links a[href*="archive"]::before {
+    background-image: url("/assets/images/optimized/photo31-800.jpg");
+  }
+
+  .sidebar-links a[href*="gallery"]:hover::before,
+  .sidebar-links a[href*="gallery"]:focus-visible::before,
+  .sidebar-links a[href*="archive"]:hover::before,
+  .sidebar-links a[href*="archive"]:focus-visible::before {
+    opacity: 0.45;
+  }
 }
 
 .breadcrumbs { margin-bottom: 24px; color: #999; font-size: 13px; line-height: 1.5; }

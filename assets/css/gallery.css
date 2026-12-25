@@ -438,7 +438,7 @@ main {
   font-size: 28px;
   font-weight: 700;
   letter-spacing: 5px;
-  text-shadow: 0 2px 16px rgb(0 0 0 / 85%), 0 1px 4px rgb(0 0 0 / 90%);
+  text-shadow: 0 4px 18px rgb(0 0 0 / 90%), 0 2px 6px rgb(0 0 0 / 95%);
 }
 
 .contact-cta p {
@@ -447,7 +447,7 @@ main {
   color: #f0f0f0;
   font-size: 14px;
   line-height: 1.5;
-  text-shadow: 0 1px 10px rgb(0 0 0 / 90%), 0 1px 3px rgb(0 0 0 / 95%);
+  text-shadow: 0 3px 14px rgb(0 0 0 / 92%), 0 1px 4px rgb(0 0 0 / 95%);
 }
 
 .contact-button {
@@ -458,13 +458,15 @@ main {
 
   padding: 10px 24px;
 
-  background: rgba(17, 17, 17, 0.55);
+  background: rgba(17, 17, 17, 0.65);
   color: #fff;
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 85%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 55%);
 
   border: 1px solid #fff;
 
@@ -492,6 +494,7 @@ footer {
   color: #888;
   text-align: center;
   font-size: 14px;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 80%);
 }
 
 footer p {
