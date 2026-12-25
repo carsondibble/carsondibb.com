@@ -9,7 +9,6 @@
   const status = dialog.querySelector("[data-lightbox-status]");
   const previousButton = dialog.querySelector("[data-lightbox-previous]");
   const nextButton = dialog.querySelector("[data-lightbox-next]");
-  const fullscreenButton = dialog.querySelector("[data-lightbox-fullscreen]");
   let currentItems = [];
   let currentIndex = -1;
   let touchStart = null;
@@ -37,12 +36,6 @@
     };
   }
 
-  function updateFullscreenButton() {
-    const isFullscreen = document.fullscreenElement === dialog || dialog.classList.contains("is-fullscreen");
-    fullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
-    fullscreenButton.textContent = isFullscreen ? "Exit fullscreen" : "Fullscreen";
-  }
-
   function showPhoto(index) {
     if (index < 0 || index >= currentItems.length) return;
     const details = getPhotoDetails(currentItems[index]);
@@ -54,8 +47,8 @@
     caption.textContent = details.caption;
     counter.textContent = `${index + 1} of ${currentItems.length}`;
     driveLink.href = details.driveUrl;
-    previousButton.disabled = index === 0;
-    nextButton.disabled = index === currentItems.length - 1;
+    if (previousButton) previousButton.disabled = index === 0;
+    if (nextButton) nextButton.disabled = index === currentItems.length - 1;
   }
 
   function openPhoto(item) {
@@ -75,15 +68,6 @@
     dialog.showModal();
   }
 
-  function closeFullscreen() {
-    dialog.classList.remove("is-fullscreen");
-    if (document.fullscreenElement === dialog) {
-      document.exitFullscreen().catch(() => {
-        status.textContent = "Could not exit fullscreen. Use Escape to leave fullscreen.";
-      });
-    }
-  }
-
   document.addEventListener("click", (event) => {
     const item = event.target.closest(".drive-photo-button, .drive-photo");
     if (!item || !item.closest(".drive-gallery")) return;
@@ -91,33 +75,11 @@
     openPhoto(item);
   });
 
-  previousButton.addEventListener("click", () => showPhoto(currentIndex - 1));
-  nextButton.addEventListener("click", () => showPhoto(currentIndex + 1));
+  previousButton?.addEventListener("click", () => showPhoto(currentIndex - 1));
+  nextButton?.addEventListener("click", () => showPhoto(currentIndex + 1));
   dialog.querySelector("[data-lightbox-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
-  });
-
-  fullscreenButton.addEventListener("click", () => {
-    status.textContent = "";
-    if (document.fullscreenElement === dialog || dialog.classList.contains("is-fullscreen")) {
-      closeFullscreen();
-      updateFullscreenButton();
-      return;
-    }
-
-    if (typeof dialog.requestFullscreen !== "function") {
-      dialog.classList.add("is-fullscreen");
-      status.textContent = "Fullscreen is unavailable in this browser; expanded viewer enabled instead.";
-      updateFullscreenButton();
-      return;
-    }
-
-    dialog.requestFullscreen().catch(() => {
-      dialog.classList.add("is-fullscreen");
-      status.textContent = "Fullscreen is unavailable; expanded viewer enabled instead.";
-      updateFullscreenButton();
-    });
   });
 
   dialog.addEventListener("keydown", (event) => {
@@ -130,26 +92,40 @@
     }
   });
 
-  image.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") {
-      touchStart = { x: event.clientX, y: event.clientY };
-    }
-  });
-  dialog.addEventListener("pointerup", (event) => {
-    if (!touchStart || event.pointerType !== "touch") return;
-    const deltaX = event.clientX - touchStart.x;
-    const deltaY = event.clientY - touchStart.y;
-    touchStart = null;
-    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
-    showPhoto(currentIndex + (deltaX < 0 ? 1 : -1));
-  });
-  dialog.addEventListener("pointercancel", () => {
-    touchStart = null;
-  });
+  dialog.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length !== 1 || event.target.closest("button, a")) {
+        touchStart = null;
+        return;
+      }
+      const touch = event.touches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    },
+    { passive: true },
+  );
+  dialog.addEventListener(
+    "touchend",
+    (event) => {
+      if (!touchStart || event.changedTouches.length !== 1) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStart.x;
+      const deltaY = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+      showPhoto(currentIndex + (deltaX < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+  dialog.addEventListener(
+    "touchcancel",
+    () => {
+      touchStart = null;
+    },
+    { passive: true },
+  );
 
-  document.addEventListener("fullscreenchange", updateFullscreenButton);
   dialog.addEventListener("close", () => {
-    closeFullscreen();
     image.removeAttribute("src");
     image.alt = "";
     caption.textContent = "";

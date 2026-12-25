@@ -224,7 +224,6 @@ def render_project(project, photos, api_key_available):
         <button type="button" data-lightbox-previous aria-label="Previous photo">Previous</button>
         <span data-lightbox-counter aria-live="polite"></span>
         <button type="button" data-lightbox-next aria-label="Next photo">Next</button>
-        <button type="button" data-lightbox-fullscreen aria-pressed="false">Fullscreen</button>
         <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close photo">×</button>
       </div>
       <img data-lightbox-image alt="" />

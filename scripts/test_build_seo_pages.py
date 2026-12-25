@@ -53,7 +53,7 @@ class BuildSeoPagesTests(unittest.TestCase):
         self.assertIn('src="/assets/js/archive-lightbox.js" defer', page)
         self.assertIn('data-lightbox-previous aria-label="Previous photo"', page)
         self.assertIn('data-lightbox-next aria-label="Next photo"', page)
-        self.assertIn('data-lightbox-fullscreen aria-pressed="false"', page)
+        self.assertNotIn("data-lightbox-fullscreen", page)
         self.assertEqual(2, page.count('class="drive-photo-button"'))
         self.assertIn('data-file-id="photo-one"', page)
         self.assertIn("First photo", page)

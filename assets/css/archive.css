@@ -377,24 +377,8 @@ body {
   text-align: center;
 }
 
-.archive-lightbox:fullscreen,
-.archive-lightbox.is-fullscreen {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 24px;
-  border: 0;
-}
-
-.archive-lightbox:fullscreen img,
-.archive-lightbox.is-fullscreen img {
-  max-height: calc(100vh - 180px);
-  max-height: calc(100dvh - 180px);
+[data-lightbox-fullscreen] {
+  display: none;
 }
 
 .lightbox-close {
@@ -456,6 +440,51 @@ body {
     margin-left: 0;
     padding: 28px 24px 56px;
   }
+
+  .archive-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    padding: 64px 16px 16px;
+  }
+
+  .lightbox-controls {
+    display: contents;
+  }
+
+  [data-lightbox-previous],
+  [data-lightbox-next] {
+    display: none;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    float: none;
+  }
+
+  .archive-lightbox [data-lightbox-image] {
+    order: 1;
+  }
+
+  .archive-lightbox [data-lightbox-caption] {
+    order: 2;
+  }
+
+  .archive-lightbox [data-lightbox-status] {
+    order: 3;
+  }
+
+  .archive-lightbox [data-lightbox-drive] {
+    order: 4;
+    align-self: flex-start;
+  }
+
+  .lightbox-controls [data-lightbox-counter] {
+    order: 5;
+    margin-top: 12px;
+    align-self: center;
+  }
 }
 
 @media (max-width: 600px) {
@@ -475,7 +504,6 @@ body {
   .archive-lightbox {
     width: 100%;
     max-height: 96vh;
-    padding: 16px;
   }
 
   .lightbox-controls {
