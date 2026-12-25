@@ -362,6 +362,13 @@
     </nav>
   </footer>
 
+  <div class="gallery-bottom-slideshow" aria-hidden="true">
+    <img src="/assets/images/optimized/gallery-banner-1.jpg" alt="" loading="lazy" decoding="async" width="1620" height="1080" style="object-position: center 25%;" />
+    <img src="/assets/images/optimized/gallery-banner-2.jpg" alt="" loading="lazy" decoding="async" width="2000" height="1638" style="object-position: center 20%;" />
+    <img src="/assets/images/optimized/gallery-banner-3.jpg" alt="" loading="lazy" decoding="async" width="1620" height="1080" style="object-position: center center;" />
+    <img src="/assets/images/optimized/gallery-banner-4.jpg" alt="" loading="lazy" decoding="async" width="2000" height="1333" style="object-position: center 25%;" />
+  </div>
+
   <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="photo-title" tabindex="-1">
     <button id="close" type="button" aria-label="Close image">&times;</button>
     <button id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
@@ -412,10 +419,12 @@
         const image = item.querySelector("img");
         const source = image.currentSrc || image.src;
         if (source) hoverBackdrop.style.backgroundImage = `url("${source}")`;
+        document.body.classList.add("is-gallery-hovered");
         hoverBackdrop.classList.remove("is-fading-out");
         requestAnimationFrame(() => hoverBackdrop.classList.add("is-visible"));
       });
       item.addEventListener("mouseleave", () => {
+        document.body.classList.remove("is-gallery-hovered");
         hoverBackdrop.classList.remove("is-visible");
         hoverBackdrop.classList.add("is-fading-out");
       });
