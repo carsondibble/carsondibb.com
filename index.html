@@ -127,6 +127,61 @@
       height: auto;
       transform: translate(-50%, -50%);
       opacity: 1;
+      z-index: 2;
+    }
+
+    .signature-slideshow-fill {
+      display: none;
+    }
+
+    @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+      .signature-slideshow-fill {
+        display: block;
+        position: absolute;
+        left: var(--signature-photo-center-x, 50%);
+        top: var(--signature-photo-center-y, 50%);
+        width: var(--signature-photo-width, 200px);
+        height: var(--signature-photo-height, 121.62px);
+        transform: translate(-50%, -50%);
+        -webkit-mask-image: var(--signature-fill-mask);
+        mask-image: var(--signature-fill-mask);
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+        z-index: 1;
+      }
+
+      #sidebar .logo:hover .signature-slideshow-fill {
+        opacity: 0.9;
+      }
+
+      .signature-slideshow-fill > span {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      .signature-slideshow-fill__current {
+        background-image: var(--signature-slide-image, url("/assets/images/optimized/photo2-1800.jpg"));
+      }
+
+      .signature-slideshow-fill__next {
+        opacity: 0;
+        background-image: var(--signature-next-image, url("/assets/images/optimized/photo2-1800.jpg"));
+      }
+
+      .signature-slideshow-fill.is-transitioning .signature-slideshow-fill__next {
+        opacity: 1;
+        transition: opacity 3s ease-in-out;
+      }
     }
 
     .nav-links {
@@ -676,6 +731,10 @@
   <div id="page-transition"></div>
   <nav id="sidebar">
     <div class="logo">
+      <div class="signature-slideshow-fill" aria-hidden="true">
+        <span class="signature-slideshow-fill__current"></span>
+        <span class="signature-slideshow-fill__next"></span>
+      </div>
       <img class="sidebar-signature" src="/assets/images/signature.svg" alt="" aria-hidden="true" />
     </div>
     <nav class="sidebar-links" aria-label="Main pages">
@@ -807,27 +866,29 @@
     <script>
       const slides = document.querySelectorAll(".hero .slide");
       const welcomeHeading = document.querySelector(".hero h1");
+      const signatureFill = document.querySelector(".signature-slideshow-fill");
 
       let currentSlide = 0;
       let slideTransitionTimer = 0;
 
+      const setSlideImages = (welcomeProp, signatureProp, slide) => {
+        const imageUrl = slide.currentSrc || slide.src;
+        if (!imageUrl) return;
+        welcomeHeading.style.setProperty(welcomeProp, `url("${imageUrl}")`);
+        signatureFill?.style.setProperty(signatureProp, `url("${imageUrl}")`);
+      };
+      setSlideImages("--welcome-slide-image", "--signature-slide-image", slides[currentSlide]);
+
       /* HERO SLIDESHOW */
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const setWelcomeImage = (property, slide) => {
-          const imageUrl = slide.currentSrc || slide.src;
-          if (imageUrl) {
-            welcomeHeading.style.setProperty(property, `url("${imageUrl}")`);
-          }
-        };
-        setWelcomeImage("--welcome-slide-image", slides[currentSlide]);
-
         setInterval(() => {
           if (document.hidden) return;
           if (slideTransitionTimer) {
             window.clearTimeout(slideTransitionTimer);
             slideTransitionTimer = 0;
-            setWelcomeImage("--welcome-slide-image", slides[currentSlide]);
+            setSlideImages("--welcome-slide-image", "--signature-slide-image", slides[currentSlide]);
             welcomeHeading.classList.remove("is-transitioning");
+            signatureFill?.classList.remove("is-transitioning");
           }
 
           slides[currentSlide].style.opacity = "0";
@@ -835,13 +896,15 @@
           currentSlide = (currentSlide + 1) % slides.length;
 
           const nextSlide = slides[currentSlide];
-          setWelcomeImage("--welcome-next-image", nextSlide);
+          setSlideImages("--welcome-next-image", "--signature-next-image", nextSlide);
           welcomeHeading.classList.add("is-transitioning");
+          signatureFill?.classList.add("is-transitioning");
           slides[currentSlide].style.opacity = "1";
           slideTransitionTimer = window.setTimeout(() => {
             slideTransitionTimer = 0;
-            setWelcomeImage("--welcome-slide-image", nextSlide);
+            setSlideImages("--welcome-slide-image", "--signature-slide-image", nextSlide);
             welcomeHeading.classList.remove("is-transitioning");
+            signatureFill?.classList.remove("is-transitioning");
           }, 3000);
         }, 4000);
       }
