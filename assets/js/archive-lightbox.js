@@ -5,7 +5,6 @@
   const image = dialog.querySelector("[data-lightbox-image]");
   const caption = dialog.querySelector("[data-lightbox-caption]");
   const counter = dialog.querySelector("[data-lightbox-counter]");
-  const driveLink = dialog.querySelector("[data-lightbox-drive]");
   const status = dialog.querySelector("[data-lightbox-status]");
   const previousButton = dialog.querySelector("[data-lightbox-previous]");
   const nextButton = dialog.querySelector("[data-lightbox-next]");
@@ -20,11 +19,6 @@
     if (!photoImage) return null;
 
     const fileId = photo.dataset.fileId;
-    const driveUrl =
-      photo.dataset.driveUrl ||
-      (fileId
-        ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view`
-        : photoImage.src);
 
     return {
       src: fileId
@@ -32,7 +26,6 @@
         : photoImage.src,
       alt: photoImage.alt,
       caption: item.closest(".drive-photo")?.querySelector("figcaption")?.textContent || photoImage.alt,
-      driveUrl,
     };
   }
 
@@ -46,7 +39,6 @@
     image.alt = details.alt;
     caption.textContent = details.caption;
     counter.textContent = `${index + 1} of ${currentItems.length}`;
-    driveLink.href = details.driveUrl;
     if (previousButton) previousButton.disabled = index === 0;
     if (nextButton) nextButton.disabled = index === currentItems.length - 1;
   }

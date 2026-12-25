@@ -228,7 +228,6 @@ def render_project(project, photos, api_key_available):
       <img data-lightbox-image alt="" />
       <p data-lightbox-caption></p>
       <p data-lightbox-status role="status" aria-live="polite"></p>
-      <a data-lightbox-drive target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
     </dialog>
   </body>
 </html>
