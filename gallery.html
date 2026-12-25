@@ -417,6 +417,12 @@
     const bottomBanner = document.querySelector(".gallery-bottom-slideshow");
     const ctaSection = document.querySelector(".contact-cta");
     const siteFooter = document.querySelector("footer");
+    function syncHoverBackdropClip() {
+      if (!ctaSection) return;
+      const ctaTop = ctaSection.getBoundingClientRect().top;
+      const clipBottom = Math.max(0, window.innerHeight + 8 - ctaTop);
+      hoverBackdrop.style.clipPath = clipBottom > 0 ? `inset(0 0 ${clipBottom}px 0)` : "none";
+    }
     function syncBottomBanner() {
       if (!bottomBanner || !ctaSection || !siteFooter) return;
       const bodyTop = document.body.getBoundingClientRect().top;
@@ -424,10 +430,12 @@
       const bottom = siteFooter.getBoundingClientRect().top - bodyTop;
       bottomBanner.style.top = `${top}px`;
       bottomBanner.style.height = `${Math.max(0, bottom - top)}px`;
+      syncHoverBackdropClip();
     }
     syncBottomBanner();
     window.addEventListener("load", syncBottomBanner);
     window.addEventListener("resize", syncBottomBanner);
+    window.addEventListener("scroll", syncHoverBackdropClip, { passive: true });
     if (typeof ResizeObserver === "function" && ctaSection && siteFooter) {
       const bannerObserver = new ResizeObserver(syncBottomBanner);
       bannerObserver.observe(document.querySelector("main"));
@@ -440,12 +448,11 @@
         const image = item.querySelector("img");
         const source = image.currentSrc || image.src;
         if (source) hoverBackdrop.style.backgroundImage = `url("${source}")`;
-        document.body.classList.add("is-gallery-hovered");
+        syncHoverBackdropClip();
         hoverBackdrop.classList.remove("is-fading-out");
         requestAnimationFrame(() => hoverBackdrop.classList.add("is-visible"));
       });
       item.addEventListener("mouseleave", () => {
-        document.body.classList.remove("is-gallery-hovered");
         hoverBackdrop.classList.remove("is-visible");
         hoverBackdrop.classList.add("is-fading-out");
       });

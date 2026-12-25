@@ -238,10 +238,6 @@ main {
     opacity: 0;
     transition-duration: 172.8ms;
   }
-
-  body.is-gallery-hovered .gallery-bottom-slideshow {
-    opacity: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
