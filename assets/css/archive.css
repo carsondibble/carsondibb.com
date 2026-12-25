@@ -307,20 +307,6 @@ body {
   text-underline-offset: 4px;
 }
 
-footer {
-  margin-left: 280px;
-  padding: 30px 20px;
-  background: #0d0d0d;
-  border-top: 1px solid #333;
-  color: #888;
-  text-align: center;
-  font-size: 14px;
-}
-
-footer p {
-  margin: 0;
-}
-
 .archive-lightbox {
   position: fixed;
   width: min(94vw, 1200px);
@@ -469,10 +455,6 @@ footer p {
     min-height: calc(100svh - 68px);
     margin-left: 0;
     padding: 28px 24px 56px;
-  }
-
-  footer {
-    margin-left: 0;
   }
 }
 
