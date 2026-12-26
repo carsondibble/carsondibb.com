@@ -242,7 +242,8 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-hover-backdrop,
-  .gallery-bottom-slideshow {
+  .gallery-bottom-slideshow,
+  .gallery-bottom-slide {
     transition: none;
   }
 }
@@ -510,26 +511,30 @@ footer p {
   left: 280px;
   right: 0;
   top: auto;
-  height: 300px;
+  height: 100vh;
+  height: 100svh;
   z-index: 1;
-
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 
   overflow: hidden;
   pointer-events: none;
-  border-top: 1px solid #333;
-  opacity: 0.9;
-
-  transition: opacity 172.8ms ease-out;
+  opacity: 0.6;
 }
 
-.gallery-bottom-slideshow img {
+.gallery-bottom-slide {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  min-width: 0;
   object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%);
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.gallery-bottom-slide.is-active {
+  opacity: 1;
 }
 
 /* ========================================
@@ -599,7 +604,6 @@ footer p {
 
   .gallery-bottom-slideshow {
     left: 0;
-    height: 220px;
   }
 
   .contact-cta h2 {

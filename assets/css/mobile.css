@@ -195,7 +195,6 @@ summary:focus-visible,
   #sidebar .logo { flex: 0 1 160px; width: 160px; min-width: 0; height: 54px; margin: 0; }
   #sidebar .sidebar-signature { left: 0; top: 50%; width: auto; height: 40px; max-width: 100%; transform: translateY(-50%); }
   #sidebar .logo span { font-size: 24px; }
-  .background-video { display: none; }
   #sidebar .mobile-navigation { position: relative; display: block; flex: 0 0 auto; color: #fff; }
   .mobile-navigation summary {
     display: flex; min-width: 48px; min-height: 48px; align-items: center; justify-content: center;
@@ -353,15 +352,6 @@ body:has(.thank-you) main {
   padding: 0;
   overflow: hidden;
   isolation: isolate;
-}
-
-body:has(.thank-you) .background-video,
-body:has(.thank-you) .video-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
 }
 
 body:has(.thank-you) .thank-you {

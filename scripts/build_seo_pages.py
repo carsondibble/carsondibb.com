@@ -150,7 +150,6 @@ def render_project(project, photos, api_key_available):
     return f"""<!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){{dataLayer.push(arguments);}}
@@ -229,6 +228,8 @@ def render_project(project, photos, api_key_available):
       <p data-lightbox-caption></p>
       <p data-lightbox-status role="status" aria-live="polite"></p>
     </dialog>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
   </body>
 </html>
 """

@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -814,7 +813,7 @@
               transition: opacity 3s ease-in-out;
             "  fetchpriority="high" decoding="async" width="1620" height="1080" />
 
-        <img class="slide" src="/assets/images/optimized/photo18-1800.jpg" srcset="/assets/images/optimized/photo18-800.jpg 800w, /assets/images/optimized/photo18-1800.jpg 1800w" sizes="100vw" alt="" style="
+        <img class="slide" loading="lazy" data-src="/assets/images/optimized/photo18-1800.jpg" data-srcset="/assets/images/optimized/photo18-800.jpg 800w, /assets/images/optimized/photo18-1800.jpg 1800w" sizes="100vw" alt="" style="
               position: absolute;
               top: 0;
               left: 0;
@@ -826,7 +825,7 @@
               transition: opacity 3s ease-in-out;
             "  decoding="async" width="1800" height="1198" />
 
-        <img class="slide" src="/assets/images/optimized/photo19-1800.jpg" srcset="/assets/images/optimized/photo19-800.jpg 800w, /assets/images/optimized/photo19-1800.jpg 1800w" sizes="100vw" alt="" style="
+        <img class="slide" loading="lazy" data-src="/assets/images/optimized/photo19-1800.jpg" data-srcset="/assets/images/optimized/photo19-800.jpg 800w, /assets/images/optimized/photo19-1800.jpg 1800w" sizes="100vw" alt="" style="
               position: absolute;
               top: 0;
               left: 0;
@@ -838,7 +837,7 @@
               transition: opacity 3s ease-in-out;
             "  decoding="async" width="1800" height="1200" />
 
-        <img class="slide" src="/assets/images/optimized/photo4-1800.jpg" srcset="/assets/images/optimized/photo4-800.jpg 671w, /assets/images/optimized/photo4-1800.jpg 671w" sizes="100vw" alt="" style="
+        <img class="slide" loading="lazy" data-src="/assets/images/optimized/photo4-1800.jpg" data-srcset="/assets/images/optimized/photo4-1800.jpg 671w" sizes="100vw" alt="" style="
               position: absolute;
               top: 0;
               left: 0;
@@ -850,7 +849,7 @@
               transition: opacity 3s ease-in-out;
             "  decoding="async" width="671" height="1006" />
 
-        <img class="slide" src="/assets/images/optimized/photo31-1800.jpg" srcset="/assets/images/optimized/photo31-800.jpg 800w, /assets/images/optimized/photo31-1800.jpg 1620w" sizes="100vw" alt="" style="
+        <img class="slide" loading="lazy" data-src="/assets/images/optimized/photo31-1800.jpg" data-srcset="/assets/images/optimized/photo31-800.jpg 800w, /assets/images/optimized/photo31-1800.jpg 1620w" sizes="100vw" alt="" style="
               position: absolute;
               top: 0;
               left: 0;
@@ -907,7 +906,14 @@
       let currentSlide = 0;
       let slideTransitionTimer = 0;
 
+      const loadSlide = (slide) => {
+        if (!slide || slide.src) return;
+        if (slide.dataset.srcset) slide.srcset = slide.dataset.srcset;
+        if (slide.dataset.src) slide.src = slide.dataset.src;
+      };
+
       const setSlideImages = (welcomeProp, signatureProp, slide) => {
+        loadSlide(slide);
         const imageUrl = slide.currentSrc || slide.src;
         if (!imageUrl) return;
         welcomeHeading.style.setProperty(welcomeProp, `url("${imageUrl}")`);
@@ -932,6 +938,7 @@
           currentSlide = (currentSlide + 1) % slides.length;
 
           const nextSlide = slides[currentSlide];
+          loadSlide(nextSlide);
           setSlideImages("--welcome-next-image", "--signature-next-image", nextSlide);
           welcomeHeading.classList.add("is-transitioning");
           signatureFill?.classList.add("is-transitioning");
@@ -994,7 +1001,7 @@
 
         setTimeout(() => {
           window.location.href = url.href;
-        }, 300);
+        }, 120);
       });
 
       window.addEventListener("pageshow", () => {
@@ -1071,9 +1078,9 @@
 
     <section class="contact-cta">
       <div class="contact-images">
-        <img src="/assets/images/optimized/photo4-1800.jpg" srcset="/assets/images/optimized/photo4-800.jpg 671w, /assets/images/optimized/photo4-1800.jpg 671w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="671" height="1006" />
+        <img src="/assets/images/optimized/photo4-1800.jpg" srcset="/assets/images/optimized/photo4-1800.jpg 671w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="671" height="1006" />
         <img src="/assets/images/optimized/photo5-1800.jpg" srcset="/assets/images/optimized/photo5-800.jpg 800w, /assets/images/optimized/photo5-1800.jpg 1080w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="1080" height="1620" />
-        <img src="/assets/images/optimized/photo29-1800.jpg" srcset="/assets/images/optimized/photo29-800.jpg 759w, /assets/images/optimized/photo29-1800.jpg 759w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="759" height="1138" />
+        <img src="/assets/images/optimized/photo29-1800.jpg" srcset="/assets/images/optimized/photo29-1800.jpg 759w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="759" height="1138" />
         <img src="/assets/images/optimized/photo28-1800.jpg" srcset="/assets/images/optimized/photo28-800.jpg 800w, /assets/images/optimized/photo28-1800.jpg 1080w" sizes="(max-width: 600px) 50vw, 25vw" alt=""  loading="lazy" decoding="async" width="1080" height="1620" />
       </div>
       <div class="contact-cta-content">
@@ -1234,6 +1241,8 @@
       requestParallaxUpdate();
     }
   </script>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
 </body>
 
 </html>
