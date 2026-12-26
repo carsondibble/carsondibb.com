@@ -125,7 +125,7 @@
 
     <div class="gallery">
       <figure class="gallery-item">
-        <img src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="(max-width: 900px) calc(100vw - 50px), (max-width: 1200px) 48vw, 30vw" data-title="4th of July Fireworks" data-location="Kaysville, Utah"
+        <img src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="(max-width: 900px) calc(100vw - 50px), (max-width: 1200px) 48vw, 30vw" data-title="Fireworks - 4th of July Event" data-location="Kaysville, Utah"
           data-details="© Carson Dibb • Canon EOS R8 • 50mm f/8 • 13s • ISO 100"  fetchpriority="high" decoding="async" width="1080" height="1620" alt="4th of July fireworks over Kaysville, Utah, photographed by Carson Dibb." />
 
         <figcaption class="overlay">Fireworks - 4th of July Event</figcaption>
@@ -442,6 +442,21 @@
       bannerObserver.observe(ctaSection);
       bannerObserver.observe(siteFooter);
     }
+
+    galleryItems.forEach((item) => {
+      const image = item.querySelector("img");
+      const separator = image.dataset.title.indexOf(" - ");
+
+      if (separator !== -1) {
+        const subtitle = image.dataset.title.slice(separator + 3).trim();
+        image.dataset.title = image.dataset.title.slice(0, separator).trim();
+        if (!image.dataset.location.toLowerCase().includes(subtitle.toLowerCase())) {
+          image.dataset.location = [subtitle, image.dataset.location].filter(Boolean).join(" · ");
+        }
+      }
+
+      item.querySelector(".overlay").textContent = image.dataset.title;
+    });
 
     galleryItems.forEach((item) => {
       item.addEventListener("mouseenter", () => {
