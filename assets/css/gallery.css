@@ -530,6 +530,15 @@ footer p {
   height: 100%;
   min-width: 0;
   object-fit: cover;
+  transform: translate3d(0, var(--banner-parallax, 0px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-bottom-slideshow img {
+    transform: none;
+    will-change: auto;
+  }
 }
 
 /* ========================================
