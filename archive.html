@@ -225,7 +225,37 @@
           </div>
         </a>
       </section>
+
+      <section class="archive-favorites" aria-labelledby="favorites-heading">
+        <div class="archive-favorites-slideshow" aria-hidden="true">
+          <img class="archive-favorites-slide is-active" src="/assets/images/optimized/photo1-1800.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1620" />
+          <img class="archive-favorites-slide" src="/assets/images/optimized/photo2-1800.jpg" alt="" loading="lazy" decoding="async" width="1620" height="1080" />
+          <img class="archive-favorites-slide" src="/assets/images/optimized/photo3-1800.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1620" />
+          <img class="archive-favorites-slide" src="/assets/images/optimized/photo5-1800.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1620" />
+          <img class="archive-favorites-slide" src="/assets/images/optimized/photo6-1800.jpg" alt="" loading="lazy" decoding="async" width="1800" height="1200" />
+          <img class="archive-favorites-slide" src="/assets/images/optimized/photo8-1800.jpg" alt="" loading="lazy" decoding="async" width="1800" height="2700" />
+        </div>
+        <div class="archive-favorites-content">
+          <h2 id="favorites-heading">View my Favorite Photos</h2>
+          <a href="gallery.html" class="archive-favorites-button">Gallery</a>
+        </div>
+      </section>
     </main>
+    <script>
+      (() => {
+        const slides = Array.from(document.querySelectorAll(".archive-favorites-slide"));
+        if (slides.length < 2) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        let index = 0;
+        setInterval(() => {
+          if (document.hidden) return;
+          slides[index].classList.remove("is-active");
+          index = (index + 1) % slides.length;
+          slides[index].classList.add("is-active");
+        }, 5000);
+      })();
+    </script>
     <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
 </body>
