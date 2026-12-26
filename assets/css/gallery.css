@@ -567,17 +567,7 @@ footer p {
 @media (max-width: 900px) {
   #lightbox-prev,
   #lightbox-next {
-    width: 42px;
-    height: 56px;
-    font-size: 40px;
-  }
-
-  #lightbox-prev {
-    left: 8px;
-  }
-
-  #lightbox-next {
-    right: 8px;
+    display: none;
   }
 
   main {
