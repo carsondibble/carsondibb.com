@@ -362,12 +362,10 @@
   </footer>
 
   <div class="gallery-bottom-slideshow" aria-hidden="true">
-    <img class="gallery-bottom-slide is-active" src="/assets/images/optimized/photo1-1800.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1620" />
-    <img class="gallery-bottom-slide" src="/assets/images/optimized/photo2-1800.jpg" alt="" loading="lazy" decoding="async" width="1620" height="1080" />
-    <img class="gallery-bottom-slide" src="/assets/images/optimized/photo3-1800.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1620" />
-    <img class="gallery-bottom-slide" src="/assets/images/optimized/photo5-1800.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1620" />
-    <img class="gallery-bottom-slide" src="/assets/images/optimized/photo6-1800.jpg" alt="" loading="lazy" decoding="async" width="1800" height="1200" />
-    <img class="gallery-bottom-slide" src="/assets/images/optimized/photo8-1800.jpg" alt="" loading="lazy" decoding="async" width="1800" height="2700" />
+    <img src="/assets/images/optimized/gallery-banner-1.jpg" alt="" loading="lazy" decoding="async" width="1620" height="1080" style="object-position: center 25%;" />
+    <img src="/assets/images/optimized/gallery-banner-2.jpg" alt="" loading="lazy" decoding="async" width="2000" height="1638" style="object-position: center 20%;" />
+    <img src="/assets/images/optimized/gallery-banner-3.jpg" alt="" loading="lazy" decoding="async" width="1620" height="1080" style="object-position: center center;" />
+    <img src="/assets/images/optimized/gallery-banner-4.jpg" alt="" loading="lazy" decoding="async" width="2000" height="1333" style="object-position: center 25%;" />
   </div>
 
   <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="photo-title" tabindex="-1">
@@ -444,21 +442,7 @@
       bannerObserver.observe(siteFooter);
     }
 
-    // ========================================
-    // BOTTOM SLIDESHOW
-    // ========================================
 
-    const bottomSlides = Array.from(document.querySelectorAll(".gallery-bottom-slide"));
-    let bottomSlideIndex = 0;
-
-    if (bottomSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(() => {
-        if (document.hidden) return;
-        bottomSlides[bottomSlideIndex].classList.remove("is-active");
-        bottomSlideIndex = (bottomSlideIndex + 1) % bottomSlides.length;
-        bottomSlides[bottomSlideIndex].classList.add("is-active");
-      }, 5000);
-    }
 
     galleryItems.forEach((item) => {
       const image = item.querySelector("img");
