@@ -1,0 +1,199 @@
+[33m2a24bcf[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m made crazy optimizations
+[33m2c343ee[m mobile welcome outline shrink
+[33m4e523df[m gallery title updates
+[33m783f4a7[m mobile improvements
+[33m9fb4fad[m removed click refresh
+[33mf384c32[m homepage small change
+[33m33bfbf1[m added archive pages
+[33m161e9df[m about fixes
+[33m8565ec7[m about contact changes
+[33m3fd65d3[m fixed about page
+[33m2531668[m fixes
+[33md5de03a[m overhaul about page
+[33mbffb12f[m smaller effet
+[33mffaf066[m signature homepage effect
+[33m69a1717[m shadow changes
+[33m4ae508b[m preview changes
+[33m01a2783[m removed junk
+[33m13dd8f5[m changed archvie view
+[33m39b09e3[m opacity fix
+[33m81e7485[m text changes
+[33m446e4a1[m archive link on homepage
+[33m43f190b[m removed footer from archive
+[33m95624f7[m footer add to archive
+[33m09da710[m layering fixes
+[33m6912aec[m gallery improvements
+[33m0943146[m centering fox
+[33m09c230d[m layering fix
+[33m44c0ed5[m full op
+[33md0cf7e9[m gradient changes
+[33m1a7de6c[m changed footer on gallery
+[33m8322c6b[m bottom thingie on gallery page
+[33m6f072b2[m better nav
+[33m55d6525[m sitewide fixes huge
+[33m6009537[m added archive
+[33m074ee33[m added archive pages
+[33m152955e[m removed weird delay
+[33m757c0d9[m fixes
+[33m019de6c[m chagned text small
+[33mb900603[m signature change
+[33m90b4cb2[m small changes
+[33me377271[m added clickaway and menu animation
+[33ma2afd65[m background gallery shi
+[33ma9f2211[m gallery hover
+[33m817cc32[m improvements
+[33m77490fb[m big changes
+[33mb823edf[m fickex flickering maybe
+[33m58f273f[m fixed welcome outlining
+[33mcf700ea[m fixed outlining
+[33m4743e89[m increased fade timing
+[33m3c5033c[m fade between lettering
+[33m3eea2e7[m added color outline and removed vertical pan
+[33m5a82da3[m slight panningn welcome page
+[33m55f8c2e[m crank that
+[33mcce1bdc[m MORE PARALAX
+[33m17cf43a[m increased paralax more
+[33m25e900a[m increase paralax
+[33m8ab68c4[m Increase homepage background parallax
+[33m61c0f52[m Wait for Pages artifact visibility
+[33m6cd600c[m increased paralax
+[33m30d1a38[m changed another cover
+[33me5bcf20[m chagned cover images
+[33ma02842c[m Fix Pages artifact naming on reruns
+[33mb998ac0[m actual title fixes
+[33mbfc6910[m title fixes
+[33m9024aff[m title fixes
+[33me7a5d9e[m blurred icon things archive
+[33mcb01232[m title fixes
+[33mcdb17d8[m added neccesary text
+[33m5d8093c[m changed catch picture
+[33m92ae152[m background
+[33m2f8fb07[m background
+[33mc75ce62[m jersey photo change
+[33m49bca5f[m standardized namings
+[33meb84da8[m added archive
+[33m49c2064[m Merge branch 'main' of https://github.com/carsondibble/carsondibb.com
+[33m8df0878[m paralaxx
+[33mef68b9a[m Merge pull request #2 from carsondibble/mobile-fixed-topbar
+[33m3888285[m Fix mobile header to viewport top
+[33m3078c60[m Merge pull request #1 from carsondibble/add-homepage-photo-swipe
+[33ma58bfb5[m Add homepage photo swipe navigation
+[33ma2bd0aa[m Fix scrolling on the WELCOME page
+[33m394cc00[m Scope mobile scrolling exceptions to contact and thank-you pages
+[33m1d3ee93[m Undo global confirmation layout leakage; scope single-viewport rules to Thank You only
+[33mbfb0d6d[m Fix confirmation page to fit one viewport
+[33m28fd536[m Keep contact confirmation page fixed to one viewport
+[33me991315[m Fix contact page layering and viewport layout
+[33mb8f26fc[m Fix contact page layering and lock viewport layout
+[33mf171574[m Brighten archive cover images and outline heading text
+[33mf9fe547[m Tighten spacing on project archive heading
+[33m9575adf[m Remove Selected Work text from archive page
+[33m0e874cd[m Fix mobile navigation bar while scrolling
+[33m8675430[m added photoshootarchive page
+[33mfa8950c[m removed old gallery itemsa
+[33madf8bb9[m archive fullscreen support
+[33m596eccc[m mobile fixes
+[33me921dfc[m swiping images
+[33me4f65a9[m added archive pages
+[33m5819662[m miller fixes
+[33mcde84c2[m hid private prject
+[33m9e33b84[m nav fix 4
+[33m643dfce[m nav fix part 3
+[33m0b93989[m nav fix part 2
+[33m9792d3c[m nav fix
+[33mf64cdde[m small fix
+[33m3b8bf96[m removed nonsense
+[33m5b31230[m edited archive privacy
+[33m2b41b08[m mobile optimization
+[33mbd0ff2f[m fixed error
+[33mba731f8[m added project sorting
+[33m52b9bf9[m reorganized
+[33m3c02093[m robotics archive
+[33m9b9b318[m removed mention of "rave"
+[33m130044b[m added ute archive
+[33me52f760[m slight change
+[33m08a1791[m fixed archive pages
+[33me1f9ba1[m removed junk file
+[33m50d3ac3[m reorganize all files
+[33m78017c3[m remove ugly archive
+[33mb4ccfd2[m added archive
+[33md971412[m improved descritpions
+[33mba28a65[m added archive and altered descriptson
+[33mc1ff526[m edited descriptions.
+[33mf95d17b[m more archive
+[33m1bd9f78[m small fixes and archive additions
+[33m805679f[m added archive
+[33m43648b0[m edited titles
+[33mddce771[m aded to archive
+[33mfa5be34[m added archive-projects.json and private-projects.js files
+[33ma6b27be[m aadded more archive
+[33mbfaa663[m unique sizing
+[33mdb86f5d[m added archive pages for davis vs corner canyon red out football and utah state tennis championships 6a
+[33m28ee3cc[m added to archive
+[33m58521b6[m added VCD Foam Party
+[33m5a527c9[m improved protected gallery
+[33m25075c9[m altered private archive
+[33mb723907[m added archives
+[33mfff4802[m added more archive
+[33m210fe4e[m added archive pages
+[33m08a5c33[m added redirect
+[33med2f469[m switched away from formsubmit
+[33m862dc90[m small fixes
+[33m12aef33[m searchability improvements
+[33m587ce50[m even tinier fix
+[33m0d6d826[m tiny fix
+[33m9f8621b[m fixed small things
+[33m1e89ca7[m added password protection to private projects and added a new page for private projects
+[33m82a9b76[m added cover photo
+[33m004f853[m sidebar fix and cover photo
+[33m79e478a[m test USA out
+[33m49dd242[m added google photo thing
+[33m769bfef[m fixes
+[33m62cda92[m fixed sidebar nav
+[33m8772a9f[m added sidebar captions
+[33m85f55b3[m big heffer
+[33m0a9505f[m test VS code connection
+[33m20dfba3[m changed image 10 gallery
+[33m44e190b[m link index carson dibb
+[33m76b6657[m added about photo
+[33ma5bf120[m added About links and section
+[33m1934b72[m fixed contact again
+[33m44156fc[m removed contact video
+[33md96f0a4[m changed slideshow photos contact
+[33mfa4db86[m added slideshow to contact
+[33m1302da0[m fixed details in gallery
+[33md67bd2b[m added about
+[33m65f087d[m favicon fix
+[33m72f36bb[m fix video
+[33mde0fe9d[m favicon universalized
+[33m908ac1d[m favicon added test
+[33mb57fec0[m fixed video
+[33ma5a8d8a[m fix video sizing
+[33m76ef7b8[m thank you video
+[33m6f5da6c[m fixed again than k you
+[33m6c7300b[m fixed again
+[33m8f99a4f[m fixed thank you
+[33md3f94db[m fixed thank you
+[33mc933367[m fixed thank you page
+[33md258679[m fix continuity errors
+[33mf6a010d[m thhank you fix
+[33m49bda62[m fixed form submit
+[33me218750[m fixed conctact.css link
+[33mc6bea58[m photo6 description fix
+[33m81f5432[m fix grammar
+[33m1d17b2b[m fix alt index
+[33mdc60729[m edited descriptions
+[33m0466a84[m swap image 6
+[33m1e9ea6e[m comitted fix index part 2
+[33m966b770[m index image fixes
+[33m38707ac[m fix photo location
+[33mc886643[m fix last photos
+[33m89453de[m photo organize
+[33m41a31b1[m fix organization
+[33mb96e549[m moving/arranging
+[33m569cba1[m Add GitHub Actions workflow for static site deployment
+[33m1df81cc[m Pages
+[33mbfe6c1e[m 21-31
+[33m70caf93[m 11-20 pictures
+[33mc5cbfa8[m First 10 photos
+[33mf469e15[m Add files via upload
