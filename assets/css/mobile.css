@@ -198,10 +198,15 @@ summary:focus-visible,
   #sidebar .mobile-navigation { position: relative; display: block; flex: 0 0 auto; color: #fff; }
   .mobile-navigation summary {
     display: flex; min-width: 48px; min-height: 48px; align-items: center; justify-content: center;
-    padding: 0 12px; border: 1px solid #555; color: #fff; font-size: 12px;
-    letter-spacing: 0.12em; list-style: none; cursor: pointer;
+    padding: 0 4px; border: 0; background: transparent; color: #fff; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; list-style: none; cursor: pointer;
   }
   .mobile-navigation summary::-webkit-details-marker { display: none; }
+  .mobile-navigation summary::after {
+    content: ""; flex: 0 0 auto; width: 20px; height: 14px; margin-left: 10px;
+    background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+    box-shadow: 0 -4px 0 0 #fff, 0 4px 0 0 #fff;
+  }
   .mobile-navigation-links {
     position: absolute; top: calc(100% + 8px); right: 0; display: flex;
     width: min(260px, calc(100vw - 32px)); flex-direction: column; padding: 8px;

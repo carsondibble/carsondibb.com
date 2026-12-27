@@ -530,7 +530,7 @@ footer p {
   height: 100%;
   min-width: 0;
   object-fit: cover;
-  transform: translate3d(0, var(--banner-parallax, 0px), 0);
+  transform: translate3d(0, var(--banner-parallax, 0px), 0) scale(1.5);
   will-change: transform;
 }
 
