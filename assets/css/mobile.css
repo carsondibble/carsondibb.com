@@ -199,7 +199,7 @@ summary:focus-visible,
   .mobile-navigation summary {
     display: flex; min-width: 48px; min-height: 48px; align-items: center; justify-content: center;
     padding: 0 4px; border: 0; background: transparent; color: #fff; font-size: 12px;
-    letter-spacing: 0.12em; list-style: none; cursor: pointer;
+    letter-spacing: 0.12em; text-transform: uppercase; list-style: none; cursor: pointer;
   }
   .mobile-navigation summary::-webkit-details-marker { display: none; }
   .mobile-navigation summary::after {
