@@ -193,7 +193,7 @@ summary:focus-visible,
   }
   #sidebar .sidebar-links { display: none; }
   #sidebar .logo { flex: 0 1 160px; width: 160px; min-width: 0; height: 54px; margin: 0; }
-  #sidebar .sidebar-signature { left: 0; top: 50%; width: auto; height: 40px; max-width: 100%; transform: translateY(-50%); }
+  #sidebar .sidebar-signature { left: -8px; top: 50%; width: auto; height: 46px; max-width: 100%; transform: translateY(-50%); }
   #sidebar .logo span { font-size: 24px; }
   #sidebar .mobile-navigation { position: relative; display: block; flex: 0 0 auto; color: #fff; }
   .mobile-navigation summary {
