@@ -283,14 +283,6 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      transform: translate3d(-50%, calc(-50% + var(--hero-content-parallax, 0px)), 0);
-      will-change: transform;
-    }
-
-    .hero .hero-slideshow .slide {
-      transform: scale(1.12) translate3d(0, var(--hero-parallax, 0px), 0);
-      transform-origin: center;
-      will-change: transform;
     }
 
     .hero h1 {
@@ -932,6 +924,7 @@
             position: absolute;
             top: 50%;
             left: 50%;
+            transform: translate(-50%, -50%);
             z-index: 2;
             width: 100%;
             text-align: center;
@@ -1264,27 +1257,11 @@
 
     const featureImageElements = document.querySelectorAll(".feature-image img");
     const featureSections = document.querySelectorAll(".featured");
-    const heroSection = document.querySelector(".hero");
-    const heroContent = document.querySelector(".hero-content");
-    const heroSlides = document.querySelectorAll(".hero .slide");
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let parallaxFrame = 0;
       const updateParallax = () => {
         parallaxFrame = 0;
         const viewportCenter = window.innerHeight / 2;
-
-        heroSlides.forEach((slide) => {
-          if (!heroSection) return;
-          const bounds = heroSection.getBoundingClientRect();
-          const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
-          const maxOffset = Math.max(0, bounds.height * 0.2);
-          const offset = Math.max(
-            -maxOffset,
-            Math.min(maxOffset, distanceFromCenter * 0.22),
-          );
-          slide.style.setProperty("--hero-parallax", `${offset.toFixed(2)}px`);
-          heroContent?.style.setProperty("--hero-content-parallax", `${offset.toFixed(2)}px`);
-        });
 
         featureImageElements.forEach((image) => {
           const bounds = image.closest(".feature-image").getBoundingClientRect();

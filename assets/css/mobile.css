@@ -203,9 +203,9 @@ summary:focus-visible,
   }
   .mobile-navigation summary::-webkit-details-marker { display: none; }
   .mobile-navigation summary::after {
-    content: ""; flex: 0 0 auto; width: 22px; height: 12px; margin-left: 10px;
+    content: ""; flex: 0 0 auto; width: 22px; height: 11px; margin-left: 10px; box-sizing: border-box;
+    border-top: 2px solid #fff; border-bottom: 2px solid #fff;
     background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
-    box-shadow: 0 -5px 0 0 #fff, 0 5px 0 0 #fff;
   }
   .mobile-navigation-links {
     position: absolute; top: calc(100% + 8px); right: 0; display: flex;
