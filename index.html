@@ -283,6 +283,8 @@
       position: relative;
       z-index: 2;
       text-align: center;
+      transform: translate3d(-50%, calc(-50% + var(--hero-content-parallax, 0px)), 0);
+      will-change: transform;
     }
 
     .hero .hero-slideshow .slide {
@@ -930,7 +932,6 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
             z-index: 2;
             width: 100%;
             text-align: center;
@@ -1264,6 +1265,7 @@
     const featureImageElements = document.querySelectorAll(".feature-image img");
     const featureSections = document.querySelectorAll(".featured");
     const heroSection = document.querySelector(".hero");
+    const heroContent = document.querySelector(".hero-content");
     const heroSlides = document.querySelectorAll(".hero .slide");
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let parallaxFrame = 0;
@@ -1281,6 +1283,7 @@
             Math.min(maxOffset, distanceFromCenter * 0.22),
           );
           slide.style.setProperty("--hero-parallax", `${offset.toFixed(2)}px`);
+          heroContent?.style.setProperty("--hero-content-parallax", `${offset.toFixed(2)}px`);
         });
 
         featureImageElements.forEach((image) => {
