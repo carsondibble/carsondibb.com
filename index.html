@@ -302,8 +302,8 @@
       -webkit-text-stroke-width: 0;
       -webkit-text-stroke-color: transparent;
       background-image: var(--welcome-slide-image, url("/assets/images/optimized/photo2-1800.jpg"));
-      background-position: center;
-      background-size: auto 100vh;
+      background-position: var(--welcome-bg-position, center);
+      background-size: var(--welcome-bg-size, auto 100vh);
       background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
@@ -327,6 +327,8 @@
       z-index: 0;
       opacity: 0;
       background-image: var(--welcome-next-image, url("/assets/images/optimized/photo2-1800.jpg"));
+      background-position: var(--welcome-bg-position, center);
+      background-size: var(--welcome-bg-size, auto 100vh);
     }
 
     .hero h1 .welcome-title__current {
@@ -944,11 +946,15 @@
     </section>
 
     <script>
+      const heroSlideshow = document.querySelector(".hero .hero-slideshow");
       const slides = document.querySelectorAll(".hero .slide");
       const welcomeHeading = document.querySelector(".hero h1");
+      const welcomeCurrent = document.querySelector(".hero h1 .welcome-title__current");
+      const welcomeNext = document.querySelector(".hero h1 .welcome-title__next");
       const signatureFill = document.querySelector(".signature-slideshow-fill");
 
       let currentSlide = 0;
+      let displayedSlide = slides[0];
       let slideTransitionTimer = 0;
 
       const loadSlide = (slide) => {
@@ -957,6 +963,55 @@
         if (slide.dataset.src) slide.src = slide.dataset.src;
       };
 
+      /* Size and position the image inside the WELCOME letters so it lines up
+         pixel-for-pixel with the object-fit: cover backdrop behind it. */
+      const syncWelcomeBackdrop = (target, slide) => {
+        if (!target || !slide || !heroSlideshow || !welcomeHeading) return;
+        const width = heroSlideshow.clientWidth;
+        const height = heroSlideshow.clientHeight;
+        const naturalWidth = slide.naturalWidth;
+        const naturalHeight = slide.naturalHeight;
+        if (!width || !height || !naturalWidth || !naturalHeight) return;
+
+        // Same cover scale the backdrop <img> uses.
+        const scale = Math.max(width / naturalWidth, height / naturalHeight);
+        const renderedHeight = naturalHeight * scale;
+
+        // The h1 sits above the hero's vertical center because the subtitle is below it.
+        // Shift the background by that difference so the image stays centered on the hero.
+        const heroBounds = heroSlideshow.getBoundingClientRect();
+        const headingBounds = welcomeHeading.getBoundingClientRect();
+        const headingCenterOffset =
+          headingBounds.top + headingBounds.height / 2 -
+          (heroBounds.top + heroBounds.height / 2);
+
+        target.style.setProperty("--welcome-bg-size", `auto ${renderedHeight.toFixed(2)}px`);
+        target.style.setProperty(
+          "--welcome-bg-position",
+          `50% calc(50% + ${(-headingCenterOffset).toFixed(2)}px)`,
+        );
+      };
+
+      const syncWelcomeBackdrops = () => {
+        syncWelcomeBackdrop(welcomeCurrent, displayedSlide);
+        if (welcomeHeading.classList.contains("is-transitioning")) {
+          syncWelcomeBackdrop(welcomeNext, slides[currentSlide]);
+        }
+      };
+
+      slides.forEach((slide) => {
+        slide.addEventListener("load", syncWelcomeBackdrops);
+      });
+      window.addEventListener("resize", syncWelcomeBackdrops);
+      window.addEventListener("load", syncWelcomeBackdrops);
+      if (document.fonts) {
+        document.fonts.ready.then(syncWelcomeBackdrops);
+        document.fonts.addEventListener?.("loadingdone", syncWelcomeBackdrops);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncWelcomeBackdrops();
+      });
+
       const setSlideImages = (welcomeProp, signatureProp, slide) => {
         loadSlide(slide);
         const imageUrl = slide.currentSrc || slide.src;
@@ -964,7 +1019,8 @@
         welcomeHeading.style.setProperty(welcomeProp, `url("${imageUrl}")`);
         signatureFill?.style.setProperty(signatureProp, `url("${imageUrl}")`);
       };
-      setSlideImages("--welcome-slide-image", "--signature-slide-image", slides[currentSlide]);
+      setSlideImages("--welcome-slide-image", "--signature-slide-image", displayedSlide);
+      syncWelcomeBackdrops();
 
       /* HERO SLIDESHOW */
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -973,6 +1029,7 @@
           if (slideTransitionTimer) {
             window.clearTimeout(slideTransitionTimer);
             slideTransitionTimer = 0;
+            displayedSlide = slides[currentSlide];
             setSlideImages("--welcome-slide-image", "--signature-slide-image", slides[currentSlide]);
             welcomeHeading.classList.remove("is-transitioning");
             signatureFill?.classList.remove("is-transitioning");
@@ -985,11 +1042,14 @@
           const nextSlide = slides[currentSlide];
           loadSlide(nextSlide);
           setSlideImages("--welcome-next-image", "--signature-next-image", nextSlide);
+          syncWelcomeBackdrop(welcomeNext, nextSlide);
           welcomeHeading.classList.add("is-transitioning");
           signatureFill?.classList.add("is-transitioning");
           slides[currentSlide].style.opacity = "1";
           slideTransitionTimer = window.setTimeout(() => {
             slideTransitionTimer = 0;
+            displayedSlide = nextSlide;
+            syncWelcomeBackdrop(welcomeCurrent, nextSlide);
             setSlideImages("--welcome-slide-image", "--signature-slide-image", nextSlide);
             welcomeHeading.classList.remove("is-transitioning");
             signatureFill?.classList.remove("is-transitioning");
