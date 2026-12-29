@@ -262,6 +262,65 @@
       border-bottom: 1px solid #333;
     }
 
+    /* Slow pan + zoom on the slideshow photos. The photo moves inside its
+       box; the WELCOME fill mirrors the same transform on its background. */
+    .hero .hero-slideshow .slide {
+      --hero-pan-x: 0;
+      --hero-pan-y: 0;
+      --hero-pan-scale: 1;
+      transform: translate(calc(var(--hero-pan-x) * var(--hero-pan-box-w, 1000px) / 100), calc(var(--hero-pan-y) * var(--hero-pan-box-h, 800px) / 100)) scale(var(--hero-pan-scale));
+      transform-origin: var(--hero-pan-origin, 50% 50%);
+      will-change: transform;
+    }
+
+    .hero .hero-slideshow .slide.is-pan-a {
+      animation: heroSlidePanA 12s ease-in-out infinite alternate;
+    }
+
+    .hero .hero-slideshow .slide.is-pan-b {
+      animation: heroSlidePanB 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroSlidePanA {
+      0% {
+        --hero-pan-x: var(--pan-a-x0, -1.2);
+        --hero-pan-y: var(--pan-a-y0, -1);
+        --hero-pan-scale: var(--pan-a-s0, 1.145);
+      }
+
+      50% {
+        --hero-pan-x: var(--pan-a-x1, 1);
+        --hero-pan-y: var(--pan-a-y1, 0.75);
+        --hero-pan-scale: var(--pan-a-s1, 1.25);
+      }
+
+      100% {
+        --hero-pan-x: var(--pan-a-x2, 1.2);
+        --hero-pan-y: var(--pan-a-y2, -0.75);
+        --hero-pan-scale: var(--pan-a-s2, 1.145);
+      }
+    }
+
+    @keyframes heroSlidePanB {
+      0% {
+        --hero-pan-x: var(--pan-b-x0, 1.2);
+        --hero-pan-y: var(--pan-b-y0, 1);
+        --hero-pan-scale: var(--pan-b-s0, 1.145);
+      }
+
+      50% {
+        --hero-pan-x: var(--pan-b-x1, -1);
+        --hero-pan-y: var(--pan-b-y1, -0.75);
+        --hero-pan-scale: var(--pan-b-s1, 1.25);
+      }
+
+      100% {
+        --hero-pan-x: var(--pan-b-x2, -1.2);
+        --hero-pan-y: var(--pan-b-y2, 0.75);
+        --hero-pan-scale: var(--pan-b-s2, 1.145);
+      }
+    }
+
     .hero-video {
       position: absolute;
       inset: 0;
@@ -711,6 +770,10 @@
       .page-transition-signature g {
         animation: none;
       }
+
+      .hero .hero-slideshow .slide {
+        animation: none;
+      }
     }
 
     @media (max-width: 900px) {
@@ -993,11 +1056,154 @@
       };
 
       const syncWelcomeBackdrops = () => {
-        syncWelcomeBackdrop(welcomeCurrent, displayedSlide);
-        if (welcomeHeading.classList.contains("is-transitioning")) {
-          syncWelcomeBackdrop(welcomeNext, slides[currentSlide]);
+        if (prefersReducedMotion) {
+          syncWelcomeBackdrop(welcomeCurrent, displayedSlide);
+          if (welcomeHeading.classList.contains("is-transitioning")) {
+            syncWelcomeBackdrop(welcomeNext, slides[currentSlide]);
+          }
+        } else {
+          syncWelcomePan();
         }
       };
+
+      /* Pan + zoom for the slideshow. The slides pan/zoom as photos inside
+         their box; the WELCOME fill mirrors the same transform through its
+         background size/position, so the letter glyphs stay fixed on screen
+         while the colors inside them pan and zoom with the photo behind. */
+      const panTransforms = {
+        a: [
+          ["-1.2%", "-1%", 1.18],
+          ["1%", "0.75%", 1.286],
+          ["1.2%", "-0.75%", 1.18],
+        ],
+        b: [
+          ["1.2%", "1%", 1.18],
+          ["-1%", "-0.75%", 1.286],
+          ["-1.2%", "0.75%", 1.18],
+        ],
+      };
+      const panSlides = Array.from(slides);
+
+      /* The pan origin is the photo pixel that lands on the hero box center
+         once the photo is cover-scaled, so translating the slide by a % of
+         the box moves the photo by exactly that many box pixels. */
+      const panOriginFor = (slide) => {
+        const width = slide.naturalWidth || slide.width;
+        const height = slide.naturalHeight || slide.height;
+        const boxWidth = heroSlideshow?.clientWidth || 0;
+        const boxHeight = heroSlideshow?.clientHeight || 0;
+        if (!width || !height || !boxWidth || !boxHeight) return "50% 50%";
+        const coverScale = Math.max(boxWidth / width, boxHeight / height);
+        const renderedWidth = width * coverScale;
+        const renderedHeight = height * coverScale;
+        const originX = (boxWidth / 2 + (renderedWidth - boxWidth) / 2) / renderedWidth;
+        const originY = (boxHeight / 2 + (renderedHeight - boxHeight) / 2) / renderedHeight;
+        return `${(originX * 100).toFixed(3)}% ${(originY * 100).toFixed(3)}%`;
+      };
+
+      const setPanTransformVars = (slide, key) => {
+        slide.style.setProperty("--hero-pan-box-w", `${heroSlideshow?.clientWidth || 0}px`);
+        slide.style.setProperty("--hero-pan-box-h", `${heroSlideshow?.clientHeight || 0}px`);
+        slide.style.setProperty("--hero-pan-origin", panOriginFor(slide));
+        panTransforms[key].forEach(([tx, ty, scale], index) => {
+          slide.style.setProperty(`--pan-${key}-x${index}`, String(parseFloat(tx)));
+          slide.style.setProperty(`--pan-${key}-y${index}`, String(parseFloat(ty)));
+          slide.style.setProperty(`--pan-${key}-s${index}`, scale.toFixed(3));
+        });
+      };
+
+      const applyPan = (slide, index) => {
+        const key = index % 2 === 0 ? "a" : "b";
+        setPanTransformVars(slide, key);
+        slide.classList.remove("is-pan-a", "is-pan-b");
+        // Restart the animation so every new slide starts at the pan start.
+        void slide.offsetWidth;
+        slide.classList.add(key === "a" ? "is-pan-a" : "is-pan-b");
+      };
+
+      /* Math returned by samplePanState: the slide's own transform decomposed.
+         transform = translate(tx, ty) scale(s) around origin (ox, oy) in slide px. */
+      const samplePanState = (slide) => {
+        const computed = window.getComputedStyle(slide);
+        const matrix = computed.transform;
+        const origins = computed.transformOrigin.split(" ");
+        const originX = parseFloat(origins[0]) || 0;
+        const originY = parseFloat(origins[1]) || 0;
+        if (matrix === "none") return { tx: 0, ty: 0, s: 1, originX, originY };
+        const parts = matrix.match(/-?[\d.]+/g);
+        if (!parts || parts.length < 6) return { tx: 0, ty: 0, s: 1, originX, originY };
+        return {
+          s: parseFloat(parts[0]),
+          tx: parseFloat(parts[4]),
+          ty: parseFloat(parts[5]),
+          originX,
+          originY,
+        };
+      };
+
+      /* The slide box is the hero box; object-fit: cover centers the photo in
+         it, then the transform scales by s around the slide origin and
+         translates by (tx, ty) (slide px). The photo's top-left corner lands
+         in hero-box coords at -(W*s - box)/2 + tx, -(H*s - box)/2 + ty.
+         The letters sample the photo at their own screen position, so the
+         fill's background-position is that corner shifted by the h1 offset. */
+      const syncWelcomePan = () => {
+        panFrame = 0;
+
+        const paint = (slide, target) => {
+          if (!target || !slide || !heroSlideshow || !welcomeHeading) return;
+          const width = slide.naturalWidth;
+          const height = slide.naturalHeight;
+          if (!width || !height) return;
+
+          const box = heroSlideshow.getBoundingClientRect();
+          const head = welcomeHeading.getBoundingClientRect();
+          if (!box.width || !box.height) return;
+
+          const pan = samplePanState(slide);
+          const coverScale = Math.max(box.width / width, box.height / height);
+          const s = coverScale * pan.s;
+          const W = width * s;
+          const H = height * s;
+
+          const x0 = -(W - box.width) / 2 + pan.tx;
+          const y0 = -(H - box.height) / 2 + pan.ty;
+
+          // Distance from the h1's top-left to the photo's top-left.
+          const relX = (head.left - box.left) - x0;
+          const relY = (head.top - box.top) - y0;
+
+          target.style.setProperty("--welcome-bg-size", `${W.toFixed(2)}px ${H.toFixed(2)}px`);
+          target.style.setProperty("--welcome-bg-position", `${(-relX).toFixed(2)}px ${(-relY).toFixed(2)}px`);
+        };
+
+        paint(displayedSlide, welcomeCurrent);
+        if (welcomeHeading.classList.contains("is-transitioning")) {
+          paint(slides[currentSlide], welcomeNext);
+        }
+      };
+
+      let panFrame = 0;
+      const requestWelcomePanSync = () => {
+        if (!panFrame) panFrame = window.requestAnimationFrame(syncWelcomePan);
+      };
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panSlides.forEach((slide, index) => {
+        if (!prefersReducedMotion) applyPan(slide, index);
+      });
+
+      if (!prefersReducedMotion) {
+        // Reading the live animation transform keeps the letters in step with
+        // the slide at 60fps, including during the crossfade.
+        const syncPanLoop = () => {
+          requestWelcomePanSync();
+          window.requestAnimationFrame(syncPanLoop);
+        };
+        window.requestAnimationFrame(syncPanLoop);
+      } else {
+        syncWelcomePan();
+      }
 
       slides.forEach((slide) => {
         slide.addEventListener("load", syncWelcomeBackdrops);
@@ -1033,6 +1239,7 @@
             setSlideImages("--welcome-slide-image", "--signature-slide-image", slides[currentSlide]);
             welcomeHeading.classList.remove("is-transitioning");
             signatureFill?.classList.remove("is-transitioning");
+            syncWelcomePan();
           }
 
           slides[currentSlide].style.opacity = "0";
@@ -1041,18 +1248,19 @@
 
           const nextSlide = slides[currentSlide];
           loadSlide(nextSlide);
+          applyPan(nextSlide, currentSlide);
           setSlideImages("--welcome-next-image", "--signature-next-image", nextSlide);
-          syncWelcomeBackdrop(welcomeNext, nextSlide);
+          syncWelcomePan();
           welcomeHeading.classList.add("is-transitioning");
           signatureFill?.classList.add("is-transitioning");
           slides[currentSlide].style.opacity = "1";
           slideTransitionTimer = window.setTimeout(() => {
             slideTransitionTimer = 0;
             displayedSlide = nextSlide;
-            syncWelcomeBackdrop(welcomeCurrent, nextSlide);
             setSlideImages("--welcome-slide-image", "--signature-slide-image", nextSlide);
             welcomeHeading.classList.remove("is-transitioning");
             signatureFill?.classList.remove("is-transitioning");
+            syncWelcomePan();
           }, 3000);
         }, 4000);
       }
