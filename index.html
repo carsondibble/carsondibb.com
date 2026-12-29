@@ -265,10 +265,6 @@
     /* Slow pan + zoom on the slideshow photos. The photo moves inside its
        box; the WELCOME fill mirrors the same transform on its background. */
     .hero .hero-slideshow .slide {
-      --hero-pan-x: 0;
-      --hero-pan-y: 0;
-      --hero-pan-scale: 1;
-      transform: translate(calc(var(--hero-pan-x) * var(--hero-pan-box-w, 1000px) / 100), calc(var(--hero-pan-y) * var(--hero-pan-box-h, 800px) / 100)) scale(var(--hero-pan-scale));
       transform-origin: var(--hero-pan-origin, 50% 50%);
       will-change: transform;
     }
@@ -283,41 +279,29 @@
 
     @keyframes heroSlidePanA {
       0% {
-        --hero-pan-x: var(--pan-a-x0, -1.2);
-        --hero-pan-y: var(--pan-a-y0, -1);
-        --hero-pan-scale: var(--pan-a-s0, 1.145);
+        transform: translate3d(-1.2%, -1%, 0) scale(1.18);
       }
 
       50% {
-        --hero-pan-x: var(--pan-a-x1, 1);
-        --hero-pan-y: var(--pan-a-y1, 0.75);
-        --hero-pan-scale: var(--pan-a-s1, 1.25);
+        transform: translate3d(1%, 0.75%, 0) scale(1.286);
       }
 
       100% {
-        --hero-pan-x: var(--pan-a-x2, 1.2);
-        --hero-pan-y: var(--pan-a-y2, -0.75);
-        --hero-pan-scale: var(--pan-a-s2, 1.145);
+        transform: translate3d(1.2%, -0.75%, 0) scale(1.18);
       }
     }
 
     @keyframes heroSlidePanB {
       0% {
-        --hero-pan-x: var(--pan-b-x0, 1.2);
-        --hero-pan-y: var(--pan-b-y0, 1);
-        --hero-pan-scale: var(--pan-b-s0, 1.145);
+        transform: translate3d(1.2%, 1%, 0) scale(1.18);
       }
 
       50% {
-        --hero-pan-x: var(--pan-b-x1, -1);
-        --hero-pan-y: var(--pan-b-y1, -0.75);
-        --hero-pan-scale: var(--pan-b-s1, 1.25);
+        transform: translate3d(-1%, -0.75%, 0) scale(1.286);
       }
 
       100% {
-        --hero-pan-x: var(--pan-b-x2, -1.2);
-        --hero-pan-y: var(--pan-b-y2, 0.75);
-        --hero-pan-scale: var(--pan-b-s2, 1.145);
+        transform: translate3d(-1.2%, 0.75%, 0) scale(1.18);
       }
     }
 
@@ -1070,18 +1054,6 @@
          their box; the WELCOME fill mirrors the same transform through its
          background size/position, so the letter glyphs stay fixed on screen
          while the colors inside them pan and zoom with the photo behind. */
-      const panTransforms = {
-        a: [
-          ["-1.2%", "-1%", 1.18],
-          ["1%", "0.75%", 1.286],
-          ["1.2%", "-0.75%", 1.18],
-        ],
-        b: [
-          ["1.2%", "1%", 1.18],
-          ["-1%", "-0.75%", 1.286],
-          ["-1.2%", "0.75%", 1.18],
-        ],
-      };
       const panSlides = Array.from(slides);
 
       /* The pan origin is the photo pixel that lands on the hero box center
@@ -1101,20 +1073,9 @@
         return `${(originX * 100).toFixed(3)}% ${(originY * 100).toFixed(3)}%`;
       };
 
-      const setPanTransformVars = (slide, key) => {
-        slide.style.setProperty("--hero-pan-box-w", `${heroSlideshow?.clientWidth || 0}px`);
-        slide.style.setProperty("--hero-pan-box-h", `${heroSlideshow?.clientHeight || 0}px`);
-        slide.style.setProperty("--hero-pan-origin", panOriginFor(slide));
-        panTransforms[key].forEach(([tx, ty, scale], index) => {
-          slide.style.setProperty(`--pan-${key}-x${index}`, String(parseFloat(tx)));
-          slide.style.setProperty(`--pan-${key}-y${index}`, String(parseFloat(ty)));
-          slide.style.setProperty(`--pan-${key}-s${index}`, scale.toFixed(3));
-        });
-      };
-
       const applyPan = (slide, index) => {
         const key = index % 2 === 0 ? "a" : "b";
-        setPanTransformVars(slide, key);
+        slide.style.setProperty("--hero-pan-origin", panOriginFor(slide));
         slide.classList.remove("is-pan-a", "is-pan-b");
         // Restart the animation so every new slide starts at the pan start.
         void slide.offsetWidth;
