@@ -269,6 +269,12 @@
       will-change: transform;
     }
 
+    /* photo18/photo19: the subject sits above the middle of the frame, so the
+       slide is shifted up (showing the top, cropping the bottom) before the pan. */
+    .hero .hero-slideshow .slide.slide--crop-top {
+      margin-top: -9%;
+    }
+
     .hero .hero-slideshow .slide.is-pan-a {
       animation: heroSlidePanA 12s ease-in-out infinite alternate;
     }
@@ -1056,6 +1062,14 @@
          while the colors inside them pan and zoom with the photo behind. */
       const panSlides = Array.from(slides);
 
+      /* Per-photo vertical pan bias. photo18 and photo19 are scenery shots
+         whose subject sits above the center of the frame, so their pan
+         centers higher up the photo instead of on the middle. */
+      const PAN_ORIGIN_BIAS = {
+        photo18: 0.28,
+        photo19: 0.3,
+      };
+
       /* The pan origin is the photo pixel that lands on the hero box center
          once the photo is cover-scaled, so translating the slide by a % of
          the box moves the photo by exactly that many box pixels. */
@@ -1069,12 +1083,26 @@
         const renderedWidth = width * coverScale;
         const renderedHeight = height * coverScale;
         const originX = (boxWidth / 2 + (renderedWidth - boxWidth) / 2) / renderedWidth;
-        const originY = (boxHeight / 2 + (renderedHeight - boxHeight) / 2) / renderedHeight;
+        let originY = (boxHeight / 2 + (renderedHeight - boxHeight) / 2) / renderedHeight;
+        const source = slide.dataset.src || "";
+        for (const [name, bias] of Object.entries(PAN_ORIGIN_BIAS)) {
+          if (source.includes(name)) {
+            // Move the pivot up into the photo (negative y) so the cover
+            // crop favours the upper part of the frame.
+            originY = Math.max(0, originY - bias);
+            break;
+          }
+        }
         return `${(originX * 100).toFixed(3)}% ${(originY * 100).toFixed(3)}%`;
       };
 
       const applyPan = (slide, index) => {
         const key = index % 2 === 0 ? "a" : "b";
+        const source = slide.dataset.src || "";
+        slide.classList.toggle(
+          "slide--crop-top",
+          Object.keys(PAN_ORIGIN_BIAS).some((name) => source.includes(name)),
+        );
         slide.style.setProperty("--hero-pan-origin", panOriginFor(slide));
         slide.classList.remove("is-pan-a", "is-pan-b");
         // Restart the animation so every new slide starts at the pan start.
@@ -1102,12 +1130,17 @@
         };
       };
 
-      /* The slide box is the hero box; object-fit: cover centers the photo in
-         it, then the transform scales by s around the slide origin and
-         translates by (tx, ty) (slide px). The photo's top-left corner lands
-         in hero-box coords at -(W*s - box)/2 + tx, -(H*s - box)/2 + ty.
-         The letters sample the photo at their own screen position, so the
-         fill's background-position is that corner shifted by the h1 offset. */
+      /* The slide box is the hero box (plus its crop-top margin). The photo is
+         cover-fitted inside that box, then scaled by s around the slide's
+         transform-origin and translated by (tx, ty) (slide px).
+         A photo point p (slide-local) lands at:
+           screen = slideTopLeft + origin + s * (p - origin) + (tx, ty)
+         so the photo's top-left corner (p0 = the cover-fit corner) is at
+           x0 = originX*(1-s) + s*((slideW - coverW)/2) + tx
+           y0 = marginTop + originY*(1-s) + s*((slideH - coverH)/2) + ty
+         in hero-box coords. The letters sample the photo at their own screen
+         position, so the fill's background-position is that corner shifted by
+         the h1 offset. */
       const syncWelcomePan = () => {
         panFrame = 0;
 
@@ -1121,14 +1154,22 @@
           const head = welcomeHeading.getBoundingClientRect();
           if (!box.width || !box.height) return;
 
+          // Static margin-top only (getBoundingClientRect includes the live
+          // pan/zoom transform and must not feed into this offset).
+          const marginTop = parseFloat(window.getComputedStyle(slide).marginTop) || 0;
+          const slideW = slide.clientWidth || box.width;
+          const slideH = slide.clientHeight || box.height;
+
           const pan = samplePanState(slide);
-          const coverScale = Math.max(box.width / width, box.height / height);
+          const coverScale = Math.max(slideW / width, slideH / height);
+          const coverW = width * coverScale;
+          const coverH = height * coverScale;
           const s = coverScale * pan.s;
           const W = width * s;
           const H = height * s;
 
-          const x0 = -(W - box.width) / 2 + pan.tx;
-          const y0 = -(H - box.height) / 2 + pan.ty;
+          const x0 = pan.originX * (1 - pan.s) + pan.s * ((slideW - coverW) / 2) + pan.tx;
+          const y0 = marginTop + pan.originY * (1 - pan.s) + pan.s * ((slideH - coverH) / 2) + pan.ty;
 
           // Distance from the h1's top-left to the photo's top-left.
           const relX = (head.left - box.left) - x0;
