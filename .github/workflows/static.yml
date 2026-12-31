@@ -47,6 +47,9 @@ jobs:
         run: |
           python scripts/test_build_pretty_urls.py
           python scripts/test_build_seo_pages.py
+          python scripts/test_build_showcase_pages.py
+      - name: Generate showcase pages
+        run: python scripts/build_showcase_pages.py
       - name: Generate extension-free page routes
         run: python scripts/build_pretty_urls.py
       - name: Stage deployable site files

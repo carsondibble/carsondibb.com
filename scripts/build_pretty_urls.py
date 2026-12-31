@@ -1,4 +1,5 @@
 import html
+import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -113,11 +114,35 @@ def _redirect_document(route):
 """
 
 
+def _showcase_pages(root):
+    try:
+        showcases = json.loads(
+            (root / "assets" / "data" / "showcases.json").read_text(encoding="utf-8-sig")
+        )
+        slugs = {
+            str(showcase.get("slug", "")).lower()
+            for showcase in showcases
+            if isinstance(showcase, dict)
+        }
+    except (OSError, ValueError):
+        slugs = set()
+    pages = []
+    for entry in root.iterdir():
+        if not entry.is_dir() or entry.name == "archive":
+            continue
+        page = entry / "index.html"
+        if not page.is_file():
+            continue
+        if entry.name.lower() in slugs or "data-showcase=" in page.read_text(encoding="utf-8"):
+            pages.append(page)
+    return pages
+
+
 def build_pretty_urls(root=ROOT):
     root = Path(root)
     source_pages = {}
     for path in root.glob("*.html"):
-        if path.name.casefold() in {"index.html", "404.html"}:
+        if path.name.casefold() in {"index.html", "404.html", "showcase.html"}:
             continue
         document = path.read_text(encoding="utf-8")
         if re.search(r'<meta\s+http-equiv=["\']refresh["\']', document, flags=re.IGNORECASE):
@@ -139,6 +164,7 @@ def build_pretty_urls(root=ROOT):
 
     documents = [root / "index.html", root / "404.html"]
     documents.extend((root / "archive").rglob("*.html") if (root / "archive").exists() else [])
+    documents.extend(_showcase_pages(root))
     for path in documents:
         if not path.is_file():
             continue

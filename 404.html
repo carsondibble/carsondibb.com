@@ -75,6 +75,16 @@
         sidebar.classList.add("visible");
       });
     </script>
+    <!-- showcaseStart -->
+    <script>
+      (() => {
+        const routes = [["/bearlakephotoshoot", "/bearlakephotoshoot/"]];
+        const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+        const match = routes.find(([from]) => from === path);
+        if (match) window.location.replace(match[1] + window.location.search + window.location.hash);
+      })();
+    </script>
+    <!-- showcaseEnd -->
     <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
 </body>
