@@ -3,13 +3,16 @@
   if (!root) return;
 
   const slug = root.dataset.showcase || "";
-  const titleElement = root.querySelector("[data-showcase-title]");
-  const crumb = root.querySelector("[data-showcase-crumb]");
+  const titleElements = root.querySelectorAll("[data-showcase-title]");
   const status = root.querySelector("[data-showcase-status]");
   const cover = root.querySelector("[data-showcase-cover]");
   const coverImage = root.querySelector("[data-showcase-cover-image]");
+  const coverHeading = root.querySelector(".showcase-cover-heading");
   const gallery = root.querySelector("[data-showcase-gallery]");
   const driveLink = root.querySelector("[data-showcase-drive-link]");
+  const downloadAllButton = root.querySelector("[data-showcase-download-all]");
+  const page = document.body;
+  const crumb = root.querySelector("[data-showcase-crumb]");
   const dialog = document.querySelector("[data-showcase-lightbox]");
   const dialogImage = dialog?.querySelector("[data-showcase-lightbox-image]");
   const dialogCounter = dialog?.querySelector(
@@ -27,6 +30,8 @@
   let photos = [];
   let currentIndex = -1;
   let imageRequestId = 0;
+  let zipRunning = false;
+  let showcaseTitle = "";
 
   function setStatus(message) {
     if (status) status.textContent = message;
@@ -74,7 +79,10 @@
   }
 
   function updatePageCopy(title) {
-    if (titleElement && title) titleElement.textContent = title;
+    showcaseTitle = title || "";
+    titleElements.forEach((element) => {
+      if (title) element.textContent = title;
+    });
     if (crumb && title) crumb.textContent = title;
     if (!title) return;
     document.title = `${title} | Carson Dibb`;
@@ -84,10 +92,23 @@
   }
 
   function renderCover(photo, title) {
-    if (!cover || !coverImage || !photo) return;
+    if (!cover || !coverImage || !photo) {
+      coverHeading?.setAttribute("hidden", "");
+      page.classList.remove("has-cover");
+      return;
+    }
+    coverHeading?.removeAttribute("hidden");
     coverImage.src = thumbnailUrl(photo.id, 2000);
     coverImage.alt = `${title || "Showcase"} cover photo by Carson Dibb.`;
     cover.hidden = false;
+    page.classList.add("has-cover");
+  }
+
+  function renderDownloadAll(count) {
+    if (!downloadAllButton) return;
+    downloadAllButton.hidden = !count;
+    downloadAllButton.disabled = false;
+    downloadAllButton.textContent = "Download All";
   }
 
   function renderPhoto(photo, index, title) {
@@ -139,6 +160,189 @@
 
     cover?.setAttribute("aria-label", `${title || "Showcase"} cover photo`);
     renderCover(photos[0], title);
+    renderDownloadAll(photos.length);
+  }
+
+  function safeFileName(name, fallback) {
+    const base = String(name || fallback || "photo")
+      .replace(/[\\/:*?"<>|]+/g, "-")
+      .replace(/\s+/g, " ")
+      .trim();
+    return base || fallback || "photo";
+  }
+
+  const CRC_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i += 1) {
+      let c = i;
+      for (let k = 0; k < 8; k += 1) {
+        c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      }
+      table[i] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i += 1) {
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function dosDateTime(date) {
+    const time =
+      ((date.getHours() & 0x1f) << 11) |
+      ((date.getMinutes() & 0x3f) << 5) |
+      ((date.getSeconds() >> 1) & 0x1f);
+    const day =
+      (((date.getFullYear() - 1980) & 0x7f) << 9) |
+      ((date.getMonth() + 1) << 5) |
+      (date.getDate() & 0x1f);
+    return { time, day };
+  }
+
+  function buildZip(entries) {
+    const encoder = new TextEncoder();
+    const now = dosDateTime(new Date());
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+
+    entries.forEach(({ name, bytes }) => {
+      const nameBytes = encoder.encode(name);
+      const crc = crc32(bytes);
+      const local = new Uint8Array(30 + nameBytes.length);
+      const localView = new DataView(local.buffer);
+      localView.setUint32(0, 0x04034b50, true);
+      localView.setUint16(4, 20, true);
+      localView.setUint16(6, 0x0800, true);
+      localView.setUint16(8, 0, true);
+      localView.setUint16(10, now.time, true);
+      localView.setUint16(12, now.day, true);
+      localView.setUint32(14, crc, true);
+      localView.setUint32(18, bytes.length, true);
+      localView.setUint32(22, bytes.length, true);
+      localView.setUint16(26, nameBytes.length, true);
+      localView.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      chunks.push(local, bytes);
+
+      const entry = new Uint8Array(46 + nameBytes.length);
+      const entryView = new DataView(entry.buffer);
+      entryView.setUint32(0, 0x02014b50, true);
+      entryView.setUint16(4, 20, true);
+      entryView.setUint16(6, 20, true);
+      entryView.setUint16(8, 0x0800, true);
+      entryView.setUint16(10, 0, true);
+      entryView.setUint16(12, now.time, true);
+      entryView.setUint16(14, now.day, true);
+      entryView.setUint32(16, crc, true);
+      entryView.setUint32(20, bytes.length, true);
+      entryView.setUint32(24, bytes.length, true);
+      entryView.setUint16(28, nameBytes.length, true);
+      entryView.setUint16(30, 0, true);
+      entryView.setUint16(32, 0, true);
+      entryView.setUint16(34, 0, true);
+      entryView.setUint16(36, 0, true);
+      entryView.setUint32(38, 0, true);
+      entryView.setUint32(42, offset, true);
+      entry.set(nameBytes, 46);
+      central.push(entry);
+
+      offset += local.length + bytes.length;
+    });
+
+    const centralBytes = central.reduce((total, entry) => total + entry.length, 0);
+    const end = new Uint8Array(22);
+    const endView = new DataView(end.buffer);
+    endView.setUint32(0, 0x06054b50, true);
+    endView.setUint16(8, entries.length, true);
+    endView.setUint16(10, entries.length, true);
+    endView.setUint32(12, centralBytes, true);
+    endView.setUint32(16, offset, true);
+
+    return new Blob([...chunks, ...central, end], { type: "application/zip" });
+  }
+
+  function fileNameFor(photo, index, used) {
+    const original = safeFileName(photo.name, `photo-${index + 1}.jpg`);
+    const dot = original.lastIndexOf(".");
+    const base = dot > 0 ? original.slice(0, dot) : original;
+    const extension = dot > 0 ? original.slice(dot) : ".jpg";
+    let candidate = `${base}${extension}`;
+    let counter = 2;
+    while (used.has(candidate.toLowerCase())) {
+      candidate = `${base}-${counter}${extension}`;
+      counter += 1;
+    }
+    used.add(candidate.toLowerCase());
+    return candidate;
+  }
+
+  function triggerDownload(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = fileName;
+    anchor.rel = "noopener";
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  async function downloadAll() {
+    if (zipRunning || !photos.length) return;
+    zipRunning = true;
+    if (downloadAllButton) {
+      downloadAllButton.disabled = true;
+      downloadAllButton.textContent = "Zipping…";
+    }
+
+    const used = new Set();
+    const entries = [];
+    let failed = 0;
+
+    try {
+      for (let index = 0; index < photos.length; index += 1) {
+        const photo = photos[index];
+        if (downloadAllButton) {
+          downloadAllButton.textContent = `Zipping ${index + 1}/${photos.length}…`;
+        }
+        try {
+          const response = await fetch(downloadUrl(photo.id));
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const buffer = await response.arrayBuffer();
+          entries.push({
+            name: fileNameFor(photo, index, used),
+            bytes: new Uint8Array(buffer),
+          });
+        } catch (error) {
+          failed += 1;
+        }
+      }
+
+      if (!entries.length) {
+        setStatus("Could not download the photos for the ZIP file.");
+        return;
+      }
+
+      const zip = buildZip(entries);
+      triggerDownload(zip, `${safeFileName(showcaseTitle || slug, "showcase")}.zip`);
+      setStatus(
+        failed
+          ? `Downloaded ${entries.length} of ${photos.length} photos. ${failed} could not be added to the ZIP.`
+          : "",
+      );
+    } finally {
+      zipRunning = false;
+      if (downloadAllButton) {
+        downloadAllButton.disabled = false;
+        downloadAllButton.textContent = "Download All";
+      }
+    }
   }
 
   function showPhoto(index) {
@@ -299,6 +503,8 @@
       );
     }
   }
+
+  downloadAllButton?.addEventListener("click", downloadAll);
 
   coverImage?.addEventListener("click", () => openLightbox(0));
   coverImage?.addEventListener("keydown", (event) => {
