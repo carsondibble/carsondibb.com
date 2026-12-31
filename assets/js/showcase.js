@@ -10,6 +10,7 @@
   const coverHeading = root.querySelector(".showcase-cover-heading");
   const gallery = root.querySelector("[data-showcase-gallery]");
   const driveLink = root.querySelector("[data-showcase-drive-link]");
+  const driveButtons = root.querySelectorAll("[data-showcase-drive-button]");
   const downloadAllButton = root.querySelector("[data-showcase-download-all]");
   const page = document.body;
   const crumb = root.querySelector("[data-showcase-crumb]");
@@ -69,13 +70,25 @@
   }
 
   function updateDriveLink(folderId) {
-    if (!driveLink) return;
-    if (!folderId) {
-      driveLink.hidden = true;
-      return;
+    const href = folderId
+      ? `https://drive.google.com/drive/folders/${encodeURIComponent(folderId)}`
+      : "";
+    if (driveLink) {
+      if (href) {
+        driveLink.href = href;
+        driveLink.hidden = false;
+      } else {
+        driveLink.hidden = true;
+      }
     }
-    driveLink.href = `https://drive.google.com/drive/folders/${encodeURIComponent(folderId)}`;
-    driveLink.hidden = false;
+    driveButtons.forEach((button) => {
+      if (href) {
+        button.href = href;
+        button.hidden = false;
+      } else {
+        button.hidden = true;
+      }
+    });
   }
 
   function updatePageCopy(title) {

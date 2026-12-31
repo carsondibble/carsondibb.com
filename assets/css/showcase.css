@@ -157,7 +157,7 @@ footer {
   z-index: 2;
   display: flex;
   flex-wrap: nowrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px 24px;
   padding: 80px clamp(20px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
@@ -170,8 +170,31 @@ footer {
   pointer-events: none;
 }
 
-.showcase-cover-title {
+.showcase-cover-titles {
   flex: 1 1 auto;
+  min-width: 0;
+}
+
+.showcase-privated {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-shadow:
+    0 2px 6px rgb(0 0 0 / 95%),
+    0 6px 24px rgb(0 0 0 / 85%);
+}
+
+.showcase-cover-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.showcase-cover-title {
   min-width: 0;
   margin: 0;
   color: #fff;
@@ -185,9 +208,9 @@ footer {
     0 6px 24px rgb(0 0 0 / 85%);
 }
 
+.showcase-drive-button,
 .showcase-download-all {
   flex: 0 0 auto;
-  pointer-events: auto;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -200,6 +223,9 @@ footer {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.5px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 4px 18px rgb(0 0 0 / 55%);
@@ -208,10 +234,13 @@ footer {
     color 0.2s ease;
 }
 
+.showcase-drive-button[hidden],
 .showcase-download-all[hidden] {
   display: none;
 }
 
+.showcase-drive-button:hover,
+.showcase-drive-button:focus-visible,
 .showcase-download-all:hover,
 .showcase-download-all:focus-visible {
   background: #fff;
@@ -556,16 +585,31 @@ footer {
   }
 
   .showcase-cover-heading {
-    padding: 40px 20px 18px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: 40px 16px 16px;
     gap: 10px 12px;
+  }
+
+  .showcase-cover-titles {
+    flex: 1 1 100%;
   }
 
   .showcase-cover-title {
     font-size: clamp(18px, 5.6vw, 30px);
   }
 
+  .showcase-cover-actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .showcase-drive-button,
   .showcase-download-all {
-    padding: 8px 12px;
+    min-height: 44px;
+    padding: 9px 14px;
     font-size: 10px;
     letter-spacing: 1px;
   }
