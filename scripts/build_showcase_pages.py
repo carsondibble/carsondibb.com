@@ -9,8 +9,6 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.carsondibb.com"
 SHOWCASES_FILE = ROOT / "assets" / "data" / "showcases.json"
-PRIVATE_SHOWCASES_FILE = ROOT / "assets" / "data" / "showcases-private.json"
-TEMPLATE_FILE = ROOT / "showcase.html"
 
 
 def escape(value):

@@ -78,7 +78,7 @@
     <!-- showcaseStart -->
     <script>
       (() => {
-        const routes = [["/bearlakephotoshoot", "/bearlakephotoshoot/"], ["/vault", "/vault/"], ["/showcase-admin", "/vault/"], ["/showcase-admin.html", "/vault/"]];
+        const routes = [["/bearlakephotoshoot", "/bearlakephotoshoot/"], ["/halloween-house-party", "/halloween-house-party/"], ["/tooele-exploring", "/tooele-exploring/"], ["/layton-homecoming", "/layton-homecoming/"], ["/senior-homecoming", "/senior-homecoming/"], ["/house-party", "/house-party/"], ["/vault", "/vault/"], ["/showcase-admin", "/vault/"], ["/showcase-admin.html", "/vault/"]];
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
         const match = routes.find(([from]) => from === path);
         if (match) window.location.replace(match[1] + window.location.search + window.location.hash);

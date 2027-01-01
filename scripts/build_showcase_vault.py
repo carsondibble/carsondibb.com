@@ -21,8 +21,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOWCASES_FILE = ROOT / "assets" / "data" / "showcases.json"
-PRIVATE_SHOWCASES_FILE = ROOT / "assets" / "data" / "showcases-private.json"
-VAULT_FILE = ROOT / "assets" / "data" / "showcase-vault.js"
 
 SALT = "carsondibb-showcase-admin-v1"
 ITERATIONS = 100000

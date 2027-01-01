@@ -188,7 +188,6 @@
   function makeCard(showcase) {
     const card = document.createElement("article");
     card.className = "vault-card";
-    card.dataset.access = isPrivate(showcase) ? "private" : "public";
 
     // The whole tile is the click target that opens the showcase page.
     const link = document.createElement("a");
@@ -204,11 +203,6 @@
     const cover = document.createElement("div");
     cover.className = "vault-card-cover";
     fillCover(cover, showcase);
-
-    const badge = document.createElement("span");
-    badge.className = "vault-badge";
-    badge.textContent = isPrivate(showcase) ? "[PRIVATED]" : "PUBLIC";
-    cover.append(badge);
 
     const body = document.createElement("div");
     body.className = "vault-card-body";
