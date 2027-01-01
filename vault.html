@@ -1,69 +1,156 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#111111" />
-    <title>Vault</title>
-    <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
-    <link rel="stylesheet" href="/assets/css/vault.css" />
-    <script src="/assets/data/showcase-vault.js" defer></script>
-    <script src="/assets/js/vault.js" defer></script>
-  </head>
-  <body class="vault-page">
-    <main class="vault-main">
-      <header class="vault-header">
-        <p class="vault-eyebrow">PRIVATE</p>
-        <h1>Showcase Vault</h1>
-      </header>
 
-      <section class="vault-gate" data-gate>
-        <form class="vault-login" data-login-form autocomplete="off">
-          <label for="vault-password">Passphrase</label>
-          <input
-            id="vault-password"
-            name="password"
-            type="password"
-            inputmode="numeric"
-            autocomplete="off"
-            required
-          />
-          <button type="submit">Unlock</button>
-          <p
-            class="vault-message"
-            data-vault-message
-            role="status"
-            aria-live="polite"
-          ></p>
-        </form>
-      </section>
+<head>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	</script>
+	<meta charset="UTF-8" />
 
-      <section class="vault-dashboard" data-dashboard hidden>
-        <div class="vault-toolbar">
-          <p class="vault-count" data-vault-count></p>
-          <div class="vault-toolbar-actions">
-            <input
-              class="vault-search"
-              type="search"
-              placeholder="Filter by title…"
-              aria-label="Filter showcases"
-              data-vault-filter
-            />
-            <button class="vault-lock" type="button" data-vault-lock>
-              Lock
-            </button>
-          </div>
-        </div>
-        <p
-          class="vault-message"
-          data-vault-status
-          role="status"
-          aria-live="polite"
-        ></p>
-        <div class="vault-grid" data-vault-grid></div>
-      </section>
-    </main>
-  </body>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="robots" content="noindex, nofollow, noarchive" />
+	<meta name="referrer" content="no-referrer" />
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>Vault</title>
+
+	<link rel="stylesheet" href="/assets/css/vault.css" />
+	<link rel="stylesheet" href="/assets/css/mobile.css" />
+	<script src="/assets/js/mobile-navigation.js" defer></script>
+	<script src="/assets/js/signature-photo-fill.js" defer></script>
+	<script src="/assets/data/showcase-vault.js" defer></script>
+	<script src="/assets/js/vault.js" defer></script>
+</head>
+
+<body>
+	<!-- Sidebar -->
+
+	<nav id="sidebar">
+		<a href="index.html" class="logo">
+			<img class="sidebar-signature" src="/assets/images/signature.svg" alt="" aria-hidden="true" />
+
+			<span>CARSON<br />DIBB</span>
+		</a>
+		<nav class="sidebar-links" aria-label="Main pages">
+			<a href="gallery.html">Gallery</a>
+			<a href="archive.html">Archive</a>
+			<a href="about.html">About Me</a>
+			<a href="contact.html">Contact</a>
+		</nav>
+		<details class="mobile-navigation">
+			<summary aria-label="Toggle site navigation">Menu</summary>
+			<nav class="mobile-navigation-links" aria-label="Site">
+				<a href="index.html">Home</a>
+				<a href="gallery.html">Gallery</a>
+				<a href="archive.html">Archive</a>
+				<a href="about.html">About Me</a>
+				<a href="contact.html">Contact</a>
+			</nav>
+		</details>
+	</nav>
+
+	<!-- Background Photo Slideshow -->
+
+	<div class="hero-slideshow"
+		style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; background: #111; ">
+		<img class="slide active" src="/assets/images/optimized/photo23-1800.jpg" srcset="/assets/images/optimized/photo23-800.jpg 800w, /assets/images/optimized/photo23-1800.jpg 1620w" sizes="100vw" alt=""
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 1; transition: opacity 1.5s ease-in-out; "  fetchpriority="high" decoding="async" width="1620" height="1080" />
+		<img class="slide" src="/assets/images/optimized/photo8-1800.jpg" srcset="/assets/images/optimized/photo8-800.jpg 800w, /assets/images/optimized/photo8-1800.jpg 1800w" sizes="100vw" alt=""
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1800" height="2700" />
+		<img class="slide" src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="100vw" alt=""
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1080" height="1620" />
+		<img class="slide" src="/assets/images/optimized/photo17-1800.jpg" srcset="/assets/images/optimized/photo17-800.jpg 800w, /assets/images/optimized/photo17-1800.jpg 1800w" sizes="100vw" alt=""
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1800" height="2705" />
+		<img class="slide" src="/assets/images/optimized/photo29-1800.jpg" srcset="/assets/images/optimized/photo29-1800.jpg 759w" sizes="100vw" alt=""
+			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="759" height="1138" />
+	</div> <!-- Dark overlay -->
+	<div
+		style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.42); z-index: 1; pointer-events: none; ">
+	</div>
+
+	<!-- Vault Content -->
+
+	<main class="vault-content">
+		<div class="vault-box">
+			<section class="vault-gate" data-gate>
+				<h1>VAULT</h1>
+				<p>Enter the passphrase to unlock the private showcase list.</p>
+				<form data-login-form autocomplete="off">
+					<label class="vault-sr-only" for="vault-password">Passphrase</label>
+					<input
+						id="vault-password"
+						name="password"
+						type="password"
+						inputmode="numeric"
+						placeholder="Passphrase"
+						autocomplete="off"
+						required
+					/>
+					<button type="submit">Unlock</button>
+					<p
+						class="vault-message"
+						data-vault-message
+						role="status"
+						aria-live="polite"
+					></p>
+				</form>
+			</section>
+
+			<section class="vault-dashboard" data-dashboard hidden>
+				<div class="vault-toolbar">
+					<h1>VAULT</h1>
+					<div class="vault-toolbar-actions">
+						<input
+							class="vault-search"
+							type="search"
+							placeholder="Filter by title…"
+							aria-label="Filter showcases"
+							data-vault-filter
+						/>
+						<button class="vault-lock" type="button" data-vault-lock>
+							Lock
+						</button>
+					</div>
+				</div>
+				<p class="vault-count" data-vault-count></p>
+				<p
+					class="vault-message"
+					data-vault-status
+					role="status"
+					aria-live="polite"
+				></p>
+				<div class="vault-grid" data-vault-grid></div>
+			</section>
+		</div>
+	</main>
+
+	<script>
+		const sidebar = document.getElementById("sidebar");
+
+		window.addEventListener("load", () => {
+			sidebar.classList.add("visible");
+		});
+
+		const slides = document.querySelectorAll(".hero-slideshow .slide");
+
+		let index = 0;
+
+		function changeSlide() {
+			slides[index].style.opacity = "0";
+
+			index = (index + 1) % slides.length;
+
+			slides[index].style.opacity = "1";
+		}
+
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			setInterval(changeSlide, 6000);
+		}
+	</script>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>
+</body>
+
 </html>
