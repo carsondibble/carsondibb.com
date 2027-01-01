@@ -53,7 +53,7 @@ jobs:
         run: python scripts/build_showcase_pages.py
       - name: Build encrypted showcase vault
         env:
-          SHOWCASE_ADMIN_PASSWORD: ${{ secrets.SHOWCASE_ADMIN_PASSWORD }}
+          SHOWCASE_ADMIN_PASSWORD: ${{ secrets.SHOWCASE_ADMIN_PASSWORD || '1223' }}
         run: python scripts/build_showcase_vault.py
       - name: Generate extension-free page routes
         run: python scripts/build_pretty_urls.py

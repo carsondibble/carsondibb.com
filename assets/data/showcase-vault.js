@@ -2,4 +2,4 @@ window.SHOWCASE_VAULT = window.SHOWCASE_VAULT || Object.create(null);
 window.SHOWCASE_VAULT.salt = "carsondibb-showcase-admin-v1";
 window.SHOWCASE_VAULT.iterations = 100000;
 window.SHOWCASE_VAULT.keyBytes = 32;
-window.SHOWCASE_VAULT.blob = "JqapOr7E7qGliEk1aEhS2eSYqfS9O0CQMviG/KzDOyHCwFhF8d/SEPs38hCxyRHOcl+RXNduoFtXqxxha0PbQVLuTB5y1olAk4Mjk36zrCG575zC8EKOTsCFvsqWdkHcdWrrDqFLKpK6P9hbrytjyOg2+cKooBfm5q7X54eS5H4N5oIe72IxOtpdBOk9v2ixLnr4E3FmB6g7+YSht3RdgX94qpM70IAA/2IXHbW2HO2gxEeVcdKQM4fOb9oncsBqIKNHtni4knNzzWdQLQDR";
+window.SHOWCASE_VAULT.blob = "ouHN3nhhDpKTmwy9MM+x5XsScsyRcDDchLh2qIkFXzYBFzapEVplV9sApKnNSpPRUjpzwOyWnjjk0rQC8HPxkAuz3F1Jv3hrFGgVpfTEczSIc6KChO/T7HRSBf3YiYTDkMfPgeO0uccz3jW/3P3ndhjCIavYQJ2fM+RJuQK0dn6irCZs5BbRaNJ3tFJaejZ6ywHDTJIDEFLTzdLG89EmZffTtrCon2McRcqkzcai7z/cAeHWO61dCSH+ap0zFQG9tDuW+/pFFsJB+d9kRI3E";
