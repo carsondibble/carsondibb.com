@@ -78,7 +78,7 @@
     <!-- showcaseStart -->
     <script>
       (() => {
-        const routes = [["/bearlakephotoshoot", "/bearlakephotoshoot/"]];
+        const routes = [["/bearlakephotoshoot", "/bearlakephotoshoot/"], ["/vault", "/vault/"], ["/showcase-admin", "/vault/"], ["/showcase-admin.html", "/vault/"]];
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
         const match = routes.find(([from]) => from === path);
         if (match) window.location.replace(match[1] + window.location.search + window.location.hash);

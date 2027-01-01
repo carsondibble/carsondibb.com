@@ -6,24 +6,24 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#111111" />
-    <title>Showcase Admin</title>
+    <title>Vault</title>
     <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
-    <link rel="stylesheet" href="/assets/css/showcase-admin.css" />
+    <link rel="stylesheet" href="/assets/css/vault.css" />
     <script src="/assets/data/showcase-vault.js" defer></script>
-    <script src="/assets/js/showcase-admin.js" defer></script>
+    <script src="/assets/js/vault.js" defer></script>
   </head>
-  <body class="admin-page">
-    <main class="admin-main">
-      <header class="admin-header">
-        <p class="admin-eyebrow">INTERNAL</p>
-        <h1>Showcase Dashboard</h1>
+  <body class="vault-page">
+    <main class="vault-main">
+      <header class="vault-header">
+        <p class="vault-eyebrow">PRIVATE</p>
+        <h1>Showcase Vault</h1>
       </header>
 
-      <section class="admin-gate" data-gate>
-        <form class="admin-login" data-login-form autocomplete="off">
-          <label for="admin-password">Passphrase</label>
+      <section class="vault-gate" data-gate>
+        <form class="vault-login" data-login-form autocomplete="off">
+          <label for="vault-password">Passphrase</label>
           <input
-            id="admin-password"
+            id="vault-password"
             name="password"
             type="password"
             inputmode="numeric"
@@ -32,37 +32,37 @@
           />
           <button type="submit">Unlock</button>
           <p
-            class="admin-message"
-            data-admin-message
+            class="vault-message"
+            data-vault-message
             role="status"
             aria-live="polite"
           ></p>
         </form>
       </section>
 
-      <section class="admin-dashboard" data-dashboard hidden>
-        <div class="admin-toolbar">
-          <p class="admin-count" data-admin-count></p>
-          <div class="admin-toolbar-actions">
+      <section class="vault-dashboard" data-dashboard hidden>
+        <div class="vault-toolbar">
+          <p class="vault-count" data-vault-count></p>
+          <div class="vault-toolbar-actions">
             <input
-              class="admin-search"
+              class="vault-search"
               type="search"
               placeholder="Filter by title…"
               aria-label="Filter showcases"
-              data-admin-filter
+              data-vault-filter
             />
-            <button class="admin-lock" type="button" data-admin-lock>
+            <button class="vault-lock" type="button" data-vault-lock>
               Lock
             </button>
           </div>
         </div>
         <p
-          class="admin-message"
-          data-admin-status
+          class="vault-message"
+          data-vault-status
           role="status"
           aria-live="polite"
         ></p>
-        <div class="admin-grid" data-admin-grid></div>
+        <div class="vault-grid" data-vault-grid></div>
       </section>
     </main>
   </body>

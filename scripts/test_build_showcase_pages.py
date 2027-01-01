@@ -127,6 +127,31 @@ class BuildShowcasePagesTests(unittest.TestCase):
                 (root / "showcase.html").read_text(encoding="utf-8"),
             )
 
+    def test_vault_page_gets_a_clean_route(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_site(root)
+            (root / "vault.html").write_text(
+                '<html><head><title>Vault</title></head><body><a href="gallery.html">Gallery</a><main data-gate></main></body></html>',
+                encoding="utf-8",
+            )
+            build_showcase_pages(root)
+
+            build_pretty_urls(root)
+
+            vault = (root / "vault" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<base href="/" />', vault)
+            self.assertIn('href="/gallery/"', vault)
+            self.assertIn("data-gate", vault)
+            self.assertIn(
+                'content="0;url=/vault/"',
+                (root / "vault.html").read_text(encoding="utf-8"),
+            )
+
+            not_found = (root / "404.html").read_text(encoding="utf-8")
+            self.assertIn('["/vault", "/vault/"]', not_found)
+            self.assertIn('["/showcase-admin", "/vault/"]', not_found)
+
 
 if __name__ == "__main__":
     unittest.main()

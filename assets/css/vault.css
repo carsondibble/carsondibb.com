@@ -19,7 +19,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.admin-main {
+.vault-main {
   width: min(1180px, 100%);
   margin: 0 auto;
   padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px) 64px;
@@ -29,11 +29,11 @@ body {
    HEADER
 ======================================== */
 
-.admin-header {
+.vault-header {
   margin-bottom: 32px;
 }
 
-.admin-eyebrow {
+.vault-eyebrow {
   margin-bottom: 8px;
   color: #c49a45;
   font-size: 11px;
@@ -41,7 +41,7 @@ body {
   letter-spacing: 0.24em;
 }
 
-.admin-header h1 {
+.vault-header h1 {
   font-size: clamp(26px, 4vw, 44px);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -51,17 +51,17 @@ body {
    GATE
 ======================================== */
 
-.admin-gate[hidden],
-.admin-dashboard[hidden] {
+.vault-gate[hidden],
+.vault-dashboard[hidden] {
   display: none;
 }
 
-.admin-gate {
+.vault-gate {
   display: flex;
   justify-content: flex-start;
 }
 
-.admin-login {
+.vault-login {
   display: flex;
   width: min(420px, 100%);
   flex-direction: column;
@@ -71,7 +71,7 @@ body {
   border: 1px solid #333;
 }
 
-.admin-login label {
+.vault-login label {
   color: #bbb;
   font-size: 12px;
   font-weight: 600;
@@ -79,8 +79,8 @@ body {
   text-transform: uppercase;
 }
 
-.admin-login input,
-.admin-search {
+.vault-login input,
+.vault-search {
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
@@ -91,13 +91,13 @@ body {
   font-size: 16px;
 }
 
-.admin-login input:focus,
-.admin-search:focus {
+.vault-login input:focus,
+.vault-search:focus {
   border-color: #c49a45;
   outline: none;
 }
 
-.admin-login button {
+.vault-login button {
   min-height: 46px;
   padding: 10px 18px;
   background: #fff;
@@ -111,20 +111,20 @@ body {
   cursor: pointer;
 }
 
-.admin-login button:hover,
-.admin-login button:focus-visible {
+.vault-login button:hover,
+.vault-login button:focus-visible {
   background: #c49a45;
   border-color: #c49a45;
 }
 
-.admin-message {
+.vault-message {
   min-height: 1.4em;
   color: #bbb;
   font-size: 13px;
   line-height: 1.5;
 }
 
-.admin-message:empty {
+.vault-message:empty {
   display: none;
 }
 
@@ -132,7 +132,7 @@ body {
    DASHBOARD
 ======================================== */
 
-.admin-toolbar {
+.vault-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -141,13 +141,13 @@ body {
   margin-bottom: 16px;
 }
 
-.admin-count {
+.vault-count {
   color: #aaa;
   font-size: 13px;
   letter-spacing: 0.08em;
 }
 
-.admin-toolbar-actions {
+.vault-toolbar-actions {
   display: flex;
   flex: 1 1 260px;
   align-items: center;
@@ -155,13 +155,13 @@ body {
   gap: 10px;
 }
 
-.admin-search {
+.vault-search {
   max-width: 280px;
   min-height: 44px;
   font-size: 14px;
 }
 
-.admin-lock {
+.vault-lock {
   min-height: 44px;
   padding: 8px 16px;
   background: transparent;
@@ -175,20 +175,20 @@ body {
   cursor: pointer;
 }
 
-.admin-lock:hover,
-.admin-lock:focus-visible {
+.vault-lock:hover,
+.vault-lock:focus-visible {
   border-color: #fff;
   color: #fff;
 }
 
-.admin-grid {
+.vault-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 18px;
   margin-top: 8px;
 }
 
-.admin-card {
+.vault-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -196,32 +196,32 @@ body {
   border: 1px solid #333;
 }
 
-.admin-card-cover {
+.vault-card-cover {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #202020;
 }
 
-.admin-card-cover.is-empty {
+.vault-card-cover.is-empty {
   background: linear-gradient(135deg, #2a2a2a, #151515 60%, #242424);
 }
 
-.admin-card-cover.is-empty::before {
+.vault-card-cover.is-empty::before {
   content: "";
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(255, 255, 255, 0.03) 12px 24px);
 }
 
-.admin-card-cover img {
+.vault-card-cover img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.admin-badge {
+.vault-badge {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -234,12 +234,12 @@ body {
   letter-spacing: 0.12em;
 }
 
-.admin-card[data-access="private"] .admin-badge {
+.vault-card[data-access="private"] .vault-badge {
   border-color: #c49a45;
   color: #e6c37a;
 }
 
-.admin-card-body {
+.vault-card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -247,20 +247,20 @@ body {
   padding: 14px;
 }
 
-.admin-card h2 {
+.vault-card h2 {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-.admin-meta {
+.vault-meta {
   color: #888;
   font-size: 12px;
   overflow-wrap: anywhere;
 }
 
-.admin-card-actions {
+.vault-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
@@ -268,7 +268,7 @@ body {
   padding-top: 10px;
 }
 
-.admin-link {
+.vault-link {
   color: #ddd;
   font-size: 12px;
   font-weight: 600;
@@ -277,8 +277,8 @@ body {
   text-underline-offset: 3px;
 }
 
-.admin-link:hover,
-.admin-link:focus-visible {
+.vault-link:hover,
+.vault-link:focus-visible {
   color: #fff;
   text-decoration: underline;
 }
@@ -291,17 +291,17 @@ input:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .admin-toolbar-actions {
+  .vault-toolbar-actions {
     flex-wrap: wrap;
     justify-content: flex-start;
   }
 
-  .admin-search {
+  .vault-search {
     max-width: none;
     flex: 1 1 160px;
   }
 
-  .admin-grid {
+  .vault-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -88,8 +88,13 @@ def render_404_redirect(showcases):
         for showcase in showcases
         if showcase.get("slug") and showcase.get("title") and is_public(showcase)
     ]
-    if not routes:
-        return ""
+    routes.extend(
+        [
+            ["/vault", "/vault/"],
+            ["/showcase-admin", "/vault/"],
+            ["/showcase-admin.html", "/vault/"],
+        ]
+    )
     payload = json.dumps(routes).replace("</", "<\\/")
     return (
         "    <!-- showcaseStart -->\n"

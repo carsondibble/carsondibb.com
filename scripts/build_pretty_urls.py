@@ -142,7 +142,7 @@ def build_pretty_urls(root=ROOT):
     root = Path(root)
     source_pages = {}
     for path in root.glob("*.html"):
-        if path.name.casefold() in {"index.html", "404.html", "showcase.html", "showcase-admin.html"}:
+        if path.name.casefold() in {"index.html", "404.html", "showcase.html"}:
             continue
         document = path.read_text(encoding="utf-8")
         if re.search(r'<meta\s+http-equiv=["\']refresh["\']', document, flags=re.IGNORECASE):
@@ -165,6 +165,9 @@ def build_pretty_urls(root=ROOT):
     documents = [root / "index.html", root / "404.html"]
     documents.extend((root / "archive").rglob("*.html") if (root / "archive").exists() else [])
     documents.extend(_showcase_pages(root))
+    vault_page = root / Path("vault.html").stem / "index.html"
+    if vault_page.is_file():
+        documents.append(vault_page)
     for path in documents:
         if not path.is_file():
             continue

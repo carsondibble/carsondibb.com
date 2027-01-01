@@ -3,14 +3,14 @@
   const gate = document.querySelector("[data-gate]");
   const dashboard = document.querySelector("[data-dashboard]");
   const form = document.querySelector("[data-login-form]");
-  const passwordInput = document.querySelector("#admin-password");
-  const message = document.querySelector("[data-admin-message]");
-  const status = document.querySelector("[data-admin-status]");
-  const grid = document.querySelector("[data-admin-grid]");
-  const count = document.querySelector("[data-admin-count]");
-  const filter = document.querySelector("[data-admin-filter]");
-  const lockButton = document.querySelector("[data-admin-lock]");
-  const SESSION_KEY = "showcase-admin-session";
+  const passwordInput = document.querySelector("#vault-password");
+  const message = document.querySelector("[data-vault-message]");
+  const status = document.querySelector("[data-vault-status]");
+  const grid = document.querySelector("[data-vault-grid]");
+  const count = document.querySelector("[data-vault-count]");
+  const filter = document.querySelector("[data-vault-filter]");
+  const lockButton = document.querySelector("[data-vault-lock]");
+  const SESSION_KEY = "showcase-vault-session";
 
   let showcases = [];
   let activeFilter = "";
@@ -116,11 +116,11 @@
 
   function makeCard(showcase) {
     const card = document.createElement("article");
-    card.className = "admin-card";
+    card.className = "vault-card";
     card.dataset.access = isPrivate(showcase) ? "private" : "public";
 
     const cover = document.createElement("div");
-    cover.className = "admin-card-cover";
+    cover.className = "vault-card-cover";
     const photo = coverIdOf(showcase);
     if (photo) {
       const image = document.createElement("img");
@@ -134,28 +134,28 @@
     }
 
     const badge = document.createElement("span");
-    badge.className = "admin-badge";
+    badge.className = "vault-badge";
     badge.textContent = isPrivate(showcase) ? "[PRIVATED]" : "PUBLIC";
     cover.append(badge);
 
     const body = document.createElement("div");
-    body.className = "admin-card-body";
+    body.className = "vault-card-body";
 
     const title = document.createElement("h2");
     title.textContent = showcase.title || slugOf(showcase);
     body.append(title);
 
     const meta = document.createElement("p");
-    meta.className = "admin-meta";
+    meta.className = "vault-meta";
     meta.textContent = slugOf(showcase);
     body.append(meta);
 
     const actions = document.createElement("div");
-    actions.className = "admin-card-actions";
+    actions.className = "vault-card-actions";
 
     if (!isPrivate(showcase)) {
       const pageLink = document.createElement("a");
-      pageLink.className = "admin-link";
+      pageLink.className = "vault-link";
       pageLink.href = `/${encodeURIComponent(slugOf(showcase))}/`;
       pageLink.textContent = "View page";
       pageLink.target = "_blank";
@@ -165,11 +165,13 @@
 
     if (showcase.folderUrl) {
       const driveLink = document.createElement("a");
-      driveLink.className = "admin-link";
+      driveLink.className = "vault-link";
       driveLink.href = showcase.folderUrl;
       driveLink.target = "_blank";
       driveLink.rel = "noopener";
-      driveLink.textContent = isPrivate(showcase) ? "Open in Google Drive" : "Google Drive";
+      driveLink.textContent = isPrivate(showcase)
+        ? "Open in Google Drive"
+        : "Google Drive";
       actions.append(driveLink);
     }
 
@@ -231,7 +233,7 @@
         message,
         error instanceof Error && error.message === "Wrong passphrase"
           ? "Wrong passphrase."
-          : "Could not unlock the dashboard.",
+          : "Could not unlock the vault.",
       );
     }
   });

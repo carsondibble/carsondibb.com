@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /vault
+Disallow: /vault.html
 Disallow: /showcase-admin
-Disallow: /showcase-admin.html
 
 Sitemap: https://www.carsondibb.com/sitemap.xml
