@@ -367,5 +367,14 @@
         "folderUrl":  "https://drive.google.com/drive/folders/1S14fx8Mj-eOuTihlsD-VbiFGEtcl-N-c?usp=sharing",
         "coverFileId":  "1J6qmgpggziTc0Sf7f5uZGh3rEZwNJOx8",
         "access":  "public"
+    },
+    {
+        "slug":  "vcd-ball-drop-salt-lake",
+        "category":  "Event",
+        "title":  "VCD Ball Drop Salt Lake",
+        "description":  "Photos from the VCD Ball Drop Salt Lake event, photographed by Carson Dibb.",
+        "folderUrl":  "https://drive.google.com/drive/folders/1GG3LRKySip5F5g6JzfgIXuUGO2rANrA4?usp=sharing",
+        "coverFileId":  "1EvOTta8fuQ1JWcledVcWm7vJOGy0ZiR1",
+        "access":  "public"
     }
 ]
