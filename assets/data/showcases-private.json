@@ -4,5 +4,35 @@
     "title": "Bear Lake Photoshoot",
     "folderUrl": "https://drive.google.com/drive/folders/1Tfum6LN8VjOXXKkahyDECy7cuBYqu6r7?usp=sharing",
     "access": "public"
+  },
+  {
+    "slug": "Halloween-House-Party",
+    "title": "Halloween House Party",
+    "folderUrl": "https://drive.google.com/drive/folders/1Q6udpHNws2q4NyvPQVZ9H2h5UafIs9lT?usp=sharing",
+    "access": "private"
+  },
+  {
+    "slug": "Tooele-Exploring",
+    "title": "Tooele Exploring",
+    "folderUrl": "https://drive.google.com/drive/folders/1bVKE6c70YmqdCU3yvgGaP9QTJ6R4pBmv?usp=sharing",
+    "access": "private"
+  },
+  {
+    "slug": "Layton-Homecoming",
+    "title": "Layton Homecoming",
+    "folderUrl": "https://drive.google.com/drive/folders/1fNo2lMeDkcBSVeK_VqSVa-al4j5QphXz?usp=sharing",
+    "access": "private"
+  },
+  {
+    "slug": "Senior-Homecoming",
+    "title": "Senior Homecoming",
+    "folderUrl": "https://drive.google.com/drive/folders/1P5Km19t8DK3H4mKXeT642jJlvK1J8Thh?usp=sharing",
+    "access": "private"
+  },
+  {
+    "slug": "House-Party",
+    "title": "House Party",
+    "folderUrl": "https://drive.google.com/drive/folders/1crnlx7L8bTfEXx-_tk0Am69HefQ2sfr_?usp=sharing",
+    "access": "private"
   }
 ]
