@@ -78,6 +78,38 @@ class BuildShowcasePagesTests(unittest.TestCase):
             self.assertFalse(stale.exists())
             self.assertTrue((root / "BearLakePhotoshoot" / "index.html").is_file())
 
+    def test_private_showcases_are_not_published(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_site(root)
+            (root / "assets" / "data" / "showcases.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "slug": "BearLakePhotoshoot",
+                            "title": "Bear Lake Photoshoot",
+                            "folderUrl": "https://drive.google.com/drive/folders/1Tfum6LN8VjOXXKkahyDECy7cuBYqu6r7?usp=sharing",
+                            "access": "public",
+                        },
+                        {
+                            "slug": "SecretShoot",
+                            "title": "Secret Shoot",
+                            "folderUrl": "https://drive.google.com/drive/folders/1Tfum6LN8VjOXXKkahyDECy7cuBYqu6r7?usp=sharing",
+                            "access": "private",
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            build_showcase_pages(root)
+
+            self.assertTrue((root / "BearLakePhotoshoot" / "index.html").is_file())
+            self.assertFalse((root / "SecretShoot" / "index.html").is_file())
+            not_found = (root / "404.html").read_text(encoding="utf-8")
+            self.assertIn("bearlakephotoshoot", not_found)
+            self.assertNotIn("secretshoot", not_found.lower())
+
     def test_pretty_urls_rewrites_showcase_navigation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -48,8 +48,13 @@ jobs:
           python scripts/test_build_pretty_urls.py
           python scripts/test_build_seo_pages.py
           python scripts/test_build_showcase_pages.py
+          python scripts/test_build_showcase_vault.py
       - name: Generate showcase pages
         run: python scripts/build_showcase_pages.py
+      - name: Build encrypted showcase vault
+        env:
+          SHOWCASE_ADMIN_PASSWORD: ${{ secrets.SHOWCASE_ADMIN_PASSWORD }}
+        run: python scripts/build_showcase_vault.py
       - name: Generate extension-free page routes
         run: python scripts/build_pretty_urls.py
       - name: Stage deployable site files
@@ -74,6 +79,10 @@ jobs:
               src = root / "assets" / sub
               if src.exists():
                   shutil.copytree(src, out / "assets" / sub)
+          # Private showcase source data must never be deployed; only the encrypted vault goes out.
+          for private_file in (out / "assets" / "data" / "showcases-private.json",):
+              if private_file.exists():
+                  private_file.unlink()
 
           images_out = out / "assets" / "images"
           images_out.mkdir(parents=True, exist_ok=True)

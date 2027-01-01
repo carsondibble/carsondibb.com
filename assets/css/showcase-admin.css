@@ -1,0 +1,313 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #0c0c0c;
+}
+
+body {
+  min-height: 100vh;
+  background: #111;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-main {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px) 64px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.admin-header {
+  margin-bottom: 32px;
+}
+
+.admin-eyebrow {
+  margin-bottom: 8px;
+  color: #c49a45;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.admin-header h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* ========================================
+   GATE
+======================================== */
+
+.admin-gate[hidden],
+.admin-dashboard[hidden] {
+  display: none;
+}
+
+.admin-gate {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.admin-login {
+  display: flex;
+  width: min(420px, 100%);
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background: #181818;
+  border: 1px solid #333;
+}
+
+.admin-login label {
+  color: #bbb;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admin-login input,
+.admin-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: #0d0d0d;
+  border: 1px solid #444;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.admin-login input:focus,
+.admin-search:focus {
+  border-color: #c49a45;
+  outline: none;
+}
+
+.admin-login button {
+  min-height: 46px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1px solid #fff;
+  color: #111;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.admin-login button:hover,
+.admin-login button:focus-visible {
+  background: #c49a45;
+  border-color: #c49a45;
+}
+
+.admin-message {
+  min-height: 1.4em;
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-message:empty {
+  display: none;
+}
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-count {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.admin-toolbar-actions {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.admin-search {
+  max-width: 280px;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.admin-lock {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #ddd;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.admin-lock:hover,
+.admin-lock:focus-visible {
+  border-color: #fff;
+  color: #fff;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #181818;
+  border: 1px solid #333;
+}
+
+.admin-card-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #202020;
+}
+
+.admin-card-cover.is-empty {
+  background: linear-gradient(135deg, #2a2a2a, #151515 60%, #242424);
+}
+
+.admin-card-cover.is-empty::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(255, 255, 255, 0.03) 12px 24px);
+}
+
+.admin-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.admin-card[data-access="private"] .admin-badge {
+  border-color: #c49a45;
+  color: #e6c37a;
+}
+
+.admin-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.admin-card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.admin-meta {
+  color: #888;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.admin-link {
+  color: #ddd;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.admin-link:hover,
+.admin-link:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #c49a45;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .admin-toolbar-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .admin-search {
+    max-width: none;
+    flex: 1 1 160px;
+  }
+
+  .admin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

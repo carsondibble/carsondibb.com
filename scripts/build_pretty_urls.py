@@ -142,7 +142,7 @@ def build_pretty_urls(root=ROOT):
     root = Path(root)
     source_pages = {}
     for path in root.glob("*.html"):
-        if path.name.casefold() in {"index.html", "404.html", "showcase.html"}:
+        if path.name.casefold() in {"index.html", "404.html", "showcase.html", "showcase-admin.html"}:
             continue
         document = path.read_text(encoding="utf-8")
         if re.search(r'<meta\s+http-equiv=["\']refresh["\']', document, flags=re.IGNORECASE):

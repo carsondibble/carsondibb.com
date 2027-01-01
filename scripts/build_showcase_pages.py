@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.carsondibb.com"
 SHOWCASES_FILE = ROOT / "assets" / "data" / "showcases.json"
+PRIVATE_SHOWCASES_FILE = ROOT / "assets" / "data" / "showcases-private.json"
 TEMPLATE_FILE = ROOT / "showcase.html"
 
 
@@ -42,11 +43,18 @@ def validate_showcases(showcases):
         slug = showcase.get("slug", "")
         title = str(showcase.get("title", "")).strip()
         url = str(showcase.get("folderUrl", "")).strip()
+        access = str(showcase.get("access", "public")).strip().lower() or "public"
         if not re.fullmatch(r"[A-Za-z0-9-]+", slug) or not title or not folder_id(url):
             raise ValueError(f"Invalid showcase entry: {showcase!r}")
+        if access not in {"public", "private"}:
+            raise ValueError(f"Showcase {slug!r} has an invalid access value: {access!r}")
         if slug.lower() in seen:
             raise ValueError(f"Duplicate showcase slug: {slug!r}")
         seen.add(slug.lower())
+
+
+def is_public(showcase):
+    return str(showcase.get("access", "public")).strip().lower() != "private"
 
 
 def render_showcase(template, showcase):
@@ -78,7 +86,7 @@ def render_404_redirect(showcases):
     routes = [
         ["/" + showcase["slug"].lower(), "/" + showcase["slug"].lower() + "/"]
         for showcase in showcases
-        if showcase.get("slug") and showcase.get("title")
+        if showcase.get("slug") and showcase.get("title") and is_public(showcase)
     ]
     if not routes:
         return ""
@@ -122,13 +130,30 @@ def update_404(root, showcases):
 
 def build_showcase_pages(root=ROOT, showcases_file=None):
     root = Path(root)
-    showcases_file = Path(showcases_file) if showcases_file else root / "assets" / "data" / "showcases.json"
+    data_dir = root / "assets" / "data"
+    if showcases_file:
+        showcases_file = Path(showcases_file)
+    else:
+        # The full list (public + private) lives in showcases-private.json when present;
+        # only the public subset is written to the deployed showcases.json.
+        private_source = data_dir / "showcases-private.json"
+        showcases_file = private_source if private_source.is_file() else data_dir / "showcases.json"
     showcases = load_showcases(showcases_file)
     validate_showcases(showcases)
+    public_showcases = [showcase for showcase in showcases if is_public(showcase)]
+    public_data = [
+        {key: value for key, value in showcase.items() if key not in {"access"}}
+        for showcase in public_showcases
+    ]
+    (data_dir / "showcases.json").write_text(
+        json.dumps(public_data, indent=4, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     template = (root / "showcase.html").read_text(encoding="utf-8")
 
     wanted = set()
-    for showcase in showcases:
+    for showcase in public_showcases:
         output = root / showcase["slug"] / "index.html"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(
@@ -145,8 +170,10 @@ def build_showcase_pages(root=ROOT, showcases_file=None):
         if "data-showcase=" in document and entry.name.lower() not in wanted:
             shutil.rmtree(entry)
 
-    update_404(root, showcases)
-    print(f"Generated {len(wanted)} showcase pages.")
+    update_404(root, public_showcases)
+    public_count = len(wanted)
+    private_count = len(showcases) - public_count
+    print(f"Generated {public_count} public showcase pages ({private_count} private not published).")
 
 
 if __name__ == "__main__":

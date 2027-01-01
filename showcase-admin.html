@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#111111" />
+    <title>Showcase Admin</title>
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+    <link rel="stylesheet" href="/assets/css/showcase-admin.css" />
+    <script src="/assets/data/showcase-vault.js" defer></script>
+    <script src="/assets/js/showcase-admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <main class="admin-main">
+      <header class="admin-header">
+        <p class="admin-eyebrow">INTERNAL</p>
+        <h1>Showcase Dashboard</h1>
+      </header>
+
+      <section class="admin-gate" data-gate>
+        <form class="admin-login" data-login-form autocomplete="off">
+          <label for="admin-password">Passphrase</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Unlock</button>
+          <p
+            class="admin-message"
+            data-admin-message
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <section class="admin-dashboard" data-dashboard hidden>
+        <div class="admin-toolbar">
+          <p class="admin-count" data-admin-count></p>
+          <div class="admin-toolbar-actions">
+            <input
+              class="admin-search"
+              type="search"
+              placeholder="Filter by title…"
+              aria-label="Filter showcases"
+              data-admin-filter
+            />
+            <button class="admin-lock" type="button" data-admin-lock>
+              Lock
+            </button>
+          </div>
+        </div>
+        <p
+          class="admin-message"
+          data-admin-status
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="admin-grid" data-admin-grid></div>
+      </section>
+    </main>
+  </body>
+</html>
