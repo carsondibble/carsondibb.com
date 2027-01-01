@@ -158,6 +158,44 @@ body:has(.vault-content) .vault-content {
   color: #fff;
 }
 
+.vault-titlecard {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc(100% + 2 * clamp(22px, 4vw, 42px));
+  margin: calc(-1 * clamp(22px, 4vh, 42px)) calc(-1 * clamp(22px, 4vw, 42px)) 16px;
+  height: clamp(150px, 26vh, 220px);
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.vault-titlecard-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) brightness(0.62);
+}
+
+.vault-titlecard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 10 10 / 95%) 0%, rgb(10 10 10 / 35%) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.vault-titlecard h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  font-size: clamp(36px, 4.4vw, 56px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 90%), 0 6px 24px rgb(0 0 0 / 80%);
+}
+
 .vault-gate[hidden],
 .vault-dashboard[hidden] {
   display: none;
@@ -303,19 +341,36 @@ body:has(.vault-content) .vault-content {
 
 .vault-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
-  max-height: min(56vh, 520px);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+  max-height: min(60vh, 620px);
   overflow-y: auto;
   padding: 4px 2px;
 }
 
 .vault-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid #444;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vault-card:hover,
+.vault-card:focus-within {
+  border-color: #fff;
+  transform: translateY(-3px);
+}
+
+.vault-card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .vault-card-cover {
@@ -323,6 +378,10 @@ body:has(.vault-content) .vault-content {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #202020;
+}
+
+.vault-card:hover .vault-card-cover img {
+  transform: scale(1.04);
 }
 
 .vault-card-cover.is-empty {
@@ -334,6 +393,7 @@ body:has(.vault-content) .vault-content {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s ease;
 }
 
 .vault-badge {
@@ -359,11 +419,11 @@ body:has(.vault-content) .vault-content {
   flex: 1;
   flex-direction: column;
   gap: 6px;
-  padding: 14px;
+  padding: 16px 16px 10px;
 }
 
 .vault-card h2 {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -371,19 +431,13 @@ body:has(.vault-content) .vault-content {
 
 .vault-meta {
   color: #999;
-  font-size: 12px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
-.vault-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-.vault-link {
+.vault-drive-link {
+  display: block;
+  margin: 0 16px 12px;
   color: #ddd;
   font-size: 12px;
   font-weight: 600;
@@ -392,8 +446,8 @@ body:has(.vault-content) .vault-content {
   text-underline-offset: 3px;
 }
 
-.vault-link:hover,
-.vault-link:focus-visible {
+.vault-drive-link:hover,
+.vault-drive-link:focus-visible {
   color: #fff;
   text-decoration: underline;
 }
@@ -462,6 +516,17 @@ body:has(.vault-content) .vault-content {
     font-size: clamp(34px, 8vw, 46px);
   }
 
+  .vault-titlecard {
+    width: calc(100% + 2 * clamp(16px, 5vw, 28px));
+    margin: calc(-1 * clamp(14px, 3.5vh, 26px)) calc(-1 * clamp(16px, 5vw, 28px)) 12px;
+    height: clamp(120px, 22vh, 180px);
+  }
+
+  .vault-titlecard h1 {
+    margin-bottom: 10px;
+    font-size: clamp(30px, 8vw, 42px);
+  }
+
   .vault-gate p {
     margin-bottom: 12px;
     font-size: 14px;
@@ -516,6 +581,10 @@ body:has(.vault-content) .vault-content {
 @media (max-height: 620px) {
   .vault-box h1 {
     margin-bottom: 8px;
+  }
+
+  .vault-titlecard {
+    height: 110px;
   }
 }
 

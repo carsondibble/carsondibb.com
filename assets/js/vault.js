@@ -10,11 +10,68 @@
   const count = document.querySelector("[data-vault-count]");
   const filter = document.querySelector("[data-vault-filter]");
   const lockButton = document.querySelector("[data-vault-lock]");
+  const titlecardImage = document.querySelector("[data-vault-titlecard-image]");
   const SESSION_KEY = "showcase-vault-session";
 
   let showcases = [];
   let activeFilter = "";
   let lockTimer = 0;
+  const coverCache = new Map();
+  let driveApiKeyPromise = null;
+
+  function loadDriveApiKey() {
+    if (window.ARCHIVE_CONFIG) {
+      return Promise.resolve(window.ARCHIVE_CONFIG.apiKey || "");
+    }
+    if (!driveApiKeyPromise) {
+      driveApiKeyPromise = new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = "/assets/js/archive-api-key.js";
+        script.onload = () => resolve(window.ARCHIVE_CONFIG?.apiKey || "");
+        script.onerror = () => resolve("");
+        document.head.append(script);
+      });
+    }
+    return driveApiKeyPromise;
+  }
+
+  async function firstFolderImageId(folderId) {
+    const apiKey = await loadDriveApiKey();
+    if (!apiKey) return "";
+    const url = new URL("https://www.googleapis.com/drive/v3/files");
+    url.searchParams.set("key", apiKey);
+    url.searchParams.set("q", `'${folderId}' in parents and trashed = false and mimeType contains 'image/'`);
+    url.searchParams.set("pageSize", "1");
+    url.searchParams.set("orderBy", "name");
+    url.searchParams.set("fields", "files(id)");
+    url.searchParams.set("supportsAllDrives", "true");
+    url.searchParams.set("includeItemsFromAllDrives", "true");
+    try {
+      const response = await fetch(url);
+      if (!response.ok) return "";
+      const result = await response.json();
+      return result.files?.[0]?.id || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function resolveCoverId(showcase) {
+    const key = slugOf(showcase) || showcase.folderUrl || "";
+    if (coverCache.has(key)) return coverCache.get(key);
+    const explicit = showcase.coverFileId;
+    if (explicit && /^[A-Za-z0-9_-]+$/.test(explicit)) {
+      coverCache.set(key, Promise.resolve(explicit));
+      return coverCache.get(key);
+    }
+    const folder = folderId(showcase);
+    if (!folder) {
+      coverCache.set(key, Promise.resolve(""));
+      return coverCache.get(key);
+    }
+    coverCache.set(key, firstFolderImageId(folder));
+    return coverCache.get(key);
+  }
 
   function setMessage(el, text) {
     if (el) el.textContent = text || "";
@@ -85,13 +142,6 @@
     }
   }
 
-  function coverIdOf(showcase) {
-    if (showcase.coverFileId && /^[A-Za-z0-9_-]+$/.test(showcase.coverFileId)) {
-      return showcase.coverFileId;
-    }
-    return folderId(showcase);
-  }
-
   function setCoverImage(cover, image) {
     image.addEventListener("error", () => {
       image.remove();
@@ -100,9 +150,24 @@
     cover.append(image);
   }
 
-  function thumbnailUrl(folder) {
-    return folder
-      ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(folder)}&sz=w900`
+  function fillCover(cover, showcase) {
+    resolveCoverId(showcase).then((fileId) => {
+      if (!fileId) {
+        cover.classList.add("is-empty");
+        return;
+      }
+      const image = document.createElement("img");
+      image.src = thumbnailUrl(fileId);
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      setCoverImage(cover, image);
+    });
+  }
+
+  function thumbnailUrl(fileId) {
+    return fileId
+      ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w1200`
       : "";
   }
 
@@ -114,24 +179,33 @@
     return String(showcase.access || "public").toLowerCase() === "private";
   }
 
+  function pageHrefOf(showcase) {
+    const slug = slugOf(showcase);
+    if (!slug) return showcase.folderUrl || "#";
+    return isPrivate(showcase)
+      ? `/vault/?showcase=${encodeURIComponent(slug)}`
+      : `/${encodeURIComponent(slug)}/`;
+  }
+
   function makeCard(showcase) {
     const card = document.createElement("article");
     card.className = "vault-card";
     card.dataset.access = isPrivate(showcase) ? "private" : "public";
 
+    // The whole tile is the click target that opens the showcase page.
+    const link = document.createElement("a");
+    link.className = "vault-card-link";
+    link.href = pageHrefOf(showcase);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute(
+      "aria-label",
+      `Open ${showcase.title || slugOf(showcase)} showcase page`,
+    );
+
     const cover = document.createElement("div");
     cover.className = "vault-card-cover";
-    const photo = coverIdOf(showcase);
-    if (photo) {
-      const image = document.createElement("img");
-      image.src = thumbnailUrl(photo);
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      setCoverImage(cover, image);
-    } else {
-      cover.classList.add("is-empty");
-    }
+    fillCover(cover, showcase);
 
     const badge = document.createElement("span");
     badge.className = "vault-badge";
@@ -150,33 +224,20 @@
     meta.textContent = slugOf(showcase);
     body.append(meta);
 
-    const actions = document.createElement("div");
-    actions.className = "vault-card-actions";
-
-    if (!isPrivate(showcase)) {
-      const pageLink = document.createElement("a");
-      pageLink.className = "vault-link";
-      pageLink.href = `/${encodeURIComponent(slugOf(showcase))}/`;
-      pageLink.textContent = "View page";
-      pageLink.target = "_blank";
-      pageLink.rel = "noopener";
-      actions.append(pageLink);
-    }
+    link.append(cover, body);
+    card.append(link);
 
     if (showcase.folderUrl) {
       const driveLink = document.createElement("a");
-      driveLink.className = "vault-link";
+      driveLink.className = "vault-drive-link";
       driveLink.href = showcase.folderUrl;
       driveLink.target = "_blank";
       driveLink.rel = "noopener";
-      driveLink.textContent = isPrivate(showcase)
-        ? "Open in Google Drive"
-        : "Google Drive";
-      actions.append(driveLink);
+      driveLink.textContent = "Google Drive";
+      driveLink.setAttribute("aria-label", "Open in Google Drive");
+      card.append(driveLink);
     }
 
-    body.append(actions);
-    card.append(cover, body);
     return card;
   }
 
@@ -244,6 +305,29 @@
   });
 
   lockButton?.addEventListener("click", () => lock(""));
+
+  // Show a preview image on the Vault title card, taken from the first
+  // showcase in the public list (the encrypted vault cannot be read yet).
+  async function loadTitlecardPreview() {
+    if (!titlecardImage) return;
+    try {
+      const response = await fetch("/assets/data/showcases.json", {
+        cache: "no-store",
+      });
+      if (!response.ok) return;
+      const list = await response.json();
+      const first = Array.isArray(list) ? list[0] : null;
+      if (!first) return;
+      const fileId = await resolveCoverId(first);
+      if (!fileId) return;
+      titlecardImage.removeAttribute("srcset");
+      titlecardImage.src = thumbnailUrl(fileId);
+    } catch {
+      // Keep the default preview image.
+    }
+  }
+
+  loadTitlecardPreview();
 
   const stored = sessionStorage.getItem(SESSION_KEY);
   if (stored) {
