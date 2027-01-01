@@ -7,9 +7,7 @@
   const message = document.querySelector("[data-vault-message]");
   const status = document.querySelector("[data-vault-status]");
   const grid = document.querySelector("[data-vault-grid]");
-  const count = document.querySelector("[data-vault-count]");
   const filter = document.querySelector("[data-vault-filter]");
-  const lockButton = document.querySelector("[data-vault-lock]");
   const titlecardImage = document.querySelector("[data-vault-titlecard-image]");
   const SESSION_KEY = "showcase-vault-session";
 
@@ -219,11 +217,6 @@
     title.textContent = showcase.title || slugOf(showcase);
     body.append(title);
 
-    const meta = document.createElement("p");
-    meta.className = "vault-meta";
-    meta.textContent = slugOf(showcase);
-    body.append(meta);
-
     link.append(cover, body);
     card.append(link);
 
@@ -249,7 +242,6 @@
       return !query || haystack.includes(query);
     });
     grid.replaceChildren(...visible.map(makeCard));
-    count.textContent = `${visible.length} of ${showcases.length} showcase${showcases.length === 1 ? "" : "s"}`;
     setMessage(status, visible.length ? "" : "No showcases match that filter.");
   }
 
@@ -303,8 +295,6 @@
     activeFilter = filter.value;
     render();
   });
-
-  lockButton?.addEventListener("click", () => lock(""));
 
   // Show a preview image on the Vault title card, taken from the first
   // showcase in the public list (the encrypted vault cannot be read yet).

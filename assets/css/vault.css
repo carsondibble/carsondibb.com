@@ -192,7 +192,7 @@ body:has(.vault-content) .vault-content {
   z-index: 1;
   margin: 0 0 14px;
   font-size: clamp(36px, 4.4vw, 56px);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-shadow: 0 2px 8px rgb(0 0 0 / 90%), 0 6px 24px rgb(0 0 0 / 80%);
 }
 
@@ -303,7 +303,9 @@ body:has(.vault-content) .vault-content {
 
 .vault-toolbar h1 {
   margin: 0;
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(42px, 5vw, 60px);
+  line-height: 1;
+  letter-spacing: 0.12em;
 }
 
 .vault-toolbar-actions {
@@ -318,21 +320,6 @@ body:has(.vault-content) .vault-content {
   max-width: 280px;
   min-height: 44px;
   font-size: 14px;
-}
-
-.vault-box .vault-lock {
-  min-height: 44px;
-  padding: 8px 16px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.vault-count {
-  margin: 0 0 8px;
-  color: #aaa;
-  font-size: 13px;
-  letter-spacing: 0.08em;
 }
 
 .vault-dashboard .vault-message {
@@ -429,19 +416,12 @@ body:has(.vault-content) .vault-content {
   overflow-wrap: anywhere;
 }
 
-.vault-meta {
-  color: #999;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
 .vault-drive-link {
   display: block;
   margin: 0 16px 12px;
   color: #ddd;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  font-weight: 400;
   text-decoration: none;
   text-underline-offset: 3px;
 }
