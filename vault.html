@@ -51,25 +51,6 @@
 		</details>
 	</nav>
 
-	<!-- Background Photo Slideshow -->
-
-	<div class="hero-slideshow"
-		style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; background: #111; ">
-		<img class="slide active" src="/assets/images/optimized/photo23-1800.jpg" srcset="/assets/images/optimized/photo23-800.jpg 800w, /assets/images/optimized/photo23-1800.jpg 1620w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 1; transition: opacity 1.5s ease-in-out; "  fetchpriority="high" decoding="async" width="1620" height="1080" />
-		<img class="slide" src="/assets/images/optimized/photo8-1800.jpg" srcset="/assets/images/optimized/photo8-800.jpg 800w, /assets/images/optimized/photo8-1800.jpg 1800w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1800" height="2700" />
-		<img class="slide" src="/assets/images/optimized/photo1-1800.jpg" srcset="/assets/images/optimized/photo1-800.jpg 800w, /assets/images/optimized/photo1-1800.jpg 1080w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1080" height="1620" />
-		<img class="slide" src="/assets/images/optimized/photo17-1800.jpg" srcset="/assets/images/optimized/photo17-800.jpg 800w, /assets/images/optimized/photo17-1800.jpg 1800w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="1800" height="2705" />
-		<img class="slide" src="/assets/images/optimized/photo29-1800.jpg" srcset="/assets/images/optimized/photo29-1800.jpg 759w" sizes="100vw" alt=""
-			style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); opacity: 0; transition: opacity 1.5s ease-in-out; "  decoding="async" width="759" height="1138" />
-	</div> <!-- Dark overlay -->
-	<div
-		style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.42); z-index: 1; pointer-events: none; ">
-	</div>
-
 	<!-- Vault Content -->
 
 	<main class="vault-content">
@@ -90,15 +71,15 @@
 					/>
 					<h1>VAULT</h1>
 				</div>
-				<p>Enter the passphrase to unlock the private showcase list.</p>
+				<p>Enter the password to unlock the private showcase list.</p>
 				<form data-login-form autocomplete="off">
-					<label class="vault-sr-only" for="vault-password">Passphrase</label>
+					<label class="vault-sr-only" for="vault-password">Password</label>
 					<input
 						id="vault-password"
 						name="password"
 						type="password"
 						inputmode="numeric"
-						placeholder="Passphrase"
+						placeholder="Password"
 						autocomplete="off"
 						required
 					/>
@@ -142,22 +123,6 @@
 		window.addEventListener("load", () => {
 			sidebar.classList.add("visible");
 		});
-
-		const slides = document.querySelectorAll(".hero-slideshow .slide");
-
-		let index = 0;
-
-		function changeSlide() {
-			slides[index].style.opacity = "0";
-
-			index = (index + 1) % slides.length;
-
-			slides[index].style.opacity = "1";
-		}
-
-		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			setInterval(changeSlide, 6000);
-		}
 	</script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8FHFD2J"></script>

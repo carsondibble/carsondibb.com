@@ -123,7 +123,7 @@
       if (!Array.isArray(entries)) throw new Error("Invalid vault payload");
       return entries;
     } catch {
-      throw new Error("Wrong passphrase");
+      throw new Error("Wrong password");
     }
   }
 
@@ -205,11 +205,6 @@
     cover.className = "vault-card-cover";
     fillCover(cover, showcase);
 
-    const badge = document.createElement("span");
-    badge.className = "vault-badge";
-    badge.textContent = isPrivate(showcase) ? "[PRIVATED]" : "PUBLIC";
-    cover.append(badge);
-
     const body = document.createElement("div");
     body.className = "vault-card-body";
 
@@ -284,8 +279,8 @@
     } catch (error) {
       setMessage(
         message,
-        error instanceof Error && error.message === "Wrong passphrase"
-          ? "Wrong passphrase."
+        error instanceof Error && error.message === "Wrong password"
+          ? "Wrong password."
           : "Could not unlock the vault.",
       );
     }

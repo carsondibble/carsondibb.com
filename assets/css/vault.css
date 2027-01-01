@@ -23,26 +23,6 @@ body {
   color: #fff;
 }
 
-body:has(.vault-content) .hero-slideshow {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  overflow: hidden !important;
-}
-
-body:has(.vault-content) .hero-slideshow + div {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  pointer-events: none;
-}
-
 body:has(.vault-content) #sidebar {
   z-index: 1000;
   opacity: 1;
@@ -383,23 +363,7 @@ body:has(.vault-content) .vault-content {
   transition: transform 0.35s ease;
 }
 
-.vault-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 4px 8px;
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
 
-.vault-card[data-access="private"] .vault-badge {
-  border-color: #c49a45;
-  color: #e6c37a;
-}
 
 .vault-card-body {
   display: flex;
