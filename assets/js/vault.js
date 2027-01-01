@@ -7,13 +7,16 @@
   const message = document.querySelector("[data-vault-message]");
   const status = document.querySelector("[data-vault-status]");
   const grid = document.querySelector("[data-vault-grid]");
-  const filter = document.querySelector("[data-vault-filter]");
   const titlecardImage = document.querySelector("[data-vault-titlecard-image]");
+  const bgLayers = Array.from(
+    document.querySelectorAll("[data-vault-bg] .vault-bg-image"),
+  );
   const SESSION_KEY = "showcase-vault-session";
 
   let showcases = [];
-  let activeFilter = "";
   let lockTimer = 0;
+  let activeBgIndex = -1;
+  let bgToken = 0;
   const coverCache = new Map();
   let driveApiKeyPromise = null;
 
@@ -185,6 +188,66 @@
       : `/${encodeURIComponent(slug)}/`;
   }
 
+  function clearHoverBackground() {
+    bgToken += 1;
+    activeBgIndex = -1;
+    bgLayers.forEach((layer) => layer.classList.remove("is-visible"));
+  }
+
+  function showHoverBackground(url) {
+    if (!url || !bgLayers.length) return;
+    const token = ++bgToken;
+    const current = activeBgIndex >= 0 ? bgLayers[activeBgIndex] : null;
+    if (current && current.dataset.bgSrc === url) {
+      current.classList.add("is-visible");
+      return;
+    }
+
+    const nextIndex = activeBgIndex === 0 ? 1 : 0;
+    const next = bgLayers[nextIndex] || bgLayers[0];
+    const reveal = () => {
+      if (token !== bgToken) return;
+      activeBgIndex = nextIndex;
+      next.classList.add("is-visible");
+      if (current && current !== next) {
+        current.classList.remove("is-visible");
+      }
+    };
+
+    if (next.dataset.bgSrc === url && next.complete && next.naturalWidth > 0) {
+      reveal();
+      return;
+    }
+
+    next.onload = reveal;
+    next.onerror = () => {
+      if (token === bgToken) clearHoverBackground();
+    };
+    next.dataset.bgSrc = url;
+    next.src = url;
+  }
+
+  function attachHoverBackground(card, showcase) {
+    const activate = () => {
+      resolveCoverId(showcase).then((fileId) => {
+        if (!fileId) return;
+        if (!card.matches(":hover") && !card.contains(document.activeElement)) {
+          return;
+        }
+        showHoverBackground(thumbnailUrl(fileId));
+      });
+    };
+
+    card.addEventListener("mouseenter", activate);
+    card.addEventListener("focusin", activate);
+    card.addEventListener("mouseleave", clearHoverBackground);
+    card.addEventListener("focusout", (event) => {
+      if (!card.contains(event.relatedTarget)) {
+        clearHoverBackground();
+      }
+    });
+  }
+
   function makeCard(showcase) {
     const card = document.createElement("article");
     card.className = "vault-card";
@@ -225,23 +288,20 @@
       card.append(driveLink);
     }
 
+    attachHoverBackground(card, showcase);
+
     return card;
   }
 
   function render() {
-    const query = activeFilter.trim().toLowerCase();
-    const visible = showcases.filter((showcase) => {
-      const haystack =
-        `${showcase.title || ""} ${slugOf(showcase)}`.toLowerCase();
-      return !query || haystack.includes(query);
-    });
-    grid.replaceChildren(...visible.map(makeCard));
-    setMessage(status, visible.length ? "" : "No showcases match that filter.");
+    grid.replaceChildren(...showcases.map(makeCard));
+    setMessage(status, showcases.length ? "" : "No showcases available.");
   }
 
   function lock(messageText) {
     window.clearTimeout(lockTimer);
     showcases = [];
+    clearHoverBackground();
     sessionStorage.removeItem(SESSION_KEY);
     dashboard.hidden = true;
     gate.hidden = false;
@@ -258,8 +318,6 @@
     dashboard.hidden = false;
     setMessage(message, "");
     render();
-    if (filter) filter.value = "";
-    activeFilter = "";
     window.clearTimeout(lockTimer);
     lockTimer = window.setTimeout(
       () => lock("Session timed out. Unlock again to continue."),
@@ -283,11 +341,6 @@
           : "Could not unlock the vault.",
       );
     }
-  });
-
-  filter?.addEventListener("input", () => {
-    activeFilter = filter.value;
-    render();
   });
 
   // Show a preview image on the Vault title card, taken from the first
