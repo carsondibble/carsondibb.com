@@ -277,17 +277,6 @@
     link.append(cover, body);
     card.append(link);
 
-    if (showcase.folderUrl) {
-      const driveLink = document.createElement("a");
-      driveLink.className = "vault-drive-link";
-      driveLink.href = showcase.folderUrl;
-      driveLink.target = "_blank";
-      driveLink.rel = "noopener";
-      driveLink.textContent = "Google Drive";
-      driveLink.setAttribute("aria-label", "Open in Google Drive");
-      card.append(driveLink);
-    }
-
     attachHoverBackground(card, showcase);
 
     return card;

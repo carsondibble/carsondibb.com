@@ -87,6 +87,7 @@ footer {
   font-size: 40px;
   font-weight: bold;
   letter-spacing: 3px;
+  text-align: center;
   text-transform: uppercase;
   opacity: 0;
   transform: translate(-50%, -50%);
@@ -146,7 +147,6 @@ footer {
   width: 100%;
   height: clamp(300px, 46vh, 520px);
   object-fit: cover;
-  cursor: zoom-in;
 }
 
 .showcase-cover-heading {
@@ -309,32 +309,33 @@ footer {
 
 .showcase-download {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 2;
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 0, 0, 0.55);
+  border: none;
+  background: transparent;
   color: #fff;
   text-decoration: none;
   transition:
-    background 0.2s ease,
-    color 0.2s ease;
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .showcase-download:hover,
 .showcase-download:focus-visible {
-  background: #fff;
-  color: #111;
+  background: transparent;
+  color: #fff;
+  transform: scale(1.12);
 }
 
 .showcase-download svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 /* ========================================

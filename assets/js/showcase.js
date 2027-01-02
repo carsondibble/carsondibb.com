@@ -26,7 +26,10 @@
   const nextButton = dialog?.querySelector("[data-showcase-lightbox-next]");
 
   const DOWNLOAD_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /><path d="M7 11l5 5 5-5" /><path d="M4 20h16" /></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<g stroke="#000" stroke-width="4.5"><path d="M12 3v12" /><path d="M7 11l5 5 5-5" /><path d="M4 20h16" /></g>' +
+    '<g stroke="#fff" stroke-width="2"><path d="M12 3v12" /><path d="M7 11l5 5 5-5" /><path d="M4 20h16" /></g>' +
+    "</svg>";
 
   let photos = [];
   let currentIndex = -1;
@@ -518,14 +521,6 @@
   }
 
   downloadAllButton?.addEventListener("click", downloadAll);
-
-  coverImage?.addEventListener("click", () => openLightbox(0));
-  coverImage?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openLightbox(0);
-    }
-  });
 
   gallery?.addEventListener("click", (event) => {
     const item = event.target.closest(".showcase-item");
