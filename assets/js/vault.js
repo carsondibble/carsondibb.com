@@ -15,6 +15,7 @@
 
   let showcases = [];
   let lockTimer = 0;
+  let slideshowTimer = 0;
   let activeBgIndex = -1;
   let bgToken = 0;
   const coverCache = new Map();
@@ -188,13 +189,15 @@
       : `/${encodeURIComponent(slug)}/`;
   }
 
-  function clearHoverBackground() {
+  function stopSlideshow() {
+    window.clearInterval(slideshowTimer);
+    slideshowTimer = 0;
     bgToken += 1;
     activeBgIndex = -1;
     bgLayers.forEach((layer) => layer.classList.remove("is-visible"));
   }
 
-  function showHoverBackground(url) {
+  function showBackground(url) {
     if (!url || !bgLayers.length) return;
     const token = ++bgToken;
     const current = activeBgIndex >= 0 ? bgLayers[activeBgIndex] : null;
@@ -221,31 +224,58 @@
 
     next.onload = reveal;
     next.onerror = () => {
-      if (token === bgToken) clearHoverBackground();
+      // Skip broken images without wiping the currently displayed slide.
     };
     next.dataset.bgSrc = url;
     next.src = url;
   }
 
-  function attachHoverBackground(card, showcase) {
-    const activate = () => {
-      resolveCoverId(showcase).then((fileId) => {
-        if (!fileId) return;
-        if (!card.matches(":hover") && !card.contains(document.activeElement)) {
-          return;
+  function shuffle(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  async function startSlideshow(entries) {
+    stopSlideshow();
+    if (!bgLayers.length || !entries.length) return;
+    const startToken = bgToken;
+    const ids = await Promise.all(entries.map((entry) => resolveCoverId(entry)));
+    if (startToken !== bgToken) return;
+
+    const urls = Array.from(
+      new Set(ids.filter(Boolean).map((fileId) => thumbnailUrl(fileId))),
+    );
+    if (!urls.length) return;
+
+    let queue = shuffle(urls);
+    let slideIndex = 0;
+    let lastShown = "";
+
+    const showNext = () => {
+      if (slideIndex >= queue.length) {
+        queue = shuffle(urls);
+        if (queue.length > 1 && queue[0] === lastShown) {
+          [queue[0], queue[1]] = [queue[1], queue[0]];
         }
-        showHoverBackground(thumbnailUrl(fileId));
-      });
+        slideIndex = 0;
+      }
+      lastShown = queue[slideIndex];
+      slideIndex += 1;
+      showBackground(lastShown);
     };
 
-    card.addEventListener("mouseenter", activate);
-    card.addEventListener("focusin", activate);
-    card.addEventListener("mouseleave", clearHoverBackground);
-    card.addEventListener("focusout", (event) => {
-      if (!card.contains(event.relatedTarget)) {
-        clearHoverBackground();
-      }
-    });
+    showNext();
+
+    if (
+      urls.length > 1 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      slideshowTimer = window.setInterval(showNext, 6000);
+    }
   }
 
   function makeCard(showcase) {
@@ -277,8 +307,6 @@
     link.append(cover, body);
     card.append(link);
 
-    attachHoverBackground(card, showcase);
-
     return card;
   }
 
@@ -290,7 +318,7 @@
   function lock(messageText) {
     window.clearTimeout(lockTimer);
     showcases = [];
-    clearHoverBackground();
+    stopSlideshow();
     sessionStorage.removeItem(SESSION_KEY);
     dashboard.hidden = true;
     gate.hidden = false;
@@ -307,6 +335,7 @@
     dashboard.hidden = false;
     setMessage(message, "");
     render();
+    startSlideshow(entries);
     window.clearTimeout(lockTimer);
     lockTimer = window.setTimeout(
       () => lock("Session timed out. Unlock again to continue."),
